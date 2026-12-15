@@ -1,0 +1,138 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import nodemailer from "nodemailer";
+import { promises as fs } from "fs";
+import path from "path";
+
+const enquirySchema = z.object({
+  fullName: z.string().trim().min(2, "Full name is required").max(100),
+  businessName: z.string().trim().max(120).optional().default(""),
+  email: z.string().trim().email("Please enter a valid email address"),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Please enter a valid phone number")
+    .max(25),
+  service: z.string().trim().min(2, "Please select a service"),
+  budget: z.string().trim().min(2, "Please select a budget range"),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Please provide a brief project description (min 10 characters)")
+    .max(3000),
+  website: z.string().optional().default(""), // Honeypot
+});
+
+async function storeEnquiry(record: Record<string, unknown>) {
+  const dataDir = path.join(process.cwd(), "data");
+  const filePath = path.join(dataDir, "enquiries.json");
+
+  await fs.mkdir(dataDir, { recursive: true });
+
+  let existing: unknown[] = [];
+  try {
+    const raw = await fs.readFile(filePath, "utf-8");
+    existing = JSON.parse(raw);
+    if (!Array.isArray(existing)) existing = [];
+  } catch {
+    existing = [];
+  }
+
+  existing.push(record);
+  await fs.writeFile(filePath, JSON.stringify(existing, null, 2), "utf-8");
+}
+
+async function sendEnquiryEmail(data: z.infer<typeof enquirySchema>) {
+  const companyEmail =
+    process.env.COMPANY_EMAIL || "aaamkyatechnologies@gmail.com";
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+
+  if (!smtpHost || !smtpUser || !smtpPass) {
+    console.info(
+      "[Enquiry API] SMTP not configured; enquiry stored locally without email dispatch."
+    );
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: process.env.SMTP_SECURE === "true",
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  await transporter.sendMail({
+    from: `"Aamakya Website" <${smtpUser}>`,
+    to: companyEmail,
+    replyTo: data.email,
+    subject: `New Project Enquiry: ${data.service} — ${data.fullName}`,
+    text: [
+      `New enquiry received from Aamakya Technologies website:`,
+      ``,
+      `Full Name: ${data.fullName}`,
+      `Business Name: ${data.businessName || "N/A"}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone}`,
+      `Service Required: ${data.service}`,
+      `Project Budget: ${data.budget}`,
+      ``,
+      `Project Description:`,
+      data.description,
+    ].join("\n"),
+  });
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const parsed = enquirySchema.safeParse(body);
+
+    if (!parsed.success) {
+      const firstError =
+        parsed.error.issues[0]?.message || "Invalid form submission.";
+      return NextResponse.json({ error: firstError }, { status: 400 });
+    }
+
+    // Honeypot spam check
+    if (parsed.data.website && parsed.data.website.length > 0) {
+      return NextResponse.json(
+        { message: "Thank you! Your enquiry has been received." },
+        { status: 200 }
+      );
+    }
+
+    const record = {
+      id: crypto.randomUUID(),
+      fullName: parsed.data.fullName,
+      businessName: parsed.data.businessName,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      service: parsed.data.service,
+      budget: parsed.data.budget,
+      description: parsed.data.description,
+      submittedAt: new Date().toISOString(),
+    };
+
+    await storeEnquiry(record);
+    await sendEnquiryEmail(parsed.data);
+
+    return NextResponse.json(
+      {
+        message:
+          "Thank you! Your enquiry has been received. Our team will get back to you shortly.",
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    console.error("[Enquiry API Error]:", error);
+    return NextResponse.json(
+      { error: "Unable to process your enquiry right now. Please try again." },
+      { status: 500 }
+    );
+  }
+}

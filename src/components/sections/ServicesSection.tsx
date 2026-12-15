@@ -1,0 +1,440 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import {
+  Monitor,
+  Code2,
+  PenTool,
+  TrendingUp,
+  Settings,
+  Layers,
+  ArrowRight,
+} from "lucide-react";
+
+interface ServiceItem {
+  id: string;
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  description: string;
+  tags: string[];
+  theme: "forest" | "beige";
+  baseRadius: string;
+  hoverRadius: string;
+  offsetClass: string;
+}
+
+const services: ServiceItem[] = [
+  {
+    id: "website-design-development",
+    icon: Monitor,
+    title: "Website Design & Development",
+    description:
+      "High-performing, responsive websites engineered to represent your brand and convert visitors into clients.",
+    tags: ["Business Websites", "Portfolios", "E-commerce"],
+    theme: "forest",
+    baseRadius: "36px 72px 44px 64px",
+    hoverRadius: "56px 40px 64px 36px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "software-development",
+    icon: Code2,
+    title: "Software Development",
+    description:
+      "Tailored software systems built to streamline operations, automate workflows, and scale your business.",
+    tags: ["Custom Solutions", "Web Apps", "Automation"],
+    theme: "beige",
+    baseRadius: "64px 36px 56px 44px",
+    hoverRadius: "40px 60px 36px 64px",
+    offsetClass: "lg:translate-y-4",
+  },
+  {
+    id: "ui-ux-design",
+    icon: PenTool,
+    title: "UI/UX Design",
+    description:
+      "Human-centered interfaces that balance visual sophistication with intuitive user experiences.",
+    tags: ["Interface Design", "UX Strategy", "Prototypes"],
+    theme: "forest",
+    baseRadius: "44px 64px 36px 72px",
+    hoverRadius: "60px 44px 56px 40px",
+    offsetClass: "lg:translate-y-1",
+  },
+  {
+    id: "seo-digital-optimization",
+    icon: TrendingUp,
+    title: "SEO & Digital Optimization",
+    description:
+      "Data-driven strategies to improve search visibility, performance and organic digital reach.",
+    tags: ["SEO", "Web Vitals", "Organic Growth"],
+    theme: "beige",
+    baseRadius: "56px 40px 68px 36px",
+    hoverRadius: "36px 64px 44px 60px",
+    offsetClass: "lg:translate-y-2",
+  },
+  {
+    id: "website-maintenance",
+    icon: Settings,
+    title: "Website Maintenance",
+    description:
+      "Proactive care, security updates and reliable technical support for your digital assets.",
+    tags: ["Updates", "Security", "Performance"],
+    theme: "forest",
+    baseRadius: "40px 68px 48px 56px",
+    hoverRadius: "64px 36px 60px 40px",
+    offsetClass: "lg:-translate-y-2",
+  },
+  {
+    id: "it-consulting-solutions",
+    icon: Layers,
+    title: "IT Consulting & Solutions",
+    description:
+      "Strategic technology guidance to modernize infrastructure and support business growth.",
+    tags: ["IT Strategy", "Integration", "Support"],
+    theme: "beige",
+    baseRadius: "68px 40px 44px 60px",
+    hoverRadius: "44px 60px 64px 36px",
+    offsetClass: "lg:translate-y-3",
+  },
+];
+
+const pendulumSlides = [
+  {
+    prompt: "NEED A WEBSITE?",
+    sub: "Website Design & Development • E-Commerce • Landing Pages",
+    bg: "bg-[#243D27]",
+    text: "text-[#F3EBDD]",
+    accent: "text-[#9BA889]",
+  },
+  {
+    prompt: "WE BUILD FOR GROWTH.",
+    sub: "Custom Software • Workflow Automation • Business Systems",
+    bg: "bg-[#F3EBDD]",
+    text: "text-[#243D27]",
+    accent: "text-[#536747]",
+  },
+  {
+    prompt: "LOOKING FOR UI/UX?",
+    sub: "Interface Design • Figma Prototypes • Responsive Systems",
+    bg: "bg-[#536747]",
+    text: "text-[#F3EBDD]",
+    accent: "text-[#F3EBDD]/80",
+  },
+  {
+    prompt: "READY TO SCALE?",
+    sub: "SEO Optimization • Maintenance • IT Consulting",
+    bg: "bg-[#F7F4EB]",
+    text: "text-[#243D27]",
+    accent: "text-[#536747]",
+  },
+];
+
+function PendulumShowcase() {
+  const [leftIdx, setLeftIdx] = useState(0);
+  const [rightIdx, setRightIdx] = useState(1);
+  const progress = useMotionValue(0);
+  const clipPath = useTransform(
+    progress,
+    (p) => `polygon(0 0, ${p * 100}% 0, ${p * 100}% 100%, 0 100%)`
+  );
+  const rotate = useTransform(progress, [0, 1], [42, -42]);
+
+  const dirRef = useRef<1 | -1>(1);
+  const leftIdxRef = useRef(0);
+  const rightIdxRef = useRef(1);
+
+  useEffect(() => {
+    let rafId: number;
+    let lastTime = performance.now();
+    let p = 0;
+    const speed = 0.38;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      p += dirRef.current * speed * dt;
+
+      if (p >= 1) {
+        p = 1;
+        dirRef.current = -1;
+        const nextLeft = (rightIdxRef.current + 1) % pendulumSlides.length;
+        leftIdxRef.current = nextLeft;
+        setLeftIdx(nextLeft);
+      } else if (p <= 0) {
+        p = 0;
+        dirRef.current = 1;
+        const nextRight = (leftIdxRef.current + 1) % pendulumSlides.length;
+        rightIdxRef.current = nextRight;
+        setRightIdx(nextRight);
+      }
+
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * p);
+      progress.set(eased);
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [progress]);
+
+  const baseSlide = pendulumSlides[leftIdx];
+  const topSlide = pendulumSlides[rightIdx];
+
+  return (
+    <div className="mb-14 relative h-[360px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none">
+      <div
+        className={`absolute inset-0 ${baseSlide.bg} ${baseSlide.text} flex flex-col items-center justify-center px-6 text-center`}
+      >
+        <p className={`text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.25em] ${baseSlide.accent} mb-4`}>
+          Aamakya Services
+        </p>
+        <h3 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+          {baseSlide.prompt}
+        </h3>
+        <p className="mt-5 text-base sm:text-lg lg:text-xl font-medium opacity-85 max-w-2xl">
+          {baseSlide.sub}
+        </p>
+      </div>
+
+      <motion.div
+        style={{ clipPath }}
+        className={`absolute inset-0 ${topSlide.bg} ${topSlide.text} flex flex-col items-center justify-center px-6 text-center will-change-[clip-path]`}
+      >
+        <p className={`text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.25em] ${topSlide.accent} mb-4`}>
+          Aamakya Services
+        </p>
+        <h3 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+          {topSlide.prompt}
+        </h3>
+        <p className="mt-5 text-base sm:text-lg lg:text-xl font-medium opacity-85 max-w-2xl">
+          {topSlide.sub}
+        </p>
+      </motion.div>
+
+      <motion.div
+        style={{ rotate, transformOrigin: "top center" }}
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center z-20 will-change-transform"
+      >
+        <div className="w-[2px] h-64 sm:h-72 lg:h-80 bg-[#243D27]/70 shadow-sm" />
+        <div className="w-12 h-12 rounded-xl bg-[#243D27] border-2 border-[#F3EBDD] shadow-xl flex items-center justify-center">
+          <span className="w-3 h-3 rounded-full bg-[#D9AD45]" />
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+export default function ServicesSection() {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <section
+      id="services"
+      className="relative py-16 lg:py-20 bg-[#F3EBDD]/60 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        {/* Section Header with Decorative Aamakya Arch */}
+        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 lg:mb-12">
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="max-w-2xl"
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EBDD] border border-[#536747]/25 mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#D9AD45]" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#243D27]">
+                Our Services
+              </span>
+            </div>
+
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#243D27] leading-[1.12]">
+              Comprehensive Digital Solutions
+            </h2>
+
+            <p className="mt-4 text-base sm:text-lg text-[#536747] leading-relaxed">
+              From idea to impact — we build, optimize, and scale your digital
+              presence.
+            </p>
+            <div className="mt-5 w-14 h-0.5 rounded-full bg-[#9BA889]" />
+          </motion.div>
+
+          {/* Subtle Decorative Aamakya Arch */}
+          <div
+            className="hidden lg:flex items-center justify-center relative w-32 h-36 shrink-0 opacity-85"
+            aria-hidden="true"
+          >
+            <div className="absolute inset-0 rounded-t-full border-2 border-[#9BA889]/40" />
+            <div className="absolute inset-3 rounded-t-full border border-[#536747]/25" />
+            <div className="w-14 h-20 rounded-t-full bg-[#243D27] relative flex items-center justify-center shadow-md">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#D9AD45] translate-x-2" />
+            </div>
+          </div>
+        </div>
+
+        {/* Pendulum Wipe Showcase */}
+        <PendulumShowcase />
+
+        {/* Organic Services Grid with Delicate SVG Connectors */}
+        <div className="relative">
+          {/* Desktop Curved SVG Connector Lines */}
+          <svg
+            className="pointer-events-none hidden lg:block absolute inset-0 w-full h-full z-0"
+            viewBox="0 0 1200 720"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 220 180 C 360 90, 440 250, 600 180 C 760 110, 840 260, 1000 180"
+              stroke="#9BA889"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+              strokeDasharray="4 6"
+            />
+            <path
+              d="M 200 520 C 380 440, 460 600, 600 510 C 750 420, 860 580, 1020 510"
+              stroke="#9BA889"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+              strokeDasharray="4 6"
+            />
+            {/* Tiny Golden Nodes */}
+            <circle cx="405" cy="175" r="4" fill="#D9AD45" />
+            <circle cx="805" cy="185" r="4" fill="#D9AD45" />
+            <circle cx="410" cy="515" r="4" fill="#D9AD45" />
+            <circle cx="810" cy="505" r="4" fill="#D9AD45" />
+          </svg>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 relative z-10 [perspective:1200px]">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              const isForest = service.theme === "forest";
+
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, y: 28, scale: 0.96 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{
+                    duration: 0.55,
+                    delay: shouldReduceMotion ? 0 : index * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={service.offsetClass}
+                >
+                  <motion.article
+                    style={{
+                      borderRadius: service.baseRadius,
+                      transformStyle: "preserve-3d",
+                    }}
+                    whileHover={
+                      shouldReduceMotion
+                        ? undefined
+                        : {
+                            y: -8,
+                            rotateX: 4,
+                            rotateY: index % 2 === 0 ? -4 : 4,
+                            borderRadius: service.hoverRadius,
+                          }
+                    }
+                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${
+                      isForest
+                        ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#F3EBDD] border-[#536747]/50 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
+                        : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] text-[#243D27] border-[#9BA889]/55 shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
+                    }`}
+                  >
+                    {/* Subtle Golden Accent Stroke on Hover */}
+                    <span
+                      className="pointer-events-none absolute inset-0 rounded-[inherit] border border-[#D9AD45]/0 group-hover:border-[#D9AD45]/60 transition-colors duration-500"
+                      aria-hidden="true"
+                    />
+
+                    <div>
+                      {/* Icon Badge + Title */}
+                      <div className="flex items-start gap-4 mb-4">
+                        <motion.div
+                          whileHover={
+                            shouldReduceMotion
+                              ? undefined
+                              : { rotate: 8, scale: 1.08 }
+                          }
+                          transition={{
+                            type: "spring",
+                            stiffness: 320,
+                            damping: 18,
+                          }}
+                          className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 shadow-sm border ${
+                            isForest
+                              ? "bg-[#F3EBDD] text-[#243D27] border-[#9BA889]/30"
+                              : "bg-[#243D27] text-[#F3EBDD] border-[#536747]/30"
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </motion.div>
+
+                        <h3 className="text-lg sm:text-xl font-bold leading-snug pt-1">
+                          {service.title}
+                        </h3>
+                      </div>
+
+                      {/* Description */}
+                      <p
+                        className={`text-sm leading-relaxed mb-6 ${
+                          isForest ? "text-[#F3EBDD]/80" : "text-[#536747]"
+                        }`}
+                      >
+                        {service.description}
+                      </p>
+                    </div>
+
+                    {/* Footer: Tags + Circular Arrow Button */}
+                    <div className="flex items-end justify-between gap-3 pt-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        {service.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
+                              isForest
+                                ? "bg-[#536747]/45 text-[#F3EBDD]/90 border border-[#9BA889]/20"
+                                : "bg-[#243D27]/[0.07] text-[#243D27] border border-[#9BA889]/30"
+                            }`}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <Link
+                        href="/#contact"
+                        aria-label={`Learn more about ${service.title}`}
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 ${
+                          isForest
+                            ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] hover:text-[#243D27]"
+                            : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747]"
+                        }`}
+                      >
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </motion.article>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --warm-beige: #E8E0C9;
+  --off-white: #F7F4EB;
+  --deep-forest: #3B4929;
+  --halftone-moss: #51603D;
+  --olive-sage: #8D9B6D;
+  --background: #F7F4EB;
+  --foreground: #3B4929;
+}
+
+@theme inline {
+  --color-beige: var(--warm-beige);
+  --color-offwhite: var(--off-white);
+  --color-forest: var(--deep-forest);
+  --color-moss: var(--halftone-moss);
+  --color-sage: var(--olive-sage);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-brand: var(--font-brand), var(--font-plus-jakarta), sans-serif;
+  --font-tagline: var(--font-tagline), Georgia, serif;
+  --font-heading: var(--font-heading), var(--font-plus-jakarta), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--off-white);
+  color: var(--deep-forest);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--deep-forest);
+  color: var(--warm-beige);
+}
+
+/* Subtle architectural / tech grid pattern */
+.bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(59, 73, 41, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 73, 41, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-light {
+  background-image: 
+    linear-gradient(to right, rgba(232, 224, 201, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 224, 201, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
