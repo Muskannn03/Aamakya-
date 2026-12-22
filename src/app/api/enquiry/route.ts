@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import { promises as fs } from "fs";
 import path from "path";
 
@@ -44,31 +44,23 @@ async function storeEnquiry(record: Record<string, unknown>) {
 
 async function sendEnquiryEmail(data: z.infer<typeof enquirySchema>) {
   const companyEmail =
-    process.env.COMPANY_EMAIL || "aaamkyatechnologies@gmail.com";
-  const smtpHost = process.env.SMTP_HOST;
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
+    process.env.COMPANY_EMAIL || "aamakyatechnologies@gmail.com";
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL || "Aamakya Website <onboarding@resend.dev>";
 
-  if (!smtpHost || !smtpUser || !smtpPass) {
+  if (!resendApiKey) {
     console.info(
-      "[Enquiry API] SMTP not configured; enquiry stored locally without email dispatch."
+      "[Enquiry API] RESEND_API_KEY not configured; enquiry stored locally without email dispatch."
     );
     return;
   }
 
-  const transporter = nodemailer.createTransport({
-    host: smtpHost,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "true",
-    auth: {
-      user: smtpUser,
-      pass: smtpPass,
-    },
-  });
+  const resend = new Resend(resendApiKey);
 
-  await transporter.sendMail({
-    from: `"Aamakya Website" <${smtpUser}>`,
-    to: companyEmail,
+  const { error } = await resend.emails.send({
+    from: fromEmail,
+    to: [companyEmail],
     replyTo: data.email,
     subject: `New Project Enquiry: ${data.service} — ${data.fullName}`,
     text: [
@@ -85,6 +77,10 @@ async function sendEnquiryEmail(data: z.infer<typeof enquirySchema>) {
       data.description,
     ].join("\n"),
   });
+
+  if (error) {
+    throw new Error(error.message || "Failed to send email via Resend");
+  }
 }
 
 export async function POST(req: NextRequest) {

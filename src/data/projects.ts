@@ -6,6 +6,7 @@ export interface ProjectItem {
   technologies: string[];
   href: string;
   accentLabel: string;
+  image?: string;
 }
 
 export const projects: ProjectItem[] = [
@@ -18,6 +19,7 @@ export const projects: ProjectItem[] = [
     technologies: ["Next.js", "React", "Tailwind CSS", "SEO"],
     href: "https://www.adarshengineeringfabricators.com/",
     accentLabel: "Completed Project",
+    image: "/images/project-adarsh.jpg",
   },
   {
     id: "dr-arpit-sohane",
@@ -28,5 +30,17 @@ export const projects: ProjectItem[] = [
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Responsive UI"],
     href: "https://www.drarpitsohane.com/",
     accentLabel: "Completed Project",
+    image: "/images/project-arpit.jpg",
+  },
+  {
+    id: "ms-enterprises",
+    name: "M.S. Enterprises",
+    category: "Business & Commercial Solutions",
+    description:
+      "Official corporate website for M.S. Enterprises, built with clean service presentation, fast loading performance, and direct client enquiry integration.",
+    technologies: ["Next.js", "React", "Tailwind CSS", "SEO"],
+    href: "https://www.msenterprises.live/",
+    accentLabel: "Completed Project",
+    image: "/images/project-ms.png",
   },
 ];

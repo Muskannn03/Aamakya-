@@ -2,6 +2,8 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import AamakyaArch from "@/components/AamakyaArch";
+import { LeafMotif } from "@/components/BrandMotifs";
 
 const steps = [
   {
@@ -14,7 +16,7 @@ const steps = [
     number: "02",
     title: "Design",
     description: "Create a strategic and visually appealing design.",
-    offset: "lg:translate-y-6",
+    offset: "lg:translate-y-0",
   },
   {
     number: "03",
@@ -26,7 +28,7 @@ const steps = [
     number: "04",
     title: "Deliver",
     description: "Test, launch, and provide ongoing support.",
-    offset: "lg:translate-y-6",
+    offset: "lg:translate-y-0",
   },
 ];
 
@@ -34,18 +36,19 @@ export default function ProcessSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="process" className="py-14 lg:py-20 bg-offwhite overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="process" className="scroll-mt-20 relative py-8 lg:py-10 bg-offwhite overflow-hidden">
+      <LeafMotif className="hidden lg:block absolute top-10 right-44 w-20 h-20 opacity-25 -rotate-12 z-0" />
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="max-w-2xl"
+          className="max-w-2xl mx-auto text-center"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-beige/70 border border-forest/15 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#D9AD45]" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-forest">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[2px] bg-[#D9AD45]" />
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-forest">
               Our Process
             </span>
           </div>
@@ -55,14 +58,14 @@ export default function ProcessSection() {
         </motion.div>
 
         {/* Arch-Pillar Timeline */}
-        <div className="mt-12 lg:mt-16 relative">
+        <div className="mt-8 lg:mt-10 relative">
           {/* Desktop Connecting Line */}
           <div
             className="hidden lg:block absolute top-16 left-[10%] right-[10%] h-[1.5px] border-t-2 border-dashed border-[#9BA889]/50 z-0"
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative z-10 pb-6 [perspective:1200px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative z-10 [perspective:1200px]">
             {steps.map((step, index) => (
               <motion.div
                 key={step.number}

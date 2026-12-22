@@ -16,6 +16,8 @@ import {
   Headphones,
   ArrowRight,
 } from "lucide-react";
+import AamakyaArch from "@/components/AamakyaArch";
+import { DotGridMotif } from "@/components/BrandMotifs";
 
 const reasons = [
   {
@@ -87,9 +89,10 @@ export default function WhyChooseUsSection() {
   return (
     <section
       id="why-us"
-      className="py-14 lg:py-20 bg-moss text-beige relative overflow-hidden"
+      className="scroll-mt-20 py-8 lg:py-10 bg-moss text-beige relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-tech-grid-light opacity-30 pointer-events-none" />
+      <DotGridMotif className="hidden lg:block absolute top-14 right-52 w-28 h-20 opacity-25 brightness-200 z-0" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
@@ -98,9 +101,9 @@ export default function WhyChooseUsSection() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/70 border border-[#9BA889]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#D9AD45]" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F3EBDD]">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[2px] bg-[#D9AD45]" />
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#F3EBDD]">
               Why Choose Us
             </span>
           </div>
@@ -110,7 +113,7 @@ export default function WhyChooseUsSection() {
         </motion.div>
 
         {/* Two-Column Dynamic Card Morphing Layout */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: 6 Benefits List */}
           <div className="lg:col-span-5 divide-y divide-beige/15 border-y border-beige/15">
             {reasons.map((reason, index) => {
@@ -121,17 +124,15 @@ export default function WhyChooseUsSection() {
                   type="button"
                   onClick={() => handleSelect(index)}
                   onMouseEnter={() => handleSelect(index)}
-                  className={`w-full text-left py-4 px-4 flex items-center justify-between gap-4 transition-all duration-300 cursor-pointer rounded-xl ${
-                    isActive
-                      ? "bg-[#F3EBDD] text-[#243D27] shadow-md"
-                      : "text-[#F3EBDD] hover:bg-forest/35"
-                  }`}
+                  className={`w-full text-left py-4 px-4 flex items-center justify-between gap-4 transition-all duration-300 cursor-pointer rounded-xl ${isActive
+                    ? "bg-[#F3EBDD] text-[#243D27] shadow-md"
+                    : "text-[#F3EBDD] hover:bg-forest/35"
+                    }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
-                      className={`font-mono text-xs font-bold tracking-widest transition-colors ${
-                        isActive ? "text-[#536747]" : "text-[#D9AD45]"
-                      }`}
+                      className={`font-mono text-xs font-bold tracking-widest transition-colors ${isActive ? "text-[#536747]" : "text-[#D9AD45]"
+                        }`}
                     >
                       {reason.number}
                     </span>
@@ -140,11 +141,10 @@ export default function WhyChooseUsSection() {
                     </span>
                   </div>
                   <ArrowRight
-                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                      isActive
-                        ? "translate-x-0 text-[#243D27] opacity-100"
-                        : "-translate-x-2 opacity-0"
-                    }`}
+                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isActive
+                      ? "translate-x-0 text-[#243D27] opacity-100"
+                      : "-translate-x-2 opacity-0"
+                      }`}
                   />
                 </button>
               );

@@ -10,6 +10,7 @@ import {
   AlertCircle,
   Loader2,
 } from "lucide-react";
+import AamakyaArch from "@/components/AamakyaArch";
 
 const serviceOptions = [
   "Website Design & Development",
@@ -21,7 +22,8 @@ const serviceOptions = [
 ];
 
 const budgetOptions = [
-  "Under ₹25,000",
+  "Under ₹8,000",
+  "₹8,000 – ₹25,000",
   "₹25,000 – ₹75,000",
   "₹75,000 – ₹1,50,000",
   "₹1,50,000+",
@@ -99,9 +101,9 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-14 lg:py-20 bg-beige/55 border-t border-forest/10"
+      className="scroll-mt-20 relative py-8 lg:py-10 bg-beige/55 border-t border-forest/10 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Info Column */}
           <motion.div
@@ -112,9 +114,9 @@ export default function ContactSection() {
             className="lg:col-span-5 space-y-8"
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-offwhite border border-forest/15 mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#D9AD45]" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-forest">
+              <div className="inline-flex items-center gap-3 mb-3">
+                <span className="w-8 h-[2px] bg-[#D9AD45]" />
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-forest">
                   Contact / Let&apos;s Talk
                 </span>
               </div>
@@ -175,201 +177,218 @@ export default function ContactSection() {
           >
             <form
               onSubmit={handleSubmit}
-              className="p-8 sm:p-10 rounded-2xl bg-offwhite border border-forest/15 shadow-lg space-y-6"
+              className="rounded-[32px_64px_32px_64px] bg-[#FAF7F0] border border-[#9BA889]/45 shadow-[0_24px_54px_rgba(36,61,39,0.14)] overflow-hidden"
             >
-              {/* Honeypot field for spam protection */}
-              <div className="hidden" aria-hidden="true">
-                <label htmlFor="website">Website</label>
-                <input
-                  id="website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={form.website}
-                  onChange={handleChange}
-                />
+              {/* Form Header Strip */}
+              <div className="bg-[#243D27] px-8 py-5 flex items-center justify-between border-b border-[#536747]/40">
+                <div className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#D9AD45]" />
+                  <span className="font-heading text-lg font-bold text-[#F3EBDD]">
+                    Project Enquiry Brief
+                  </span>
+                </div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#9BA889]">
+                  Response &lt; 24h
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="fullName"
-                    className="block text-sm font-semibold text-forest mb-2"
-                  >
-                    Full Name <span className="text-moss">*</span>
-                  </label>
+              <div className="p-6 sm:p-7 space-y-4">
+                {/* Honeypot field for spam protection */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
                   <input
-                    id="fullName"
-                    name="fullName"
+                    id="website"
+                    name="website"
                     type="text"
-                    required
-                    value={form.fullName}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
                     onChange={handleChange}
-                    placeholder="John Doe"
-                    className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
                   />
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="fullName"
+                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                    >
+                      Full Name <span className="text-[#D9AD45]">*</span>
+                    </label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      required
+                      value={form.fullName}
+                      onChange={handleChange}
+                      placeholder="John Doe"
+                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="businessName"
+                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                    >
+                      Business Name
+                    </label>
+                    <input
+                      id="businessName"
+                      name="businessName"
+                      type="text"
+                      value={form.businessName}
+                      onChange={handleChange}
+                      placeholder="Your Company"
+                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                    >
+                      Email Address <span className="text-[#D9AD45]">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@company.com"
+                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                    >
+                      Phone Number <span className="text-[#D9AD45]">*</span>
+                    </label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="+91 98765 43210"
+                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* Interactive Service Pill Selector */}
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5">
+                    Service Required <span className="text-[#D9AD45]">*</span>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {serviceOptions.map((opt) => {
+                      const selected = form.service === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setForm((prev) => ({ ...prev, service: opt }))}
+                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+                            selected
+                              ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-sm"
+                              : "bg-beige/40 text-forest border-forest/15 hover:border-forest/40 hover:bg-beige/70"
+                          }`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Interactive Budget Pill Selector */}
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5">
+                    Project Budget <span className="text-[#D9AD45]">*</span>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {budgetOptions.map((opt) => {
+                      const selected = form.budget === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setForm((prev) => ({ ...prev, budget: opt }))}
+                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+                            selected
+                              ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-sm"
+                              : "bg-beige/40 text-forest border-forest/15 hover:border-forest/40 hover:bg-beige/70"
+                          }`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div>
                   <label
-                    htmlFor="businessName"
-                    className="block text-sm font-semibold text-forest mb-2"
+                    htmlFor="description"
+                    className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
                   >
-                    Business Name
+                    Project Description <span className="text-[#D9AD45]">*</span>
                   </label>
-                  <input
-                    id="businessName"
-                    name="businessName"
-                    type="text"
-                    value={form.businessName}
+                  <textarea
+                    id="description"
+                    name="description"
+                    rows={2}
+                    required
+                    value={form.description}
                     onChange={handleChange}
-                    placeholder="Your Company"
-                    className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                    placeholder="Tell us about your project goals, timeline, and key requirements..."
+                    className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all resize-y"
                   />
                 </div>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-semibold text-forest mb-2"
-                  >
-                    Email Address <span className="text-moss">*</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="you@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-semibold text-forest mb-2"
-                  >
-                    Phone Number <span className="text-moss">*</span>
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="+91 98765 43210"
-                    className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="service"
-                    className="block text-sm font-semibold text-forest mb-2"
-                  >
-                    Service Required <span className="text-moss">*</span>
-                  </label>
-                  <select
-                    id="service"
-                    name="service"
-                    required
-                    value={form.service}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
-                  >
-                    <option value="">Select a service</option>
-                    {serviceOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="budget"
-                    className="block text-sm font-semibold text-forest mb-2"
-                  >
-                    Project Budget <span className="text-moss">*</span>
-                  </label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    required
-                    value={form.budget}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
-                  >
-                    <option value="">Select budget range</option>
-                    {budgetOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="description"
-                  className="block text-sm font-semibold text-forest mb-2"
-                >
-                  Project Description <span className="text-moss">*</span>
-                </label>
-                <textarea
-                  id="description"
-                  name="description"
-                  rows={4}
-                  required
-                  value={form.description}
-                  onChange={handleChange}
-                  placeholder="Tell us about your project goals, timeline, and key requirements..."
-                  className="w-full px-4 py-3 rounded-xl bg-beige/30 border border-forest/20 text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all resize-y"
-                />
-              </div>
-
-              {status === "success" && (
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-forest text-beige text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" />
-                  <p>{feedback}</p>
-                </div>
-              )}
-
-              {status === "error" && (
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-red-900/10 border border-red-800/30 text-red-900 text-sm">
-                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-                  <p>{feedback}</p>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-forest text-beige font-semibold text-base hover:bg-moss disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-              >
-                {status === "loading" ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Submitting Enquiry...
-                  </>
-                ) : (
-                  <>
-                    Submit Enquiry
-                    <Send className="w-4 h-4" />
-                  </>
+                {status === "success" && (
+                  <div className="flex items-start gap-3 p-4 rounded-xl bg-forest text-beige text-sm">
+                    <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" />
+                    <p>{feedback}</p>
+                  </div>
                 )}
-              </button>
+
+                {status === "error" && (
+                  <div className="flex items-start gap-3 p-4 rounded-xl bg-red-900/10 border border-red-800/30 text-red-900 text-sm">
+                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <p>{feedback}</p>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#243D27] text-[#F3EBDD] font-semibold text-base hover:bg-[#536747] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 shadow-md hover:shadow-xl cursor-pointer"
+                >
+                  {status === "loading" ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Submitting Enquiry...
+                    </>
+                  ) : (
+                    <>
+                      Submit Enquiry
+                      <Send className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </div>
             </form>
           </motion.div>
         </div>

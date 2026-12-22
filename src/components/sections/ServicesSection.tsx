@@ -48,7 +48,7 @@ const services: ServiceItem[] = [
     theme: "beige",
     baseRadius: "64px 36px 56px 44px",
     hoverRadius: "40px 60px 36px 64px",
-    offsetClass: "lg:translate-y-4",
+    offsetClass: "lg:translate-y-0",
   },
   {
     id: "ui-ux-design",
@@ -60,7 +60,7 @@ const services: ServiceItem[] = [
     theme: "forest",
     baseRadius: "44px 64px 36px 72px",
     hoverRadius: "60px 44px 56px 40px",
-    offsetClass: "lg:translate-y-1",
+    offsetClass: "lg:translate-y-0",
   },
   {
     id: "seo-digital-optimization",
@@ -72,7 +72,7 @@ const services: ServiceItem[] = [
     theme: "beige",
     baseRadius: "56px 40px 68px 36px",
     hoverRadius: "36px 64px 44px 60px",
-    offsetClass: "lg:translate-y-2",
+    offsetClass: "lg:translate-y-0",
   },
   {
     id: "website-maintenance",
@@ -84,7 +84,7 @@ const services: ServiceItem[] = [
     theme: "forest",
     baseRadius: "40px 68px 48px 56px",
     hoverRadius: "64px 36px 60px 40px",
-    offsetClass: "lg:-translate-y-2",
+    offsetClass: "lg:translate-y-0",
   },
   {
     id: "it-consulting-solutions",
@@ -96,7 +96,7 @@ const services: ServiceItem[] = [
     theme: "beige",
     baseRadius: "68px 40px 44px 60px",
     hoverRadius: "44px 60px 64px 36px",
-    offsetClass: "lg:translate-y-3",
+    offsetClass: "lg:translate-y-0",
   },
 ];
 
@@ -185,7 +185,7 @@ function PendulumShowcase() {
   const topSlide = pendulumSlides[rightIdx];
 
   return (
-    <div className="mb-14 relative h-[360px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none">
+    <div className="mb-10 relative h-[360px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none">
       <div
         className={`absolute inset-0 ${baseSlide.bg} ${baseSlide.text} flex flex-col items-center justify-center px-6 text-center`}
       >
@@ -234,11 +234,11 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative py-16 lg:py-20 bg-[#F3EBDD]/60 overflow-hidden"
+      className="scroll-mt-20 relative py-12 lg:py-16 bg-[#F3EBDD]/60 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         {/* Section Header with Decorative Aamakya Arch */}
-        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 lg:mb-12">
+        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-8 lg:mb-10">
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -246,9 +246,9 @@ export default function ServicesSection() {
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EBDD] border border-[#536747]/25 mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#D9AD45]" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#243D27]">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="w-8 h-[2px] bg-[#D9AD45]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#243D27]">
                 Our Services
               </span>
             </div>
@@ -342,18 +342,17 @@ export default function ServicesSection() {
                       shouldReduceMotion
                         ? undefined
                         : {
-                            y: -8,
-                            rotateX: 4,
-                            rotateY: index % 2 === 0 ? -4 : 4,
-                            borderRadius: service.hoverRadius,
-                          }
+                          y: -8,
+                          rotateX: 4,
+                          rotateY: index % 2 === 0 ? -4 : 4,
+                          borderRadius: service.hoverRadius,
+                        }
                     }
                     transition={{ duration: 0.45, ease: "easeOut" }}
-                    className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${
-                      isForest
-                        ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#F3EBDD] border-[#536747]/50 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
-                        : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] text-[#243D27] border-[#9BA889]/55 shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
-                    }`}
+                    className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${isForest
+                      ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#F3EBDD] border-[#536747]/50 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
+                      : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] text-[#243D27] border-[#9BA889]/55 shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
+                      }`}
                   >
                     {/* Subtle Golden Accent Stroke on Hover */}
                     <span
@@ -375,11 +374,10 @@ export default function ServicesSection() {
                             stiffness: 320,
                             damping: 18,
                           }}
-                          className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 shadow-sm border ${
-                            isForest
-                              ? "bg-[#F3EBDD] text-[#243D27] border-[#9BA889]/30"
-                              : "bg-[#243D27] text-[#F3EBDD] border-[#536747]/30"
-                          }`}
+                          className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 shadow-sm border ${isForest
+                            ? "bg-[#F3EBDD] text-[#243D27] border-[#9BA889]/30"
+                            : "bg-[#243D27] text-[#F3EBDD] border-[#536747]/30"
+                            }`}
                         >
                           <Icon className="w-5 h-5" />
                         </motion.div>
@@ -391,9 +389,8 @@ export default function ServicesSection() {
 
                       {/* Description */}
                       <p
-                        className={`text-sm leading-relaxed mb-6 ${
-                          isForest ? "text-[#F3EBDD]/80" : "text-[#536747]"
-                        }`}
+                        className={`text-sm leading-relaxed mb-6 ${isForest ? "text-[#F3EBDD]/80" : "text-[#536747]"
+                          }`}
                       >
                         {service.description}
                       </p>
@@ -405,11 +402,10 @@ export default function ServicesSection() {
                         {service.tags.map((tag) => (
                           <span
                             key={tag}
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
-                              isForest
-                                ? "bg-[#536747]/45 text-[#F3EBDD]/90 border border-[#9BA889]/20"
-                                : "bg-[#243D27]/[0.07] text-[#243D27] border border-[#9BA889]/30"
-                            }`}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${isForest
+                              ? "bg-[#536747]/45 text-[#F3EBDD]/90 border border-[#9BA889]/20"
+                              : "bg-[#243D27]/[0.07] text-[#243D27] border border-[#9BA889]/30"
+                              }`}
                           >
                             {tag}
                           </span>
@@ -419,11 +415,10 @@ export default function ServicesSection() {
                       <Link
                         href="/#contact"
                         aria-label={`Learn more about ${service.title}`}
-                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 ${
-                          isForest
-                            ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] hover:text-[#243D27]"
-                            : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747]"
-                        }`}
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 ${isForest
+                          ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] hover:text-[#243D27]"
+                          : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747]"
+                          }`}
                       >
                         <ArrowRight className="w-4 h-4" />
                       </Link>

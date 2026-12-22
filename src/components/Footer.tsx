@@ -33,7 +33,7 @@ export default function Footer() {
                   src="/images/logo-full.jpg"
                   alt="Aamakya Technologies"
                   fill
-                  className="object-cover"
+                  className="object-cover scale-110"
                 />
               </div>
             </Link>
@@ -44,6 +44,9 @@ export default function Footer() {
             </p>
             <p className="text-xs font-semibold uppercase tracking-widest text-sage">
               Technology That Moves Businesses Forward.
+            </p>
+            <p className="text-xs text-beige/75">
+              Founded by <span className="font-semibold text-beige">Muskan Kapri &amp; Aman Yadav</span>
             </p>
           </div>
 
