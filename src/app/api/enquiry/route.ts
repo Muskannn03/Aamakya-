@@ -134,9 +134,10 @@ export async function POST(req: NextRequest) {
     );
   } catch (error) {
     console.error("[Enquiry API Error]:", error);
-    return NextResponse.json(
-      { error: "Unable to process your enquiry right now. Please try again." },
-      { status: 500 }
-    );
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Unable to process your enquiry right now. Please try again.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
