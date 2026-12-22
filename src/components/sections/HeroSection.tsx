@@ -77,20 +77,20 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
             >
-              <Link
-                href="/#contact"
+              <a
+                href="#contact"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-forest text-beige font-semibold text-base hover:bg-moss transition-all duration-300 shadow-md hover:shadow-lg"
               >
                 Let&apos;s Work Together
                 <ArrowUpRight className="w-5 h-5" />
-              </Link>
-              <Link
-                href="/#services"
+              </a>
+              <a
+                href="#services"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-beige/70 text-forest border border-forest/20 font-semibold text-base hover:bg-beige hover:border-forest/40 transition-all duration-300"
               >
                 Explore Our Services
                 <ArrowRight className="w-5 h-5" />
-              </Link>
+              </a>
             </motion.div>
           </div>
 

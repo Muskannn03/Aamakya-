@@ -83,13 +83,13 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4">
-          <Link
-            href="/#contact"
+          <a
+            href="#contact"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md"
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4" />
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
