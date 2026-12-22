@@ -27,7 +27,7 @@ export default function Navbar() {
       const currentScrollY = window.scrollY;
       setScrolled(currentScrollY > 24);
 
-      if (currentScrollY > 80 && currentScrollY < lastScrollY && !mobileOpen) {
+      if (currentScrollY > lastScrollY && currentScrollY > 80 && !mobileOpen) {
         setHidden(true);
       } else {
         setHidden(false);
