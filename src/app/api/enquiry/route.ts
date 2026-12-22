@@ -47,7 +47,7 @@ async function sendEnquiryEmail(data: z.infer<typeof enquirySchema>) {
     process.env.COMPANY_EMAIL || "aamakyatechnologies@gmail.com";
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL || "Aamakya Website <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL || "Aamakya Website <no-reply@aamakya.com>";
 
   if (!resendApiKey) {
     console.info(
