@@ -114,7 +114,15 @@ export async function POST(req: NextRequest) {
       submittedAt: new Date().toISOString(),
     };
 
-    await storeEnquiry(record);
+    try {
+      await storeEnquiry(record);
+    } catch (storageError) {
+      console.warn(
+        "[Enquiry API] Local file storage skipped (read-only environment):",
+        storageError
+      );
+    }
+
     await sendEnquiryEmail(parsed.data);
 
     return NextResponse.json(
