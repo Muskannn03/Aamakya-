@@ -46,8 +46,8 @@ export default function Navbar() {
         hidden ? "-translate-y-full" : "translate-y-0"
       } ${
         scrolled
-          ? "bg-offwhite/90 backdrop-blur-md border-b border-forest/10 shadow-sm py-3"
-          : "bg-transparent py-5"
+          ? "bg-offwhite/90 backdrop-blur-md border-b border-forest/10 shadow-sm py-2"
+          : "bg-transparent py-3"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
@@ -57,7 +57,7 @@ export default function Navbar() {
           className="flex items-center gap-3 group focus:outline-none"
           aria-label="Aamakya Technologies Home"
         >
-          <div className="relative w-48 h-14 sm:w-56 sm:h-16 rounded-xl overflow-hidden border border-forest/15 shadow-sm transition-transform duration-300 group-hover:scale-[1.02] shrink-0">
+          <div className="relative w-36 h-10 sm:w-44 sm:h-12 rounded-lg overflow-hidden border border-forest/15 shadow-sm transition-transform duration-300 group-hover:scale-[1.02] shrink-0">
             <Image
               src="/images/logo-full.jpg"
               alt="Aamakya Technologies - Build with us"
@@ -85,7 +85,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest text-beige text-sm font-semibold hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md"
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4" />
