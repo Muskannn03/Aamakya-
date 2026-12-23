@@ -8,7 +8,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-offwhite">
+    <section className="relative w-full pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-offwhite">
       {/* Custom Hero Background Image */}
       <Image
         src="/images/hero-bg.jpg"

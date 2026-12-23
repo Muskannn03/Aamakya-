@@ -185,7 +185,7 @@ function PendulumShowcase() {
   const topSlide = pendulumSlides[rightIdx];
 
   return (
-    <div className="mb-10 relative h-[360px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none">
+    <div className="mb-10 relative h-[320px] sm:h-[380px] lg:h-[440px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none">
       <div
         className={`absolute inset-0 ${baseSlide.bg} ${baseSlide.text} flex flex-col items-center justify-center px-6 text-center`}
       >
