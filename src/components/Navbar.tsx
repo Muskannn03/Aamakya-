@@ -69,12 +69,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-forest/80 hover:text-forest transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sage after:transition-all after:duration-300 hover:after:w-full"
+              className="text-sm font-medium whitespace-nowrap text-forest/80 hover:text-forest transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sage after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </Link>
@@ -82,21 +82,21 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md"
           >
             Let&apos;s Work Together
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 shrink-0" />
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile & Tablet Menu Button */}
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors"
+          className="lg:hidden p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
@@ -112,7 +112,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden bg-offwhite border-b border-forest/10 overflow-hidden"
+            className="lg:hidden bg-offwhite border-b border-forest/10 overflow-hidden"
           >
             <div className="px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
