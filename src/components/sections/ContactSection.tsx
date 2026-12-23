@@ -132,7 +132,7 @@ export default function ContactSection() {
 
             <div className="space-y-4 pt-2">
               <a
-                href="mailto:aaamkyatechnologies@gmail.com"
+                href="mailto:aamakyatechnologies@gmail.com"
                 className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-sage transition-colors group"
               >
                 <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
@@ -143,7 +143,7 @@ export default function ContactSection() {
                     Official Email
                   </p>
                   <p className="text-sm font-bold text-forest break-all">
-                    aaamkyatechnologies@gmail.com
+                    aamakyatechnologies@gmail.com
                   </p>
                 </div>
               </a>
