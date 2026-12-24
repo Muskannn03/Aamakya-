@@ -15,7 +15,7 @@ export default function AboutSection() {
       className="scroll-mt-20 relative py-8 lg:py-10 bg-beige/45 border-y border-forest/10 overflow-hidden"
     >
       {/* Subtle Background Brand Motifs */}
-      <DotGridMotif className="hidden md:block absolute top-4 right-4 w-28 h-20 opacity-45 z-0" />
+      <DotGridMotif className="absolute top-4 right-4 w-20 h-14 md:w-28 md:h-20 opacity-35 md:opacity-45 z-0" />
       <OrbitDotMotif className="hidden lg:block absolute bottom-6 left-6 w-36 h-28 opacity-40 z-0" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -51,7 +51,8 @@ export default function AboutSection() {
             transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
-            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-beige overflow-hidden flex flex-col justify-between min-h-[250px] shadow-[0_20px_44px_rgba(36,61,39,0.24),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] border border-sage/30 transition-shadow duration-500"
+            whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: -3 }}
+            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-beige overflow-hidden flex flex-col justify-between min-h-[250px] shadow-[0_20px_44px_rgba(36,61,39,0.24),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] active:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] border border-sage/30 transition-shadow duration-500"
           >
             <div className="absolute inset-0 bg-tech-grid-light opacity-25 pointer-events-none" />
 
@@ -79,7 +80,8 @@ export default function AboutSection() {
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.08 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
-            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#FAF7F0] via-[#F7F4EB] to-[#EBE3D1] border border-forest/15 border-l-4 border-l-moss flex flex-col justify-between min-h-[250px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.85)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
+            whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: 3 }}
+            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#FAF7F0] via-[#F7F4EB] to-[#EBE3D1] border border-forest/15 border-l-4 border-l-moss flex flex-col justify-between min-h-[250px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.85)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-moss">
@@ -109,7 +111,8 @@ export default function AboutSection() {
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.14 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
-            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#F3EBDD] via-[#E8E0C9] to-[#DDD2B8] border border-forest/15 flex flex-col justify-between min-h-[240px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.75)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
+            whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: -3 }}
+            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#F3EBDD] via-[#E8E0C9] to-[#DDD2B8] border border-forest/15 flex flex-col justify-between min-h-[240px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.75)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-moss">
@@ -139,7 +142,8 @@ export default function AboutSection() {
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.2 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
-            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#5C6F49] via-[#51603D] to-[#3F4C2F] text-beige flex flex-col justify-between min-h-[240px] shadow-[0_20px_44px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.32)] overflow-hidden transition-shadow duration-500"
+            whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: 3 }}
+            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#5C6F49] via-[#51603D] to-[#3F4C2F] text-beige flex flex-col justify-between min-h-[240px] shadow-[0_20px_44px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.32)] active:shadow-[0_28px_60px_rgba(36,61,39,0.32)] overflow-hidden transition-shadow duration-500"
           >
             <div className="relative z-10 flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-beige/80">
@@ -147,7 +151,7 @@ export default function AboutSection() {
               </span>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-beige hover:text-[#D9AD45] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-beige hover:text-[#D9AD45] active:text-[#D9AD45] transition-colors"
               >
                 Work With Us
                 <ArrowUpRight className="w-4 h-4" />

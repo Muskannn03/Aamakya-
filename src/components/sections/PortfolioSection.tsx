@@ -28,8 +28,8 @@ export default function PortfolioSection() {
       id="work"
       className="scroll-mt-20 relative py-12 lg:py-16 bg-beige/40 border-y border-forest/10 overflow-hidden"
     >
-      <LeafMotif className="hidden lg:block absolute top-12 right-56 w-24 h-24 opacity-30 rotate-12 z-0" />
-      <GeoSquaresMotif className="hidden lg:block absolute bottom-6 left-8 w-32 h-28 opacity-35 z-0" />
+      <LeafMotif className="absolute top-6 right-4 lg:top-12 lg:right-56 w-16 h-16 lg:w-24 lg:h-24 opacity-20 lg:opacity-30 rotate-12 z-0" />
+      <GeoSquaresMotif className="absolute bottom-4 left-2 lg:bottom-6 lg:left-8 w-20 h-16 lg:w-32 lg:h-28 opacity-20 lg:opacity-35 z-0" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <motion.div
@@ -79,7 +79,8 @@ export default function PortfolioSection() {
                 delay: shouldReduceMotion ? 0 : index * 0.08,
               }}
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
-              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] border border-[#9BA889]/45 hover:border-[#D9AD45]/70 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
+              whileTap={shouldReduceMotion ? undefined : { y: -6 }}
+              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] border border-[#9BA889]/45 hover:border-[#D9AD45]/70 active:border-[#D9AD45]/70 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] active:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
             >
               <div>
                 <div className="relative w-full overflow-hidden border-b border-forest/10">
@@ -90,7 +91,7 @@ export default function PortfolioSection() {
                       width={project.imageWidth ?? 1600}
                       height={project.imageHeight ?? 900}
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="w-full h-auto block scale-[1.02] transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-auto block scale-[1.02] transition-transform duration-500 group-hover:scale-105 group-active:scale-105"
                     />
                   )}
                 </div>
@@ -114,10 +115,10 @@ export default function PortfolioSection() {
                   href={getSafeExternalUrl(project.href)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#536747] transition-colors shadow-sm"
+                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#536747] active:bg-[#536747] transition-colors shadow-sm"
                 >
                   <span>Visit Live Site</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5" />
                 </a>
               </div>
             </motion.article>

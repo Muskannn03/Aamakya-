@@ -333,7 +333,7 @@ export default function ServicesSection() {
 
           {/* Subtle Decorative Aamakya Arch */}
           <div
-            className="hidden lg:flex items-center justify-center relative w-32 h-36 shrink-0 opacity-85"
+            className="hidden sm:flex items-center justify-center relative w-24 h-28 lg:w-32 lg:h-36 shrink-0 opacity-85"
             aria-hidden="true"
           >
             <div className="absolute inset-0 rounded-t-full border-2 border-[#9BA889]/40" />
@@ -415,15 +415,25 @@ export default function ServicesSection() {
                           borderRadius: service.hoverRadius,
                         }
                     }
+                    whileTap={
+                      shouldReduceMotion
+                        ? undefined
+                        : {
+                          y: -6,
+                          rotateX: 3,
+                          rotateY: index % 2 === 0 ? -3 : 3,
+                          borderRadius: service.hoverRadius,
+                        }
+                    }
                     transition={{ duration: 0.45, ease: "easeOut" }}
                     className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${isForest
-                      ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#F3EBDD] border-[#536747]/50 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
-                      : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] text-[#243D27] border-[#9BA889]/55 shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
+                      ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#F3EBDD] border-[#536747]/50 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)] active:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
+                      : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] text-[#243D27] border-[#9BA889]/55 shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
                       }`}
                   >
-                    {/* Subtle Golden Accent Stroke on Hover */}
+                    {/* Subtle Golden Accent Stroke on Hover / Tap */}
                     <span
-                      className="pointer-events-none absolute inset-0 rounded-[inherit] border border-[#D9AD45]/0 group-hover:border-[#D9AD45]/60 transition-colors duration-500"
+                      className="pointer-events-none absolute inset-0 rounded-[inherit] border border-[#D9AD45]/0 group-hover:border-[#D9AD45]/60 group-active:border-[#D9AD45]/60 transition-colors duration-500"
                       aria-hidden="true"
                     />
 
@@ -432,6 +442,11 @@ export default function ServicesSection() {
                       <div className="flex items-start gap-4 mb-4">
                         <motion.div
                           whileHover={
+                            shouldReduceMotion
+                              ? undefined
+                              : { rotate: 8, scale: 1.08 }
+                          }
+                          whileTap={
                             shouldReduceMotion
                               ? undefined
                               : { rotate: 8, scale: 1.08 }
@@ -482,9 +497,9 @@ export default function ServicesSection() {
                       <Link
                         href="/#contact"
                         aria-label={`Learn more about ${service.title}`}
-                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 ${isForest
-                          ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] hover:text-[#243D27]"
-                          : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747]"
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 group-active:translate-x-1 ${isForest
+                          ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] active:bg-[#D9AD45] hover:text-[#243D27] active:text-[#243D27]"
+                          : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747] active:bg-[#536747]"
                           }`}
                       >
                         <ArrowRight className="w-4 h-4" />

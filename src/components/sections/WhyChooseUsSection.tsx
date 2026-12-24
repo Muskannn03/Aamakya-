@@ -97,7 +97,7 @@ export default function WhyChooseUsSection() {
       className="scroll-mt-20 py-8 lg:py-10 bg-moss text-beige relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-tech-grid-light opacity-30 pointer-events-none" />
-      <DotGridMotif className="hidden lg:block absolute top-14 right-52 w-28 h-20 opacity-25 brightness-200 z-0" />
+      <DotGridMotif className="absolute top-6 right-4 lg:top-14 lg:right-52 w-20 h-14 lg:w-28 lg:h-20 opacity-15 lg:opacity-25 brightness-200 z-0" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
