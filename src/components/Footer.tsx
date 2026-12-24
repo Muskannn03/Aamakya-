@@ -113,6 +113,17 @@ export default function Footer() {
                   <span>+91 99208 94980</span>
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://wa.me/919321144967"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
+                >
+                  <Phone className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <span>+91 93211 44967 (WhatsApp)</span>
+                </a>
+              </li>
             </ul>
             <div className="mt-6 pt-6 border-t border-beige/10">
               <Link

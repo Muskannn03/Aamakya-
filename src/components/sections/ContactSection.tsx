@@ -164,6 +164,25 @@ export default function ContactSection() {
                   </p>
                 </div>
               </a>
+
+              <a
+                href="https://wa.me/919321144967"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-sage transition-colors group"
+              >
+                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-moss">
+                    WhatsApp
+                  </p>
+                  <p className="text-sm font-bold text-forest">
+                    +91 93211 44967
+                  </p>
+                </div>
+              </a>
             </div>
           </motion.div>
 
