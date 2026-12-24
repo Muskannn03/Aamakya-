@@ -114,9 +114,16 @@ body {
 .contact-card-icon--instagram:hover,
 .contact-card:hover .contact-card-icon--instagram,
 .contact-card:focus-within .contact-card-icon--instagram {
-  background-color: #c13584;
-  border-color: #c13584;
-  color: #f7f4eb;
+  background: radial-gradient(
+    circle at 30% 107%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285aeb 90%
+  );
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .contact-card-link {
