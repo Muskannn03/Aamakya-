@@ -11,6 +11,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 interface FormState {
   fullName: string;
@@ -175,10 +176,10 @@ export default function ContactSection() {
                 href="https://wa.me/919321144967"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-sage transition-colors group"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-[#25D366]/60 transition-colors group"
               >
-                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
-                  <Phone className="w-5 h-5" />
+                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-[#1E8E4A] transition-colors">
+                  <WhatsAppIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-moss">

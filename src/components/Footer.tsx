@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const quickLinks = [
   { label: "About Us", href: "/#about" },
@@ -121,7 +122,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
                 >
-                  <Phone className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <WhatsAppIcon className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
                   <span>+91 93211 44967 (WhatsApp)</span>
                 </a>
               </li>
