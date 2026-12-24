@@ -118,34 +118,40 @@ export default function ProcessSection() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-                  className="group relative h-full rounded-t-[160px] rounded-b-[26px] bg-[#FFFEFB] border border-[#9BA889]/30 px-5 sm:px-6 pt-8 pb-6 flex flex-col items-center text-center shadow-[0_14px_34px_-12px_rgba(36,61,39,0.12),0_2px_8px_rgba(36,61,39,0.04)] hover:shadow-[0_20px_42px_-12px_rgba(36,61,39,0.18),0_4px_12px_rgba(36,61,39,0.06)] hover:border-[#C9A66B]/60 transition-all duration-300"
+                  className="group relative h-full overflow-hidden rounded-t-[160px] rounded-b-[26px] bg-[#FFFEFB] border border-[#9BA889]/30 px-5 sm:px-6 pt-8 pb-6 flex flex-col items-center text-center shadow-[0_14px_34px_-12px_rgba(36,61,39,0.12),0_2px_8px_rgba(36,61,39,0.04)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.32),inset_0_1px_2px_rgba(243,235,221,0.22)] hover:border-[#D9AD45]/70 transition-all duration-500"
                 >
+                  {/* Smooth matching dark-green hover background */}
+                  <span
+                    className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-b from-[#2A472D] via-[#243D27] to-[#1B2F1E] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    aria-hidden="true"
+                  />
+
                   {/* Phase eyebrow pill */}
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EBF0E6] border border-[#8DA589]/40 text-[10px] font-bold uppercase tracking-[0.09em] text-[#243D27] whitespace-nowrap shadow-[0_2px_6px_rgba(36,61,39,0.05)]">
+                  <span className="relative z-10 inline-flex items-center px-3 py-1 rounded-full bg-[#EBF0E6] border border-[#8DA589]/40 text-[10px] font-bold uppercase tracking-[0.09em] text-[#243D27] whitespace-nowrap shadow-[0_2px_6px_rgba(36,61,39,0.05)] group-hover:bg-[#F3EBDD]/15 group-hover:border-[#F3EBDD]/25 group-hover:text-[#F3EBDD] transition-colors duration-500">
                     {step.phase}
                   </span>
 
                   {/* Step Number Medallion */}
-                  <div className="mt-4 w-13 h-13 rounded-full bg-[#1B3322] text-[#F7F4EB] border-2 border-[#C8A458] ring-2 ring-[#C8A458]/20 flex items-center justify-center font-tagline text-xl font-bold shadow-[0_6px_14px_rgba(27,51,34,0.22)] transition-transform duration-300 group-hover:scale-105">
+                  <div className="relative z-10 mt-4 w-13 h-13 rounded-full bg-[#1B3322] text-[#F7F4EB] border-2 border-[#C8A458] ring-2 ring-[#C8A458]/20 flex items-center justify-center font-tagline text-xl font-bold shadow-[0_6px_14px_rgba(27,51,34,0.22)] group-hover:bg-[#F3EBDD] group-hover:text-[#243D27] group-hover:border-[#D9AD45] group-hover:scale-105 transition-all duration-300">
                     {step.number}
                   </div>
 
                   {/* Custom Illustration */}
-                  <div className="mt-3 w-full max-w-[210px] aspect-[220/155] flex items-center justify-center">
+                  <div className="relative z-10 mt-3 w-full max-w-[210px] aspect-[220/155] flex items-center justify-center">
                     <Illustration className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]" />
                   </div>
 
                   {/* Title & Copy */}
-                  <h3 className="mt-2 font-tagline text-2xl sm:text-[26px] font-bold text-[#1B3322] tracking-tight leading-tight">
+                  <h3 className="relative z-10 mt-2 font-tagline text-2xl sm:text-[26px] font-bold text-[#1B3322] group-hover:text-[#F3EBDD] tracking-tight leading-tight transition-colors duration-500">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-[13px] sm:text-sm text-[#243D27]/78 leading-relaxed max-w-[240px]">
+                  <p className="relative z-10 mt-2.5 text-[13px] sm:text-sm text-[#243D27]/78 group-hover:text-[#F3EBDD]/85 leading-relaxed max-w-[240px] transition-colors duration-500">
                     {step.description}
                   </p>
 
                   {/* Deliverables Pill */}
-                  <div className="mt-auto pt-5 w-full flex justify-center">
-                    <span className="inline-block px-3 py-1.5 rounded-full bg-[#F1EBD9] border border-[#C9A66B]/30 text-[10.5px] font-semibold text-[#243D27]/90 leading-snug">
+                  <div className="relative z-10 mt-auto pt-5 w-full flex justify-center">
+                    <span className="inline-block px-3.5 py-1.5 rounded-2xl bg-[#F1EBD9] border border-[#C9A66B]/30 text-[10.5px] font-semibold text-[#243D27]/90 leading-snug group-hover:bg-[#F3EBDD]/15 group-hover:border-[#D9AD45]/45 group-hover:text-[#F3EBDD] transition-colors duration-500">
                       {step.deliverables}
                     </span>
                   </div>
