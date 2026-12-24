@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import InstagramIcon from "@/components/InstagramIcon";
 
 const quickLinks = [
   { label: "About Us", href: "/#about" },
@@ -124,6 +125,17 @@ export default function Footer() {
                 >
                   <WhatsAppIcon className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
                   <span>+91 93211 44967 (WhatsApp)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/aamakya/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
+                >
+                  <InstagramIcon className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <span>@aamakya (Instagram)</span>
                 </a>
               </li>
             </ul>

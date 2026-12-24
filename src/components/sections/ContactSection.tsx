@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import InstagramIcon from "@/components/InstagramIcon";
 
 interface FormState {
   fullName: string;
@@ -187,6 +188,25 @@ export default function ContactSection() {
                   </p>
                   <p className="text-sm font-bold text-forest">
                     +91 93211 44967
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="https://www.instagram.com/aamakya/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-[#E1306C]/50 transition-colors group"
+              >
+                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-[#E1306C] transition-colors">
+                  <InstagramIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-moss">
+                    Instagram
+                  </p>
+                  <p className="text-sm font-bold text-forest">
+                    @aamakya
                   </p>
                 </div>
               </a>

@@ -156,6 +156,7 @@ const structuredData = {
       ],
       email: "aamakyatechnologies@gmail.com",
       telephone: "+91-99208-94980",
+      sameAs: ["https://www.instagram.com/aamakya/"],
       contactPoint: [
         {
           "@type": "ContactPoint",
