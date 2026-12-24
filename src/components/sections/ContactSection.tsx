@@ -197,19 +197,19 @@ export default function ContactSection() {
               </p>
             </div>
 
-            <div className="space-y-4 pt-2">
-              <div className="contact-card group">
-                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
-                  <Mail className="w-5 h-5" />
+            <div className="contact-list mt-2">
+              <div className="contact-card">
+                <div className="contact-card-icon">
+                  <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
                 </div>
                 <a
                   href="mailto:aamakyatechnologies@gmail.com"
                   className="contact-card-link"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-moss">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
                     Official Email
                   </p>
-                  <p className="text-sm font-bold text-forest break-all">
+                  <p className="text-[15px] font-semibold text-forest break-all mt-0.5">
                     aamakyatechnologies@gmail.com
                   </p>
                 </a>
@@ -245,15 +245,15 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="contact-card group">
-                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
-                  <Phone className="w-5 h-5" />
+              <div className="contact-card">
+                <div className="contact-card-icon">
+                  <Phone className="w-[18px] h-[18px]" aria-hidden="true" />
                 </div>
                 <a href="tel:+919920894980" className="contact-card-link">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-moss">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
                     Phone Number
                   </p>
-                  <p className="text-sm font-bold text-forest">
+                  <p className="text-[15px] font-semibold text-forest mt-0.5">
                     +91 99208 94980
                   </p>
                 </a>
@@ -287,9 +287,9 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="contact-card group">
-                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-[#1E8E4A] transition-colors">
-                  <WhatsAppIcon className="w-5 h-5" />
+              <div className="contact-card">
+                <div className="contact-card-icon contact-card-icon--whatsapp">
+                  <WhatsAppIcon className="w-[18px] h-[18px]" />
                 </div>
                 <a
                   href="https://wa.me/919321144967"
@@ -297,10 +297,10 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="contact-card-link"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-moss">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
                     WhatsApp
                   </p>
-                  <p className="text-sm font-bold text-forest">
+                  <p className="text-[15px] font-semibold text-forest mt-0.5">
                     +91 93211 44967
                   </p>
                 </a>
@@ -310,9 +310,9 @@ export default function ContactSection() {
                 />
               </div>
 
-              <div className="contact-card group">
-                <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-[#E1306C] transition-colors">
-                  <InstagramIcon className="w-5 h-5" />
+              <div className="contact-card">
+                <div className="contact-card-icon contact-card-icon--instagram">
+                  <InstagramIcon className="w-[18px] h-[18px]" />
                 </div>
                 <a
                   href="https://www.instagram.com/aamakya/"
@@ -320,10 +320,12 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="contact-card-link"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-moss">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
                     Instagram
                   </p>
-                  <p className="text-sm font-bold text-forest">@aamakya</p>
+                  <p className="text-[15px] font-semibold text-forest mt-0.5">
+                    @aamakya
+                  </p>
                 </a>
                 <ArrowUpRight
                   className="w-4 h-4 contact-card-arrow"
