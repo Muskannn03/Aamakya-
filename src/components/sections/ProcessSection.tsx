@@ -150,10 +150,15 @@ export default function ProcessSection() {
                   </p>
 
                   {/* Deliverables Pill */}
-                  <div className="relative z-10 mt-auto pt-5 w-full flex justify-center">
+                  <div className="relative z-10 mt-auto pt-5 w-full flex flex-col items-center gap-3">
                     <span className="inline-block px-3.5 py-1.5 rounded-2xl bg-[#F1EBD9] border border-[#C9A66B]/30 text-[10.5px] font-semibold text-[#243D27]/90 leading-snug group-hover:bg-[#F3EBDD]/15 group-hover:border-[#D9AD45]/45 group-hover:text-[#F3EBDD] transition-colors duration-500">
                       {step.deliverables}
                     </span>
+                    {/* Subtle Gold Dot Accent */}
+                    <span
+                      className="w-2 h-2 rounded-full bg-[#D9AD45]/80 group-hover:bg-[#D9AD45] group-hover:scale-125 transition-all duration-300"
+                      aria-hidden="true"
+                    />
                   </div>
                 </motion.article>
               </div>
