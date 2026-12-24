@@ -7,6 +7,8 @@ export interface ProjectItem {
   href: string;
   accentLabel: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 export const projects: ProjectItem[] = [
@@ -20,6 +22,8 @@ export const projects: ProjectItem[] = [
     href: "https://www.adarshengineeringfabricators.com/",
     accentLabel: "Completed Project",
     image: "/images/project-adarsh.jpg",
+    imageWidth: 1892,
+    imageHeight: 916,
   },
   {
     id: "dr-arpit-sohane",
@@ -31,6 +35,8 @@ export const projects: ProjectItem[] = [
     href: "https://www.drarpitsohane.com/",
     accentLabel: "Completed Project",
     image: "/images/project-arpit.jpg",
+    imageWidth: 1667,
+    imageHeight: 908,
   },
   {
     id: "ms-enterprises",
@@ -42,5 +48,7 @@ export const projects: ProjectItem[] = [
     href: "https://www.msenterprises.live/",
     accentLabel: "Completed Project",
     image: "/images/project-ms.png",
+    imageWidth: 1878,
+    imageHeight: 902,
   },
 ];

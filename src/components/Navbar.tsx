@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -19,15 +19,20 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileOpenRef = useRef(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
+    mobileOpenRef.current = mobileOpen;
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    let lastScrollY = Math.max(0, window.scrollY);
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+      const currentScrollY = Math.max(0, window.scrollY);
       setScrolled(currentScrollY > 24);
 
-      if (currentScrollY > lastScrollY && currentScrollY > 80 && !mobileOpen) {
+      if (currentScrollY > lastScrollY && currentScrollY > 80 && !mobileOpenRef.current) {
         setHidden(true);
       } else {
         setHidden(false);
@@ -36,8 +41,30 @@ export default function Navbar() {
       lastScrollY = currentScrollY;
     };
 
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
   return (
@@ -54,7 +81,7 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-3 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
           aria-label="Aamakya Technologies Home"
         >
           <div className="relative w-32 h-9 sm:w-36 sm:h-10 rounded-lg overflow-hidden border border-forest/15 shadow-sm transition-transform duration-300 group-hover:scale-[1.02] shrink-0">
@@ -62,6 +89,7 @@ export default function Navbar() {
               src="/images/logo-full.jpg"
               alt="Aamakya Technologies - Build with us"
               fill
+              sizes="(max-width: 640px) 128px, 144px"
               className="object-cover"
               priority
             />
@@ -83,22 +111,29 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-4">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md"
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4 shrink-0" />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile & Tablet Menu Button */}
         <button
           type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors"
+          onClick={() => {
+            setMobileOpen((prev) => {
+              const next = !prev;
+              if (next) setHidden(false);
+              return next;
+            });
+          }}
+          className="lg:hidden p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-nav"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -107,7 +142,9 @@ export default function Navbar() {
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-nav"
+            aria-label="Mobile Navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -134,7 +171,7 @@ export default function Navbar() {
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

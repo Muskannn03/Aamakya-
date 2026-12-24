@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Plus_Jakarta_Sans,
   Geist_Mono,
@@ -10,22 +10,28 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageLoader from "@/components/PageLoader";
+import { getSiteUrl } from "@/lib/site-url";
+import { serializeJsonLd } from "@/lib/json-ld";
+import { projects } from "@/data/projects";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const comfortaa = Comfortaa({
   variable: "--font-brand",
   subsets: ["latin"],
   weight: ["600", "700"],
+  display: "swap",
 });
 
 const playfair = Playfair_Display({
@@ -33,19 +39,27 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["500", "600"],
   style: ["italic"],
+  display: "swap",
 });
 
 const outfit = Outfit({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+  display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://aamakyatechnologies.com";
+const siteUrl = getSiteUrl();
+
+export const viewport: Viewport = {
+  themeColor: "#3B4929",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "Aamakya Technologies",
   title: {
     default:
       "Aamakya Technologies | IT Services, Web Development & Digital Solutions",
@@ -62,9 +76,25 @@ export const metadata: Metadata = {
     "SEO Optimization",
     "Digital Solutions",
     "Custom Web Applications",
+    "Website Maintenance",
+    "Digital Agency India",
   ],
-  authors: [{ name: "Aamakya Technologies" }],
+  authors: [
+    { name: "Aamakya Technologies" },
+    { name: "Muskan Kapri" },
+    { name: "Aman Yadav" },
+  ],
   creator: "Aamakya Technologies",
+  publisher: "Aamakya Technologies",
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: false,
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -76,8 +106,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/logo-full.jpg",
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 576,
         alt: "Aamakya Technologies",
       },
     ],
@@ -92,7 +122,111 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Aamakya Technologies",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/images/logo-mark.jpg`,
+        width: 1024,
+        height: 1024,
+      },
+      image: `${siteUrl}/images/logo-full.jpg`,
+      description:
+        "Aamakya Technologies helps businesses establish, strengthen, and grow their digital presence through innovative web development, software solutions, UI/UX design, and IT consulting.",
+      slogan: "Technology That Moves Businesses Forward.",
+      founders: [
+        { "@type": "Person", name: "Muskan Kapri" },
+        { "@type": "Person", name: "Aman Yadav" },
+      ],
+      email: "aaamkyatechnologies@gmail.com",
+      telephone: "+91-99208-94980",
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+91-99208-94980",
+          email: "aaamkyatechnologies@gmail.com",
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+      ],
+      knowsAbout: [
+        "Website Design & Development",
+        "Software Development",
+        "UI/UX Design",
+        "SEO & Digital Optimization",
+        "Website Maintenance",
+        "IT Consulting & Solutions",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Aamakya Technologies",
+      description:
+        "Building Digital Experiences That Drive Growth. IT Services, Web Development & Digital Solutions.",
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
+      name: "Aamakya Technologies",
+      url: siteUrl,
+      image: `${siteUrl}/images/logo-full.jpg`,
+      telephone: "+91-99208-94980",
+      email: "aaamkyatechnologies@gmail.com",
+      areaServed: "IN",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Digital Services",
+        itemListElement: [
+          "Website Design & Development",
+          "Software Development",
+          "UI/UX Design",
+          "SEO & Digital Optimization",
+          "Website Maintenance",
+          "IT Consulting & Solutions",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${siteUrl}/#portfolio`,
+      name: "Some of Our Work",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.name,
+          description: project.description,
+          url: project.href,
+          creator: { "@id": `${siteUrl}/#organization` },
+        },
+      })),
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -106,9 +240,23 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${geistMono.variable} ${comfortaa.variable} ${playfair.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-offwhite text-forest">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-forest focus:text-beige focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sage"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(structuredData),
+          }}
+        />
         <PageLoader />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

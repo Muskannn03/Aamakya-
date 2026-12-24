@@ -1,12 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  LayoutGroup,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Users,
   Cpu,
@@ -16,7 +11,6 @@ import {
   Headphones,
   ArrowRight,
 } from "lucide-react";
-import AamakyaArch from "@/components/AamakyaArch";
 import { DotGridMotif } from "@/components/BrandMotifs";
 
 const reasons = [
@@ -64,23 +58,34 @@ const reasons = [
   },
 ];
 
-const morphTransition = {
-  duration: 0.8,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
-
 export default function WhyChooseUsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [history, setHistory] = useState<number[]>([]);
   const shouldReduceMotion = useReducedMotion();
 
   const handleSelect = (newIndex: number) => {
     if (newIndex === activeIndex) return;
-    setHistory((prev) => {
-      const filtered = prev.filter((idx) => idx !== newIndex && idx !== activeIndex);
-      return [activeIndex, ...filtered].slice(0, 3);
-    });
     setActiveIndex(newIndex);
+  };
+
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      nextIndex = (index + 1) % reasons.length;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + reasons.length) % reasons.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = reasons.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      handleSelect(nextIndex);
+      document.getElementById(`why-tab-${nextIndex}`)?.focus();
+    }
   };
 
   const active = reasons[activeIndex];
@@ -115,16 +120,28 @@ export default function WhyChooseUsSection() {
         {/* Two-Column Dynamic Card Morphing Layout */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: 6 Benefits List */}
-          <div className="lg:col-span-5 divide-y divide-beige/15 border-y border-beige/15">
+          <div
+            role="tablist"
+            aria-label="Reasons to choose Aamakya"
+            aria-orientation="vertical"
+            className="lg:col-span-5 divide-y divide-beige/15 border-y border-beige/15"
+          >
             {reasons.map((reason, index) => {
               const isActive = index === activeIndex;
               return (
                 <button
                   key={reason.number}
+                  id={`why-tab-${index}`}
+                  role="tab"
                   type="button"
+                  aria-selected={isActive}
+                  aria-controls="why-tabpanel"
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => handleSelect(index)}
                   onMouseEnter={() => handleSelect(index)}
-                  className={`w-full text-left py-4 px-4 flex items-center justify-between gap-4 transition-all duration-300 cursor-pointer rounded-xl ${isActive
+                  onFocus={() => handleSelect(index)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
+                  className={`w-full text-left py-4 px-4 flex items-center justify-between gap-4 transition-all duration-300 cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9AD45] ${isActive
                     ? "bg-[#F3EBDD] text-[#243D27] shadow-md"
                     : "text-[#F3EBDD] hover:bg-forest/35"
                     }`}
@@ -152,7 +169,12 @@ export default function WhyChooseUsSection() {
           </div>
 
           {/* Right: Main Large Cream Card (stays mounted, no blink) */}
-          <div className="lg:col-span-7">
+          <div
+            id="why-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`why-tab-${activeIndex}`}
+            className="lg:col-span-7"
+          >
             <div className="relative w-full min-h-[280px] sm:min-h-[300px] rounded-[32px_64px_32px_64px] bg-[#F3EBDD] text-[#243D27] border border-[#9BA889]/50 p-8 sm:p-10 shadow-[0_28px_60px_rgba(0,0,0,0.28)] flex flex-col justify-between overflow-hidden">
               <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#9BA889]/20 blur-2xl" />
               <div className="pointer-events-none absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#D9AD45] via-[#536747]/40 to-transparent" />

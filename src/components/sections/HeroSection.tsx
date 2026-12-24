@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function HeroSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="relative w-full pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-offwhite">
       {/* Custom Hero Background Image */}
@@ -26,9 +27,9 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-8">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
               className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-beige border border-forest/15 text-forest text-xs font-semibold tracking-wider uppercase"
             >
               <span className="w-2 h-2 rounded-full bg-moss animate-pulse" />
@@ -36,9 +37,9 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.1 }}
               className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-forest leading-[1.08]"
             >
               Building Digital Experiences That Drive{" "}
@@ -49,6 +50,7 @@ export default function HeroSection() {
                   viewBox="0 0 200 12"
                   fill="none"
                   preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
                   <path
                     d="M2 9.5C50 3.5 150 3.5 198 9.5"
@@ -61,9 +63,9 @@ export default function HeroSection() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
               className="text-lg sm:text-xl text-forest/80 max-w-2xl leading-relaxed"
             >
               From powerful websites to innovative digital solutions, Aamakya
@@ -72,9 +74,9 @@ export default function HeroSection() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.3 }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
             >
               <a

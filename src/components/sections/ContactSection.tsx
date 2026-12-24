@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Mail,
   Phone,
@@ -10,25 +10,7 @@ import {
   AlertCircle,
   Loader2,
 } from "lucide-react";
-import AamakyaArch from "@/components/AamakyaArch";
-
-const serviceOptions = [
-  "Website Design & Development",
-  "Software Development",
-  "UI/UX Design",
-  "SEO & Digital Optimization",
-  "Website Maintenance",
-  "IT Consulting & Solutions",
-];
-
-const budgetOptions = [
-  "Under ₹8,000",
-  "₹8,000 – ₹25,000",
-  "₹25,000 – ₹75,000",
-  "₹75,000 – ₹1,50,000",
-  "₹1,50,000+",
-  "Not Sure / Need Consultation",
-];
+import { BUDGET_OPTIONS, SERVICE_OPTIONS } from "@/lib/enquiry";
 
 interface FormState {
   fullName: string;
@@ -56,6 +38,14 @@ export default function ContactSection() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const shouldReduceMotion = useReducedMotion();
+
+  const clearError = () => {
+    if (status === "error") {
+      setStatus("idle");
+      setFeedback("");
+    }
+  };
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -64,6 +54,7 @@ export default function ContactSection() {
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    clearError();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -71,14 +62,23 @@ export default function ContactSection() {
     setStatus("loading");
     setFeedback("");
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15_000);
+
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
+        signal: controller.signal,
       });
 
-      const data = await res.json();
+      const contentType = res.headers.get("content-type") || "";
+      const data: { error?: string; message?: string } = contentType.includes(
+        "application/json"
+      )
+        ? await res.json().catch(() => ({}))
+        : {};
 
       if (!res.ok) {
         setStatus("error");
@@ -92,9 +92,15 @@ export default function ContactSection() {
           "Thank you! Your enquiry has been received. Our team will get back to you shortly."
       );
       setForm(initialForm);
-    } catch {
+    } catch (error) {
       setStatus("error");
-      setFeedback("Network error. Please check your connection and try again.");
+      if (error instanceof DOMException && error.name === "AbortError") {
+        setFeedback("Request timed out. Please try again.");
+      } else {
+        setFeedback("Network error. Please check your connection and try again.");
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -107,10 +113,10 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Info Column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
             className="lg:col-span-5 space-y-8"
           >
             <div>
@@ -149,7 +155,7 @@ export default function ContactSection() {
               </a>
 
               <a
-                href="tel:9920894980"
+                href="tel:+919920894980"
                 className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-sage transition-colors group"
               >
                 <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
@@ -188,10 +194,10 @@ export default function ContactSection() {
 
           {/* Right Form Column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.1 }}
             className="lg:col-span-7"
           >
             <form
@@ -239,6 +245,9 @@ export default function ContactSection() {
                       name="fullName"
                       type="text"
                       required
+                      minLength={2}
+                      maxLength={100}
+                      autoComplete="name"
                       value={form.fullName}
                       onChange={handleChange}
                       placeholder="John Doe"
@@ -257,6 +266,8 @@ export default function ContactSection() {
                       id="businessName"
                       name="businessName"
                       type="text"
+                      maxLength={120}
+                      autoComplete="organization"
                       value={form.businessName}
                       onChange={handleChange}
                       placeholder="Your Company"
@@ -278,6 +289,8 @@ export default function ContactSection() {
                       name="email"
                       type="email"
                       required
+                      maxLength={254}
+                      autoComplete="email"
                       value={form.email}
                       onChange={handleChange}
                       placeholder="you@company.com"
@@ -297,6 +310,11 @@ export default function ContactSection() {
                       name="phone"
                       type="tel"
                       required
+                      minLength={7}
+                      maxLength={25}
+                      autoComplete="tel"
+                      pattern="^\+?[0-9\s\-().]+$"
+                      title="Enter a valid phone number (7–15 digits)"
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
@@ -307,18 +325,29 @@ export default function ContactSection() {
 
                 {/* Interactive Service Pill Selector */}
                 <div>
-                  <span className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5">
+                  <span
+                    id="service-label"
+                    className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5"
+                  >
                     Service Required <span className="text-[#D9AD45]">*</span>
                   </span>
-                  <div className="flex flex-wrap gap-2">
-                    {serviceOptions.map((opt) => {
+                  <div
+                    role="group"
+                    aria-labelledby="service-label"
+                    className="flex flex-wrap gap-2"
+                  >
+                    {SERVICE_OPTIONS.map((opt) => {
                       const selected = form.service === opt;
                       return (
                         <button
                           key={opt}
                           type="button"
-                          onClick={() => setForm((prev) => ({ ...prev, service: opt }))}
-                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+                          aria-pressed={selected}
+                          onClick={() => {
+                            setForm((prev) => ({ ...prev, service: opt }));
+                            clearError();
+                          }}
+                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                             selected
                               ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-sm"
                               : "bg-beige/40 text-forest border-forest/15 hover:border-forest/40 hover:bg-beige/70"
@@ -333,18 +362,29 @@ export default function ContactSection() {
 
                 {/* Interactive Budget Pill Selector */}
                 <div>
-                  <span className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5">
+                  <span
+                    id="budget-label"
+                    className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5"
+                  >
                     Project Budget <span className="text-[#D9AD45]">*</span>
                   </span>
-                  <div className="flex flex-wrap gap-2">
-                    {budgetOptions.map((opt) => {
+                  <div
+                    role="group"
+                    aria-labelledby="budget-label"
+                    className="flex flex-wrap gap-2"
+                  >
+                    {BUDGET_OPTIONS.map((opt) => {
                       const selected = form.budget === opt;
                       return (
                         <button
                           key={opt}
                           type="button"
-                          onClick={() => setForm((prev) => ({ ...prev, budget: opt }))}
-                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+                          aria-pressed={selected}
+                          onClick={() => {
+                            setForm((prev) => ({ ...prev, budget: opt }));
+                            clearError();
+                          }}
+                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                             selected
                               ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-sm"
                               : "bg-beige/40 text-forest border-forest/15 hover:border-forest/40 hover:bg-beige/70"
@@ -369,6 +409,8 @@ export default function ContactSection() {
                     name="description"
                     rows={2}
                     required
+                    minLength={10}
+                    maxLength={3000}
                     value={form.description}
                     onChange={handleChange}
                     placeholder="Tell us about your project goals, timeline, and key requirements..."
@@ -377,14 +419,22 @@ export default function ContactSection() {
                 </div>
 
                 {status === "success" && (
-                  <div className="flex items-start gap-3 p-4 rounded-xl bg-forest text-beige text-sm">
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-forest text-beige text-sm"
+                  >
                     <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" />
                     <p>{feedback}</p>
                   </div>
                 )}
 
                 {status === "error" && (
-                  <div className="flex items-start gap-3 p-4 rounded-xl bg-red-900/10 border border-red-800/30 text-red-900 text-sm">
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-red-900/10 border border-red-800/30 text-red-900 text-sm"
+                  >
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                     <p>{feedback}</p>
                   </div>

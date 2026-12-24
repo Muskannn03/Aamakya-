@@ -6,6 +6,16 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Privacy Policy for Aamakya Technologies. Learn how we collect, use, and protect your information.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Aamakya Technologies",
+    description:
+      "Privacy Policy for Aamakya Technologies. Learn how we collect, use, and protect your information.",
+    url: "/privacy-policy",
+    type: "website",
+  },
 };
 
 export default function PrivacyPolicyPage() {
@@ -80,7 +90,7 @@ export default function PrivacyPolicyPage() {
             </a>{" "}
             or call{" "}
             <a
-              href="tel:9920894980"
+              href="tel:+919920894980"
               className="font-semibold text-forest underline hover:text-moss"
             >
               +91 99208 94980

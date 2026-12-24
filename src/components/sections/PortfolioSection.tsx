@@ -8,6 +8,18 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { LeafMotif, GeoSquaresMotif } from "@/components/BrandMotifs";
 
+function getSafeExternalUrl(raw: string): string {
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch {
+    // Fall through to safe anchor
+  }
+  return "#";
+}
+
 export default function PortfolioSection() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -72,9 +84,12 @@ export default function PortfolioSection() {
               <div>
                 <div className="relative w-full overflow-hidden border-b border-forest/10">
                   {project.image && (
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.name}
+                      width={project.imageWidth ?? 1600}
+                      height={project.imageHeight ?? 900}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-auto block scale-[1.02] transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
@@ -96,7 +111,7 @@ export default function PortfolioSection() {
 
               <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
                 <a
-                  href={project.href}
+                  href={getSafeExternalUrl(project.href)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#536747] transition-colors shadow-sm"

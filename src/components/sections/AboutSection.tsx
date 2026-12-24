@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import AamakyaArch from "@/components/AamakyaArch";
 import { DotGridMotif, OrbitDotMotif } from "@/components/BrandMotifs";
 
 export default function AboutSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="about"
@@ -19,10 +20,10 @@ export default function AboutSection() {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="max-w-3xl"
         >
           <div className="inline-flex items-center gap-3 mb-3">
@@ -44,12 +45,12 @@ export default function AboutSection() {
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 [perspective:1200px]">
           {/* 01 - Who We Are (Featured Dark Forest Block with Aamakya Arch) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
             style={{ transformStyle: "preserve-3d" }}
-            whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
             className="lg:col-span-7 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-beige overflow-hidden flex flex-col justify-between min-h-[250px] shadow-[0_20px_44px_rgba(36,61,39,0.24),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] border border-sage/30 transition-shadow duration-500"
           >
             <div className="absolute inset-0 bg-tech-grid-light opacity-25 pointer-events-none" />
@@ -72,12 +73,12 @@ export default function AboutSection() {
 
           {/* 02 - Our Mission (Editorial Off-White with Arch Badge) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: 0.08 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.08 }}
             style={{ transformStyle: "preserve-3d" }}
-            whileHover={{ y: -8, rotateX: 4, rotateY: 4 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
             className="lg:col-span-5 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#FAF7F0] via-[#F7F4EB] to-[#EBE3D1] border border-forest/15 border-l-4 border-l-moss flex flex-col justify-between min-h-[250px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.85)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
           >
             <div className="flex items-center justify-between">
@@ -102,12 +103,12 @@ export default function AboutSection() {
 
           {/* 03 - Our Vision (Warm Beige Minimal Block with Arch Badge) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: 0.14 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.14 }}
             style={{ transformStyle: "preserve-3d" }}
-            whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
             className="lg:col-span-5 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#F3EBDD] via-[#E8E0C9] to-[#DDD2B8] border border-forest/15 flex flex-col justify-between min-h-[240px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.75)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
           >
             <div className="flex items-center justify-between">
@@ -132,12 +133,12 @@ export default function AboutSection() {
 
           {/* 04 - Why Choose Aamakya (Halftone Moss Feature Block with Arch Accent) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.2 }}
             style={{ transformStyle: "preserve-3d" }}
-            whileHover={{ y: -8, rotateX: 4, rotateY: 4 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
             className="lg:col-span-7 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#5C6F49] via-[#51603D] to-[#3F4C2F] text-beige flex flex-col justify-between min-h-[240px] shadow-[0_20px_44px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.32)] overflow-hidden transition-shadow duration-500"
           >
             <div className="relative z-10 flex items-center justify-between">

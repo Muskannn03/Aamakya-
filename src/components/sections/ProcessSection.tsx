@@ -2,7 +2,6 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import AamakyaArch from "@/components/AamakyaArch";
 import { LeafMotif } from "@/components/BrandMotifs";
 
 const steps = [

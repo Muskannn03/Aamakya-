@@ -131,9 +131,10 @@ const pendulumSlides = [
   },
 ];
 
-function PendulumShowcase() {
+function PendulumShowcase({ shouldReduceMotion }: { shouldReduceMotion: boolean | null }) {
   const [leftIdx, setLeftIdx] = useState(0);
   const [rightIdx, setRightIdx] = useState(1);
+  const containerRef = useRef<HTMLDivElement>(null);
   const progress = useMotionValue(0);
   const clipPath = useTransform(
     progress,
@@ -146,12 +147,24 @@ function PendulumShowcase() {
   const rightIdxRef = useRef(1);
 
   useEffect(() => {
-    let rafId: number;
+    if (shouldReduceMotion) {
+      progress.set(0);
+      return;
+    }
+
+    let rafId: number | null = null;
     let lastTime = performance.now();
     let p = 0;
+    let inView = true;
+    let pageVisible = !document.hidden;
     const speed = 0.38;
 
     const tick = (now: number) => {
+      if (!inView || !pageVisible) {
+        rafId = null;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -177,15 +190,63 @@ function PendulumShowcase() {
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [progress]);
+    const startIfReady = () => {
+      if (inView && pageVisible && rafId === null) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const handleVisibility = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) {
+        startIfReady();
+      } else {
+        stopLoop();
+      }
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined" && containerRef.current) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) {
+            startIfReady();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(containerRef.current);
+    }
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    startIfReady();
+
+    return () => {
+      stopLoop();
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [progress, shouldReduceMotion]);
 
   const baseSlide = pendulumSlides[leftIdx];
   const topSlide = pendulumSlides[rightIdx];
 
   return (
-    <div className="mb-10 relative h-[320px] sm:h-[380px] lg:h-[440px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none">
+    <div
+      ref={containerRef}
+      className="mb-10 relative h-[320px] sm:h-[380px] lg:h-[440px] rounded-3xl overflow-hidden border border-[#536747]/20 shadow-lg select-none"
+    >
       <div
         className={`absolute inset-0 ${baseSlide.bg} ${baseSlide.text} flex flex-col items-center justify-center px-6 text-center`}
       >
@@ -200,30 +261,36 @@ function PendulumShowcase() {
         </p>
       </div>
 
-      <motion.div
-        style={{ clipPath }}
-        className={`absolute inset-0 ${topSlide.bg} ${topSlide.text} flex flex-col items-center justify-center px-6 text-center will-change-[clip-path]`}
-      >
-        <p className={`text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.25em] ${topSlide.accent} mb-4`}>
-          Aamakya Services
-        </p>
-        <h3 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-          {topSlide.prompt}
-        </h3>
-        <p className="mt-5 text-base sm:text-lg lg:text-xl font-medium opacity-85 max-w-2xl">
-          {topSlide.sub}
-        </p>
-      </motion.div>
+      {!shouldReduceMotion && (
+        <>
+          <motion.div
+            style={{ clipPath }}
+            aria-hidden="true"
+            className={`absolute inset-0 ${topSlide.bg} ${topSlide.text} flex flex-col items-center justify-center px-6 text-center will-change-[clip-path]`}
+          >
+            <p className={`text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.25em] ${topSlide.accent} mb-4`}>
+              Aamakya Services
+            </p>
+            <p className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+              {topSlide.prompt}
+            </p>
+            <p className="mt-5 text-base sm:text-lg lg:text-xl font-medium opacity-85 max-w-2xl">
+              {topSlide.sub}
+            </p>
+          </motion.div>
 
-      <motion.div
-        style={{ rotate, transformOrigin: "top center" }}
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center z-20 will-change-transform"
-      >
-        <div className="w-[2px] h-64 sm:h-72 lg:h-80 bg-[#243D27]/70 shadow-sm" />
-        <div className="w-12 h-12 rounded-xl bg-[#243D27] border-2 border-[#F3EBDD] shadow-xl flex items-center justify-center">
-          <span className="w-3 h-3 rounded-full bg-[#D9AD45]" />
-        </div>
-      </motion.div>
+          <motion.div
+            style={{ rotate, transformOrigin: "top center" }}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center z-20 will-change-transform"
+          >
+            <div className="w-[2px] h-64 sm:h-72 lg:h-80 bg-[#243D27]/70 shadow-sm" />
+            <div className="w-12 h-12 rounded-xl bg-[#243D27] border-2 border-[#F3EBDD] shadow-xl flex items-center justify-center">
+              <span className="w-3 h-3 rounded-full bg-[#D9AD45]" />
+            </div>
+          </motion.div>
+        </>
+      )}
     </div>
   );
 }
@@ -278,7 +345,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Pendulum Wipe Showcase */}
-        <PendulumShowcase />
+        <PendulumShowcase shouldReduceMotion={shouldReduceMotion} />
 
         {/* Organic Services Grid with Delicate SVG Connectors */}
         <div className="relative">

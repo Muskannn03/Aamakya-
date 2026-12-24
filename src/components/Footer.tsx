@@ -33,6 +33,7 @@ export default function Footer() {
                   src="/images/logo-full.jpg"
                   alt="Aamakya Technologies"
                   fill
+                  sizes="192px"
                   className="object-cover scale-110"
                 />
               </div>
@@ -106,7 +107,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:9920894980"
+                  href="tel:+919920894980"
                   className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
                 >
                   <Phone className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />

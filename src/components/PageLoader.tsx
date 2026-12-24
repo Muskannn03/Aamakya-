@@ -9,21 +9,45 @@ export default function PageLoader() {
   const [zooming, setZooming] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      const timer = setTimeout(() => setVisible(false), 600);
-      return () => clearTimeout(timer);
+  const dismiss = () => {
+    try {
+      window.sessionStorage.setItem("aamakya_intro_seen", "1");
+    } catch {
+      // sessionStorage may be blocked in restricted browsing contexts
     }
+    setVisible(false);
+  };
+
+  useEffect(() => {
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("aamakya_intro_seen") === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (alreadySeen || shouldReduceMotion) {
+      const immediateTimer = setTimeout(() => setVisible(false), 0);
+      return () => clearTimeout(immediateTimer);
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        dismiss();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
 
     const zoomTimer = setTimeout(() => {
       setZooming(true);
     }, 1250);
 
     const hideTimer = setTimeout(() => {
-      setVisible(false);
+      dismiss();
     }, 2550);
 
     return () => {
+      window.removeEventListener("keydown", handleKeyDown);
       clearTimeout(zoomTimer);
       clearTimeout(hideTimer);
     };
@@ -41,7 +65,8 @@ export default function PageLoader() {
             delay: zooming ? 0.65 : 0,
             ease: [0.4, 0, 0.2, 1],
           }}
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#F3EBDD] via-[#EDE3D0] to-[#E2D6BE] select-none pointer-events-auto"
+          onClick={dismiss}
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#F3EBDD] via-[#EDE3D0] to-[#E2D6BE] select-none pointer-events-auto cursor-pointer"
           aria-hidden="true"
         >
           {/* Realistic Workspace Desk Surface & Ambient Props */}
@@ -54,7 +79,7 @@ export default function PageLoader() {
             <div className="w-[92vw] max-w-[820px] h-[300px] sm:h-[380px] mt-24 rounded-3xl bg-[#243D27]/[0.06] border border-[#536747]/15 shadow-inner" />
 
             {/* Minimalist Notebook & Pen (Left of Laptop) */}
-            <div className="hidden md:flex flex-col items-start gap-2 absolute left-[calc(50%-380px)] top-[56%] -rotate-6 opacity-85">
+            <div className="hidden lg:flex flex-col items-start gap-2 absolute left-[calc(50%-420px)] top-[56%] -rotate-6 opacity-85">
               <div className="w-28 h-36 rounded-lg bg-[#536747] border border-[#243D27]/30 shadow-lg p-3 flex flex-col justify-between">
                 <div className="w-10 h-1 rounded-full bg-[#F3EBDD]/40" />
                 <div className="space-y-1.5">
@@ -66,7 +91,7 @@ export default function PageLoader() {
             </div>
 
             {/* Minimalist Ceramic Coffee Mug (Right of Laptop) */}
-            <div className="hidden md:flex items-center absolute right-[calc(50%-360px)] top-[58%] opacity-90">
+            <div className="hidden lg:flex items-center absolute right-[calc(50%-390px)] top-[58%] opacity-90">
               <div className="relative w-14 h-14 rounded-full bg-[#F3EBDD] border-2 border-[#9BA889]/50 shadow-lg flex items-center justify-center">
                 <div className="w-10 h-10 rounded-full bg-[#243D27]/85 shadow-inner" />
                 <div className="absolute -right-3 w-4 h-6 rounded-r-full border-2 border-[#9BA889]/50 bg-[#F3EBDD]" />
@@ -128,6 +153,7 @@ export default function PageLoader() {
                       src="/images/logo-full.jpg"
                       alt="Aamakya Technologies - Build with us"
                       fill
+                      sizes="(max-width: 640px) 208px, 272px"
                       className="object-cover"
                       priority
                     />

@@ -1,0 +1,112 @@
+import { z } from "zod";
+
+export const SERVICE_OPTIONS = [
+  "Website Design & Development",
+  "Software Development",
+  "UI/UX Design",
+  "SEO & Digital Optimization",
+  "Website Maintenance",
+  "IT Consulting & Solutions",
+] as const;
+
+export const BUDGET_OPTIONS = [
+  "Under ₹8,000",
+  "₹8,000 – ₹25,000",
+  "₹25,000 – ₹75,000",
+  "₹75,000 – ₹1,50,000",
+  "₹1,50,000+",
+  "Not Sure / Need Consultation",
+] as const;
+
+const PHONE_ALLOWED_RE = /^\+?[0-9\s\-().]+$/;
+
+function hasControlChars(value: string, allowNewlineAndTab = false): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (allowNewlineAndTab && (code === 0x09 || code === 0x0a)) {
+      continue;
+    }
+    if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function stripHeaderControlChars(value: string): string {
+  let out = "";
+  let lastWasSpace = false;
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) {
+      if (!lastWasSpace) {
+        out += " ";
+        lastWasSpace = true;
+      }
+      continue;
+    }
+    out += value[i];
+    lastWasSpace = code === 0x20;
+  }
+  return out.trim();
+}
+
+export function isValidPhoneNumber(value: string): boolean {
+  if (!PHONE_ALLOWED_RE.test(value)) return false;
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
+export const enquirySchema = z
+  .object({
+    fullName: z
+      .string()
+      .trim()
+      .min(2, "Full name is required (min 2 characters)")
+      .max(100, "Full name must be 100 characters or fewer")
+      .refine((v) => !hasControlChars(v), "Full name contains invalid characters"),
+    businessName: z
+      .string()
+      .trim()
+      .max(120, "Business name must be 120 characters or fewer")
+      .refine((v) => !hasControlChars(v), "Business name contains invalid characters")
+      .optional()
+      .default(""),
+    email: z
+      .string()
+      .trim()
+      .max(254, "Email address is too long")
+      .email("Please enter a valid email address")
+      .refine((v) => !hasControlChars(v), "Email address contains invalid characters"),
+    phone: z
+      .string()
+      .trim()
+      .min(7, "Please enter a valid phone number")
+      .max(25, "Please enter a valid phone number")
+      .refine(isValidPhoneNumber, "Please enter a valid phone number (7–15 digits)"),
+    service: z.enum(SERVICE_OPTIONS, {
+      message: "Please select a valid service",
+    }),
+    budget: z.enum(BUDGET_OPTIONS, {
+      message: "Please select a valid budget range",
+    }),
+    description: z
+      .string()
+      .transform((v) => v.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim())
+      .refine(
+        (v) => v.length >= 10,
+        "Please provide a brief project description (min 10 characters)"
+      )
+      .refine(
+        (v) => v.length <= 3000,
+        "Project description must be 3000 characters or fewer"
+      )
+      .refine(
+        (v) => !hasControlChars(v, true),
+        "Project description contains invalid characters"
+      ),
+    website: z.string().max(200).optional().default(""),
+  })
+  .strict();
+
+export type EnquiryInput = z.infer<typeof enquirySchema>;

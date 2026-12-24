@@ -6,6 +6,16 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "Terms and Conditions governing the use of the Aamakya Technologies website and services.",
+  alternates: {
+    canonical: "/terms-and-conditions",
+  },
+  openGraph: {
+    title: "Terms & Conditions | Aamakya Technologies",
+    description:
+      "Terms and Conditions governing the use of the Aamakya Technologies website and services.",
+    url: "/terms-and-conditions",
+    type: "website",
+  },
 };
 
 export default function TermsPage() {
