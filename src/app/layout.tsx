@@ -37,8 +37,8 @@ const comfortaa = Comfortaa({
 const playfair = Playfair_Display({
   variable: "--font-tagline",
   subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["italic"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
