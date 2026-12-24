@@ -230,7 +230,6 @@ async function sendEnquiryEmail(
   const safeFullName = stripHeaderControlChars(data.fullName);
   const safeBusinessName = stripHeaderControlChars(data.businessName);
   const safeService = stripHeaderControlChars(data.service);
-  const safeBudget = stripHeaderControlChars(data.budget);
   const safeEmail = stripHeaderControlChars(data.email);
   const safePhone = stripHeaderControlChars(data.phone);
 
@@ -253,7 +252,7 @@ async function sendEnquiryEmail(
         `Email: ${safeEmail}`,
         `Phone: ${safePhone}`,
         `Service Required: ${safeService}`,
-        `Project Budget: ${safeBudget}`,
+        `Free Quote Requested: ${data.requestQuote ? "Yes" : "No"}`,
         ``,
         `Project Description:`,
         data.description,
@@ -324,7 +323,7 @@ export async function POST(req: NextRequest) {
       email: parsed.data.email,
       phone: parsed.data.phone,
       service: parsed.data.service,
-      budget: parsed.data.budget,
+      requestQuote: parsed.data.requestQuote,
       description: parsed.data.description,
       submittedAt: new Date().toISOString(),
     };

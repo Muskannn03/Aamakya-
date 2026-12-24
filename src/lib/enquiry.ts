@@ -9,15 +9,6 @@ export const SERVICE_OPTIONS = [
   "IT Consulting & Solutions",
 ] as const;
 
-export const BUDGET_OPTIONS = [
-  "Under ₹8,000",
-  "₹8,000 – ₹25,000",
-  "₹25,000 – ₹75,000",
-  "₹75,000 – ₹1,50,000",
-  "₹1,50,000+",
-  "Not Sure / Need Consultation",
-] as const;
-
 const PHONE_ALLOWED_RE = /^\+?[0-9\s\-().]+$/;
 
 function hasControlChars(value: string, allowNewlineAndTab = false): boolean {
@@ -87,9 +78,7 @@ export const enquirySchema = z
     service: z.enum(SERVICE_OPTIONS, {
       message: "Please select a valid service",
     }),
-    budget: z.enum(BUDGET_OPTIONS, {
-      message: "Please select a valid budget range",
-    }),
+    requestQuote: z.boolean().optional().default(false),
     description: z
       .string()
       .transform((v) => v.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim())

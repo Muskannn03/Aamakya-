@@ -53,8 +53,7 @@ export default function PrivacyPolicyPage() {
           <p>
             When you submit an enquiry through our contact form, we collect
             your full name, business name (if provided), email address, phone
-            number, selected service, project budget range, and project
-            description.
+            number, selected service, and project description.
           </p>
 
           <h2 className="text-xl font-bold text-forest pt-2">

@@ -10,7 +10,7 @@ import {
   AlertCircle,
   Loader2,
 } from "lucide-react";
-import { BUDGET_OPTIONS, SERVICE_OPTIONS } from "@/lib/enquiry";
+import { SERVICE_OPTIONS } from "@/lib/enquiry";
 
 interface FormState {
   fullName: string;
@@ -18,7 +18,7 @@ interface FormState {
   email: string;
   phone: string;
   service: string;
-  budget: string;
+  requestQuote: boolean;
   description: string;
   website: string; // honeypot
 }
@@ -29,7 +29,7 @@ const initialForm: FormState = {
   email: "",
   phone: "",
   service: "",
-  budget: "",
+  requestQuote: false,
   description: "",
   website: "",
 };
@@ -360,41 +360,29 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                {/* Interactive Budget Pill Selector */}
+                {/* Free Quote Request Button */}
                 <div>
-                  <span
-                    id="budget-label"
-                    className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5"
+                  <button
+                    type="button"
+                    aria-pressed={form.requestQuote}
+                    onClick={() => {
+                      setForm((prev) => ({
+                        ...prev,
+                        requestQuote: !prev.requestQuote,
+                      }));
+                      clearError();
+                    }}
+                    className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 ${
+                      form.requestQuote
+                        ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-[0_2px_0_#1A2B1C]"
+                        : "bg-offwhite text-forest border-forest/35 shadow-[0_2px_0_rgba(59,73,41,0.2)] hover:bg-beige hover:border-forest/50 active:translate-y-[1px] active:shadow-[0_1px_0_rgba(59,73,41,0.2)]"
+                    }`}
                   >
-                    Project Budget <span className="text-[#D9AD45]">*</span>
-                  </span>
-                  <div
-                    role="group"
-                    aria-labelledby="budget-label"
-                    className="flex flex-wrap gap-2"
-                  >
-                    {BUDGET_OPTIONS.map((opt) => {
-                      const selected = form.budget === opt;
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          aria-pressed={selected}
-                          onClick={() => {
-                            setForm((prev) => ({ ...prev, budget: opt }));
-                            clearError();
-                          }}
-                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
-                            selected
-                              ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-sm"
-                              : "bg-beige/40 text-forest border-forest/15 hover:border-forest/40 hover:bg-beige/70"
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
+                    {form.requestQuote && (
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    )}
+                    Get a Free Quote
+                  </button>
                 </div>
 
                 <div>
