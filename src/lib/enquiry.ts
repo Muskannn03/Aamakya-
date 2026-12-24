@@ -78,7 +78,6 @@ export const enquirySchema = z
     service: z.enum(SERVICE_OPTIONS, {
       message: "Please select a valid service",
     }),
-    requestQuote: z.boolean().optional().default(false),
     description: z
       .string()
       .transform((v) => v.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim())

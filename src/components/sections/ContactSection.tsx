@@ -24,7 +24,6 @@ interface FormState {
   email: string;
   phone: string;
   service: string;
-  requestQuote: boolean;
   description: string;
   website: string; // honeypot
 }
@@ -35,7 +34,6 @@ const initialForm: FormState = {
   email: "",
   phone: "",
   service: "",
-  requestQuote: false,
   description: "",
   website: "",
 };
@@ -511,31 +509,6 @@ export default function ContactSection() {
                       );
                     })}
                   </div>
-                </div>
-
-                {/* Free Quote Request Button */}
-                <div>
-                  <button
-                    type="button"
-                    aria-pressed={form.requestQuote}
-                    onClick={() => {
-                      setForm((prev) => ({
-                        ...prev,
-                        requestQuote: !prev.requestQuote,
-                      }));
-                      clearError();
-                    }}
-                    className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 ${
-                      form.requestQuote
-                        ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-[0_2px_0_#1A2B1C]"
-                        : "bg-offwhite text-forest border-forest/35 shadow-[0_2px_0_rgba(59,73,41,0.2)] hover:bg-beige hover:border-forest/50 active:translate-y-[1px] active:shadow-[0_1px_0_rgba(59,73,41,0.2)]"
-                    }`}
-                  >
-                    {form.requestQuote && (
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    )}
-                    Get a Free Quote
-                  </button>
                 </div>
 
                 <div>

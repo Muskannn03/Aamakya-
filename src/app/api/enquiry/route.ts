@@ -252,7 +252,6 @@ async function sendEnquiryEmail(
         `Email: ${safeEmail}`,
         `Phone: ${safePhone}`,
         `Service Required: ${safeService}`,
-        `Free Quote Requested: ${data.requestQuote ? "Yes" : "No"}`,
         ``,
         `Project Description:`,
         data.description,
@@ -323,7 +322,6 @@ export async function POST(req: NextRequest) {
       email: parsed.data.email,
       phone: parsed.data.phone,
       service: parsed.data.service,
-      requestQuote: parsed.data.requestQuote,
       description: parsed.data.description,
       submittedAt: new Date().toISOString(),
     };
