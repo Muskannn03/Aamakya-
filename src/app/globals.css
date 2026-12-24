@@ -103,12 +103,41 @@ body {
   color: var(--warm-beige);
 }
 
+.contact-card-icon--gmail .contact-icon-brand {
+  display: none;
+}
+
+.contact-card:hover .contact-card-icon--gmail,
+.contact-card:focus-within .contact-card-icon--gmail {
+  background-color: #ffffff;
+  border-color: rgba(43, 62, 41, 0.14);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.contact-card:hover .contact-card-icon--gmail .contact-icon-mono,
+.contact-card:focus-within .contact-card-icon--gmail .contact-icon-mono {
+  display: none;
+}
+
+.contact-card:hover .contact-card-icon--gmail .contact-icon-brand,
+.contact-card:focus-within .contact-card-icon--gmail .contact-icon-brand {
+  display: block;
+}
+
+.contact-card-icon--phone:hover,
+.contact-card:hover .contact-card-icon--phone,
+.contact-card:focus-within .contact-card-icon--phone {
+  background-color: #1a73e8;
+  border-color: #1a73e8;
+  color: #ffffff;
+}
+
 .contact-card-icon--whatsapp:hover,
 .contact-card:hover .contact-card-icon--whatsapp,
 .contact-card:focus-within .contact-card-icon--whatsapp {
-  background-color: #1e7f43;
-  border-color: #1e7f43;
-  color: #f7f4eb;
+  background-color: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
 }
 
 .contact-card-icon--instagram:hover,

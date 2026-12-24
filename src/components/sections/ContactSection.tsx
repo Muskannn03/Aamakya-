@@ -16,6 +16,7 @@ import {
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import InstagramIcon from "@/components/InstagramIcon";
+import GmailIcon from "@/components/GmailIcon";
 
 interface FormState {
   fullName: string;
@@ -199,8 +200,12 @@ export default function ContactSection() {
 
             <div className="contact-list mt-2">
               <div className="contact-card">
-                <div className="contact-card-icon">
-                  <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
+                <div className="contact-card-icon contact-card-icon--gmail">
+                  <Mail
+                    className="w-[18px] h-[18px] contact-icon-mono"
+                    aria-hidden="true"
+                  />
+                  <GmailIcon className="w-[19px] h-[19px] contact-icon-brand" />
                 </div>
                 <a
                   href="mailto:aamakyatechnologies@gmail.com"
@@ -246,8 +251,13 @@ export default function ContactSection() {
               </div>
 
               <div className="contact-card">
-                <div className="contact-card-icon">
-                  <Phone className="w-[18px] h-[18px]" aria-hidden="true" />
+                <div className="contact-card-icon contact-card-icon--phone">
+                  <Phone
+                    className="w-[18px] h-[18px]"
+                    fill="currentColor"
+                    strokeWidth={1.25}
+                    aria-hidden="true"
+                  />
                 </div>
                 <a href="tel:+919920894980" className="contact-card-link">
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
