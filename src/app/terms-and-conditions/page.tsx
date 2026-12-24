@@ -81,10 +81,10 @@ export default function TermsPage() {
             For any questions regarding these Terms &amp; Conditions, please
             reach out to{" "}
             <a
-              href="mailto:aaamkyatechnologies@gmail.com"
+              href="mailto:aamakyatechnologies@gmail.com"
               className="font-semibold text-forest underline hover:text-moss"
             >
-              aaamkyatechnologies@gmail.com
+              aamakyatechnologies@gmail.com
             </a>
             .
           </p>

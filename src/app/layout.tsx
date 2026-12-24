@@ -154,13 +154,13 @@ const structuredData = {
         { "@type": "Person", name: "Muskan Kapri" },
         { "@type": "Person", name: "Aman Yadav" },
       ],
-      email: "aaamkyatechnologies@gmail.com",
+      email: "aamakyatechnologies@gmail.com",
       telephone: "+91-99208-94980",
       contactPoint: [
         {
           "@type": "ContactPoint",
           telephone: "+91-99208-94980",
-          email: "aaamkyatechnologies@gmail.com",
+          email: "aamakyatechnologies@gmail.com",
           contactType: "customer service",
           areaServed: "IN",
           availableLanguage: ["English", "Hindi"],
@@ -192,7 +192,7 @@ const structuredData = {
       url: siteUrl,
       image: `${siteUrl}/images/logo-full.jpg`,
       telephone: "+91-99208-94980",
-      email: "aaamkyatechnologies@gmail.com",
+      email: "aamakyatechnologies@gmail.com",
       areaServed: "IN",
       hasOfferCatalog: {
         "@type": "OfferCatalog",

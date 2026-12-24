@@ -83,10 +83,10 @@ export default function PrivacyPolicyPage() {
             If you have any questions about this Privacy Policy or wish to
             request deletion of your enquiry data, please contact us at{" "}
             <a
-              href="mailto:aaamkyatechnologies@gmail.com"
+              href="mailto:aamakyatechnologies@gmail.com"
               className="font-semibold text-forest underline hover:text-moss"
             >
-              aaamkyatechnologies@gmail.com
+              aamakyatechnologies@gmail.com
             </a>{" "}
             or call{" "}
             <a
