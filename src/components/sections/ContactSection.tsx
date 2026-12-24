@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Mail,
@@ -9,6 +9,9 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
+  ArrowUpRight,
+  Copy,
+  Check,
 } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -40,7 +43,63 @@ export default function ContactSection() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [copiedKey, setCopiedKey] = useState<"email" | "phone" | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (
+    e: React.MouseEvent<HTMLButtonElement>,
+    key: "email" | "phone",
+    value: string
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = value;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(temp);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setCopiedKey(key);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedKey(null);
+      }, 1800);
+    }
+  };
 
   const clearError = () => {
     if (status === "error") {
@@ -139,77 +198,138 @@ export default function ContactSection() {
             </div>
 
             <div className="space-y-4 pt-2">
-              <a
-                href="mailto:aamakyatechnologies@gmail.com"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-sage transition-colors group"
-              >
+              <div className="contact-card group">
                 <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <a
+                  href="mailto:aamakyatechnologies@gmail.com"
+                  className="contact-card-link"
+                >
                   <p className="text-xs font-semibold uppercase tracking-wider text-moss">
                     Official Email
                   </p>
                   <p className="text-sm font-bold text-forest break-all">
                     aamakyatechnologies@gmail.com
                   </p>
+                </a>
+                <div className="contact-card-actions">
+                  <button
+                    type="button"
+                    onClick={(e) =>
+                      handleCopy(e, "email", "aamakyatechnologies@gmail.com")
+                    }
+                    className="contact-copy-btn"
+                    data-copied={copiedKey === "email"}
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                  >
+                    {copiedKey === "email" ? (
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                    <span
+                      role="status"
+                      aria-live="polite"
+                      data-visible={copiedKey === "email"}
+                      className="contact-copy-tooltip"
+                    >
+                      {copiedKey === "email" ? "Copied!" : ""}
+                    </span>
+                  </button>
+                  <ArrowUpRight
+                    className="w-4 h-4 contact-card-arrow"
+                    aria-hidden="true"
+                  />
                 </div>
-              </a>
+              </div>
 
-              <a
-                href="tel:+919920894980"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-sage transition-colors group"
-              >
+              <div className="contact-card group">
                 <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-moss transition-colors">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div>
+                <a href="tel:+919920894980" className="contact-card-link">
                   <p className="text-xs font-semibold uppercase tracking-wider text-moss">
                     Phone Number
                   </p>
                   <p className="text-sm font-bold text-forest">
                     +91 99208 94980
                   </p>
+                </a>
+                <div className="contact-card-actions">
+                  <button
+                    type="button"
+                    onClick={(e) => handleCopy(e, "phone", "+91 99208 94980")}
+                    className="contact-copy-btn"
+                    data-copied={copiedKey === "phone"}
+                    aria-label="Copy phone number"
+                    title="Copy phone number"
+                  >
+                    {copiedKey === "phone" ? (
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                    <span
+                      role="status"
+                      aria-live="polite"
+                      data-visible={copiedKey === "phone"}
+                      className="contact-copy-tooltip"
+                    >
+                      {copiedKey === "phone" ? "Copied!" : ""}
+                    </span>
+                  </button>
+                  <ArrowUpRight
+                    className="w-4 h-4 contact-card-arrow"
+                    aria-hidden="true"
+                  />
                 </div>
-              </a>
+              </div>
 
-              <a
-                href="https://wa.me/919321144967"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-[#25D366]/60 transition-colors group"
-              >
+              <div className="contact-card group">
                 <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-[#1E8E4A] transition-colors">
                   <WhatsAppIcon className="w-5 h-5" />
                 </div>
-                <div>
+                <a
+                  href="https://wa.me/919321144967"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card-link"
+                >
                   <p className="text-xs font-semibold uppercase tracking-wider text-moss">
                     WhatsApp
                   </p>
                   <p className="text-sm font-bold text-forest">
                     +91 93211 44967
                   </p>
-                </div>
-              </a>
+                </a>
+                <ArrowUpRight
+                  className="w-4 h-4 contact-card-arrow"
+                  aria-hidden="true"
+                />
+              </div>
 
-              <a
-                href="https://www.instagram.com/aamakya/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-offwhite border border-forest/10 hover:border-[#E1306C]/50 transition-colors group"
-              >
+              <div className="contact-card group">
                 <div className="w-11 h-11 rounded-xl bg-forest text-beige flex items-center justify-center shrink-0 group-hover:bg-[#E1306C] transition-colors">
                   <InstagramIcon className="w-5 h-5" />
                 </div>
-                <div>
+                <a
+                  href="https://www.instagram.com/aamakya/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card-link"
+                >
                   <p className="text-xs font-semibold uppercase tracking-wider text-moss">
                     Instagram
                   </p>
-                  <p className="text-sm font-bold text-forest">
-                    @aamakya
-                  </p>
-                </div>
-              </a>
+                  <p className="text-sm font-bold text-forest">@aamakya</p>
+                </a>
+                <ArrowUpRight
+                  className="w-4 h-4 contact-card-arrow"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
           </motion.div>
 
