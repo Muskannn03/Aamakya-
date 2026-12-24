@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Briefcase, MessageSquare } from "lucide-react";
 
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -81,17 +80,15 @@ export default function HeroSection() {
             >
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-forest text-beige font-semibold text-base whitespace-nowrap hover:bg-moss transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+                className="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-forest text-beige font-semibold text-base whitespace-nowrap hover:bg-moss transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
               >
                 Get a Free Consultation
-                <MessageSquare className="w-4 h-4 shrink-0" />
               </a>
               <a
                 href="#work"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-beige/70 text-forest border border-forest/20 font-semibold text-base whitespace-nowrap hover:bg-beige hover:border-forest/40 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+                className="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-beige/70 text-forest border border-forest/20 font-semibold text-base whitespace-nowrap hover:bg-beige hover:border-forest/40 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
               >
                 Explore Our Work
-                <Briefcase className="w-4 h-4 shrink-0" />
               </a>
             </motion.div>
           </div>
