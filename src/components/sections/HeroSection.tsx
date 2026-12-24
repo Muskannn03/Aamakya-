@@ -67,9 +67,8 @@ export default function HeroSection() {
               transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
               className="text-lg sm:text-xl text-forest/80 max-w-2xl leading-relaxed"
             >
-              From powerful websites to innovative digital solutions, Aamakya
-              Technologies helps businesses transform ideas into meaningful
-              digital experiences.
+              We design and build fast, mobile-first websites, booking portals,
+              and custom web tools that turn visitors into customers.
             </motion.p>
 
             <motion.div
