@@ -76,7 +76,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 relative py-14 lg:py-20 bg-[#F4F2EA] dark:bg-[#0A1A14] border-t border-[#18382B]/10 dark:border-[#7BA895]/20 overflow-hidden transition-colors duration-300"
+      className="scroll-mt-20 relative py-14 lg:py-20 bg-[#EFE8D6] dark:bg-[#0A1A14] border-t border-[#18382B]/10 dark:border-[#7BA895]/20 overflow-hidden transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
