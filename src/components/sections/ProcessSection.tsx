@@ -97,8 +97,13 @@ export default function ProcessSection() {
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   className="group h-full min-h-[270px] rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#F7F1E5] via-[#F3EBDD] to-[#E5DBC6] hover:from-[#2A472D] hover:via-[#243D27] hover:to-[#1B2F1E] text-[#243D27] hover:text-[#F3EBDD] border border-[#9BA889]/55 hover:border-[#D9AD45]/70 px-7 pt-10 pb-9 flex flex-col items-center text-center justify-between shadow-[0_18px_38px_rgba(36,61,39,0.14),inset_0_2px_2px_rgba(255,255,255,0.85)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.32),inset_0_1px_2px_rgba(243,235,221,0.22)] transition-colors duration-500"
                 >
+                  {/* Phase Pill */}
+                  <span className="px-3.5 py-1 rounded-full bg-[#243D27]/10 group-hover:bg-[#F3EBDD]/15 border border-[#9BA889]/40 font-mono text-[11px] font-bold uppercase tracking-[0.18em] transition-colors duration-300">
+                    Phase {step.number}
+                  </span>
+
                   {/* Step Medallion */}
-                  <div className="w-14 h-14 rounded-full bg-[#243D27] group-hover:bg-[#F3EBDD] text-[#F3EBDD] group-hover:text-[#243D27] border-2 border-[#D9AD45]/70 flex items-center justify-center font-mono text-lg font-extrabold shadow-md transition-colors duration-300">
+                  <div className="mt-4 w-14 h-14 rounded-full bg-[#243D27] group-hover:bg-[#F3EBDD] text-[#F3EBDD] group-hover:text-[#243D27] border-2 border-[#D9AD45]/70 flex items-center justify-center font-mono text-lg font-extrabold shadow-md transition-colors duration-300">
                     {step.number}
                   </div>
 
