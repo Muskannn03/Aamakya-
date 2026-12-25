@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Check,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -51,7 +52,10 @@ export default function ProjectEnquiryForm({
   const [form, setForm] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [serviceOpen, setServiceOpen] = useState(false);
   const firstInputRef = useRef<HTMLInputElement | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const serviceButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!autoFocusFirst) return;
@@ -60,6 +64,34 @@ export default function ProjectEnquiryForm({
     }, 60);
     return () => window.clearTimeout(id);
   }, [autoFocusFirst]);
+
+  useEffect(() => {
+    if (!serviceOpen) return;
+
+    const handleOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setServiceOpen(false);
+      }
+    };
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setServiceOpen(false);
+        serviceButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleEscape, true);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleEscape, true);
+    };
+  }, [serviceOpen]);
 
   const fieldId = (name: string) => `${idPrefix}-${name}`;
 
@@ -86,8 +118,25 @@ export default function ProjectEnquiryForm({
     clearError();
   };
 
+  const handleSelectService = (value: string) => {
+    setForm((prev) => ({
+      ...prev,
+      service: value,
+      ...(value !== CUSTOM_SERVICE_OPTION ? { customService: "" } : {}),
+    }));
+    setServiceOpen(false);
+    clearError();
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.service) {
+      setStatus("error");
+      setFeedback("Please select a service.");
+      setServiceOpen(true);
+      serviceButtonRef.current?.focus();
+      return;
+    }
     setStatus("loading");
     setFeedback("");
 
@@ -136,7 +185,7 @@ export default function ProjectEnquiryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`relative rounded-[28px] bg-[radial-gradient(circle_at_top_left,_#265845_0%,_#1C4133_45%,_#143026_100%)] border border-[#5EA989]/25 shadow-[0_24px_60px_rgba(16,44,34,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] p-6 sm:p-8 overflow-hidden ${className}`}
+      className={`relative rounded-[28px] bg-[radial-gradient(circle_at_top_left,_#265845_0%,_#1C4133_45%,_#143026_100%)] border border-[#5EA989]/25 shadow-[0_24px_60px_rgba(16,44,34,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] p-6 sm:p-8 overflow-visible ${className}`}
     >
       {/* Form Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/[0.1]">
@@ -268,46 +317,85 @@ export default function ProjectEnquiryForm({
           </div>
         </div>
 
-        {/* Service Dropdown Selector */}
+        {/* Custom Downward Service Dropdown */}
         <div>
-          <label
-            htmlFor={fieldId("service")}
+          <span
+            id={fieldId("service-label")}
             className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
           >
             Service Required <span className="text-[#E39C5C]">*</span>
-          </label>
-          <div className="relative">
-            <select
+          </span>
+          <div ref={dropdownRef} className="relative">
+            <button
+              ref={serviceButtonRef}
               id={fieldId("service")}
-              name="service"
-              required
-              value={form.service}
-              onChange={handleChange}
-              className={`w-full appearance-none px-4 pr-10 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all cursor-pointer ${
-                form.service ? "text-[#F5F8F6]" : "text-[#9CB2A8]"
-              }`}
+              type="button"
+              role="combobox"
+              aria-labelledby={fieldId("service-label")}
+              aria-haspopup="listbox"
+              aria-expanded={serviceOpen}
+              aria-controls={fieldId("service-listbox")}
+              onClick={() => setServiceOpen((prev) => !prev)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setServiceOpen(true);
+                }
+              }}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-left transition-all cursor-pointer focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 ${
+                serviceOpen
+                  ? "bg-white/[0.12] border-[#49C58D]/75 ring-2 ring-[#38C988]/20"
+                  : "border-white/[0.17] hover:bg-white/[0.11]"
+              } ${form.service ? "text-[#F5F8F6]" : "text-[#9CB2A8]"}`}
             >
-              <option
-                value=""
-                disabled
-                className="bg-[#143026] text-[#9CB2A8]"
+              <span className="truncate">
+                {form.service || "Select a service..."}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#9CB2A8] shrink-0 transition-transform duration-200 ${
+                  serviceOpen ? "rotate-180 text-[#6BE2B0]" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {serviceOpen && (
+              <ul
+                id={fieldId("service-listbox")}
+                role="listbox"
+                aria-labelledby={fieldId("service-label")}
+                className="absolute left-0 right-0 top-full mt-1.5 z-50 max-h-52 overflow-y-auto rounded-xl bg-[#0F281F] border border-[#5EA989]/35 shadow-[0_20px_48px_rgba(0,0,0,0.5)] py-1.5 overscroll-contain"
               >
-                Select a service...
-              </option>
-              {SERVICE_OPTIONS.map((opt) => (
-                <option
-                  key={opt}
-                  value={opt}
-                  className="bg-[#143026] text-[#F5F8F6]"
-                >
-                  {opt}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CB2A8]"
-              aria-hidden="true"
-            />
+                {SERVICE_OPTIONS.map((opt) => {
+                  const isSelected = form.service === opt;
+                  return (
+                    <li
+                      key={opt}
+                      role="option"
+                      aria-selected={isSelected}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleSelectService(opt)}
+                        className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm transition-colors cursor-pointer ${
+                          isSelected
+                            ? "bg-[#24A472]/28 text-white font-medium"
+                            : "text-[#E2ECE7] hover:bg-[#1A4234] hover:text-white"
+                        }`}
+                      >
+                        <span className="truncate">{opt}</span>
+                        {isSelected && (
+                          <Check
+                            className="w-4 h-4 text-[#6BE2B0] shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
           {form.service === CUSTOM_SERVICE_OPTION && (
             <div className="mt-3">
