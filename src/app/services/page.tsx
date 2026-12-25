@@ -6,16 +6,16 @@ import ServiceCardGrid from "@/components/ServiceCardGrid";
 import OpenEnquiryButton from "@/components/OpenEnquiryButton";
 
 export const metadata: Metadata = {
-  title: "All 15 Services",
+  title: "Our Services",
   description:
-    "Explore all 15 digital services offered by Aamakya Technologies — from web and app development to ERP, hotel management, booking portals, e-commerce, UI/UX, SEO, and IT consulting.",
+    "Explore all digital services offered by Aamakya Technologies — from web and app development to ERP, hotel management, booking portals, e-commerce, UI/UX, SEO, and IT consulting.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "All 15 Services | Aamakya Technologies",
+    title: "Our Services | Aamakya Technologies",
     description:
-      "Explore all 15 digital services offered by Aamakya Technologies — websites, apps, e-commerce stores, ERP, booking portals, and ongoing IT solutions.",
+      "Explore all digital services offered by Aamakya Technologies — websites, apps, e-commerce stores, ERP, booking portals, and ongoing IT solutions.",
     url: "/services",
     type: "website",
   },
@@ -43,7 +43,7 @@ export default function AllServicesPage() {
             </div>
 
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#243D27] dark:text-[#F4F2EA] leading-[1.12]">
-              All 15 Digital Services
+              All Our Digital Services
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-[#536747] dark:text-[#9AB2A7] leading-relaxed">
