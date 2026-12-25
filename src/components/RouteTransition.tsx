@@ -88,7 +88,7 @@ export default function RouteTransitionOverlay() {
     setPhase("exiting");
     const doneId = window.setTimeout(() => {
       setPhase("idle");
-    }, 520);
+    }, 420);
     timersRef.current.push(doneId);
   }, [clearTimers]);
 
@@ -107,12 +107,12 @@ export default function RouteTransitionOverlay() {
           window.scrollTo({ top: 0, behavior: "instant" });
         }
         router.push(detail.href, { scroll: false });
-      }, 450);
+      }, 380);
 
-      // Hold the branded curtain smoothly for ~2s total before revealing
+      // Hold the branded curtain smoothly for ~1.5s total before revealing
       const holdExitId = window.setTimeout(() => {
         triggerExit();
-      }, 1500);
+      }, 1100);
 
       // Hard failsafe so the curtain can never remain stuck
       const failsafeId = window.setTimeout(() => {
@@ -140,7 +140,7 @@ export default function RouteTransitionOverlay() {
           animate={{ y: phase === "entering" ? "0%" : "-100%" }}
           exit={{ y: "-100%" }}
           transition={{
-            duration: phase === "entering" ? 0.45 : 0.5,
+            duration: phase === "entering" ? 0.38 : 0.4,
             ease: [0.76, 0, 0.24, 1],
           }}
           aria-hidden="true"
