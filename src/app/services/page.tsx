@@ -38,18 +38,18 @@ export default function AllServicesPage() {
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="w-8 h-[2px] bg-[#D9AD45]" />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#243D27] dark:text-[#E2BD70]">
-                Full Service Catalog
+                What We Build
               </span>
             </div>
 
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#243D27] dark:text-[#F4F2EA] leading-[1.12]">
-              All Our Digital Services
+              Digital Solutions Built to Scale
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-[#536747] dark:text-[#9AB2A7] leading-relaxed">
-              Every web, mobile, e-commerce, automation, and management solution
-              we craft — arranged A to Z so you can find exactly what your
-              business needs.
+              From custom web and mobile apps to automated workflows and
+              management portals—everything you need to run and grow your
+              business online.
             </p>
             <div className="mt-5 w-14 h-0.5 rounded-full bg-[#9BA889]" />
           </div>
