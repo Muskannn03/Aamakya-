@@ -160,21 +160,16 @@ export default function ProjectEnquiryForm({
             Project Enquiry Brief
           </span>
         </div>
-        <div className="flex items-center gap-2.5 shrink-0">
-          <span className="px-3 py-1 rounded-full bg-white/[0.08] border border-white/[0.14] font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#D9E6DF]">
-            Response &lt; 24h
-          </span>
-          {onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close project enquiry form"
-              className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.16] text-[#D9E6DF] hover:bg-white/[0.16] hover:text-white hover:border-[#6BE2B0]/50 inline-flex items-center justify-center transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#49C58D]/70"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close project enquiry form"
+            className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.16] text-[#D9E6DF] hover:bg-white/[0.16] hover:text-white hover:border-[#6BE2B0]/50 inline-flex items-center justify-center transition-all cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#49C58D]/70"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       <div className="space-y-5">
