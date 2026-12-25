@@ -101,8 +101,8 @@ export const enquirySchema = z
       .string()
       .transform((v) => v.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim())
       .refine(
-        (v) => v.length >= 10,
-        "Please provide a brief project description (min 10 characters)"
+        (v) => v.length >= 1,
+        "Please provide a brief project description"
       )
       .refine(
         (v) => v.length <= 3000,

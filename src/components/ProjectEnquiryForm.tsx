@@ -462,7 +462,6 @@ export default function ProjectEnquiryForm({
             name="description"
             rows={3}
             required
-            minLength={10}
             maxLength={3000}
             value={form.description}
             onChange={handleChange}
