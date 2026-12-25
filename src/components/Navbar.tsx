@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,11 +19,13 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const mobileOpenRef = useRef(false);
+  const overLightHero = pathname === "/" && !scrolled && !mobileOpen;
 
   useEffect(() => {
     mobileOpenRef.current = mobileOpen;
@@ -105,7 +108,11 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium whitespace-nowrap text-forest/80 hover:text-forest transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sage after:transition-all after:duration-300 hover:after:w-full"
+              className={`text-sm font-medium whitespace-nowrap transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:transition-all after:duration-300 hover:after:w-full ${
+                overLightHero
+                  ? "text-[#3B4929]/85 hover:text-[#3B4929] after:bg-[#8D9B6D]"
+                  : "text-forest/80 hover:text-forest after:bg-sage"
+              }`}
             >
               {link.label}
             </Link>
@@ -114,11 +121,21 @@ export default function Navbar() {
 
         {/* Desktop CTA & Theme Toggle */}
         <div className="hidden lg:flex items-center gap-3">
-          <ThemeToggle />
+          <ThemeToggle
+            className={
+              overLightHero
+                ? "!border-[#3B4929]/20 !bg-[#F7F4EB]/80 !text-[#3B4929] [&_svg]:!text-[#3B4929] hover:!bg-[#E8E0C9] hover:!border-[#3B4929]/35 focus-visible:!ring-offset-[#F7F4EB]"
+                : ""
+            }
+          />
           <button
             type="button"
             onClick={() => setEnquiryOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] dark:shadow-[0_4px_16px_rgba(226,189,112,0.2)] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+              overLightHero
+                ? "bg-[#243D27] text-[#F3EBDD] hover:bg-[#3B5237] focus-visible:ring-[#3B4929]/50 focus-visible:ring-offset-[#F7F4EB]"
+                : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] dark:shadow-[0_4px_16px_rgba(226,189,112,0.2)] focus-visible:ring-forest/50 focus-visible:ring-offset-offwhite"
+            }`}
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -127,7 +144,13 @@ export default function Navbar() {
 
         {/* Mobile & Tablet Actions */}
         <div className="lg:hidden flex items-center gap-2">
-          <ThemeToggle />
+          <ThemeToggle
+            className={
+              overLightHero
+                ? "!border-[#3B4929]/20 !bg-[#F7F4EB]/80 !text-[#3B4929] [&_svg]:!text-[#3B4929] hover:!bg-[#E8E0C9] hover:!border-[#3B4929]/35 focus-visible:!ring-offset-[#F7F4EB]"
+                : ""
+            }
+          />
           <button
             type="button"
             onClick={() => {
@@ -137,7 +160,11 @@ export default function Navbar() {
                 return next;
               });
             }}
-            className="p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
+            className={`p-2 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 ${
+              overLightHero
+                ? "text-[#3B4929] hover:bg-[#E8E0C9]/70 focus-visible:ring-[#3B4929]/50"
+                : "text-forest hover:bg-beige/60 focus-visible:ring-forest/50"
+            }`}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
