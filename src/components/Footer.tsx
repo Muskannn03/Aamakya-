@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import InstagramIcon from "@/components/InstagramIcon";
+import { CUSTOM_SERVICE_OPTION, SERVICE_OPTIONS } from "@/lib/enquiry";
 
 const quickLinks = [
   { label: "About Us", href: "/#about" },
@@ -13,22 +14,20 @@ const quickLinks = [
   { label: "Contact Us", href: "/#contact" },
 ];
 
-const serviceLinks = [
-  { label: "Website Design & Development", href: "/#services" },
-  { label: "Software Development", href: "/#services" },
-  { label: "UI/UX Design", href: "/#services" },
-  { label: "SEO & Digital Optimization", href: "/#services" },
-  { label: "Website Maintenance", href: "/#services" },
-  { label: "IT Consulting & Solutions", href: "/#services" },
-];
+const serviceLinks = SERVICE_OPTIONS.filter(
+  (service) => service !== CUSTOM_SERVICE_OPTION
+).map((label) => ({
+  label,
+  href: "/#services",
+}));
 
 export default function Footer() {
   return (
     <footer className="bg-[#3B4929] dark:bg-[#08130F] text-[#E8E0C9] dark:text-[#D9E5DF] border-t border-[#8D9B6D]/20 dark:border-[#7BA895]/20 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand Column */}
-          <div className="lg:col-span-1 space-y-5">
+          <div className="lg:col-span-3 space-y-5">
             <Link href="/" className="inline-block">
               <div className="relative w-48 h-16 rounded-lg overflow-hidden border border-[#E8E0C9]/15">
                 <Image
@@ -54,7 +53,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F3EBDD] mb-5">
               Quick Links
             </h3>
@@ -74,16 +73,16 @@ export default function Footer() {
           </div>
 
           {/* Services */}
-          <div>
+          <div className="md:col-span-2 lg:col-span-4">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F3EBDD] mb-5">
               Services
             </h3>
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
               {serviceLinks.map((service) => (
                 <li key={service.label}>
                   <Link
                     href={service.href}
-                    className="text-sm text-[#E8E0C9]/75 hover:text-[#F3EBDD] transition-colors"
+                    className="text-sm text-[#E8E0C9]/75 hover:text-[#F3EBDD] transition-colors leading-snug inline-block"
                   >
                     {service.label}
                   </Link>
@@ -93,7 +92,7 @@ export default function Footer() {
           </div>
 
           {/* Contact Details */}
-          <div>
+          <div className="md:col-span-2 lg:col-span-3">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F3EBDD] mb-5">
               Get in Touch
             </h3>
