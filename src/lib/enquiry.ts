@@ -3,12 +3,15 @@ import { z } from "zod";
 export const CUSTOM_SERVICE_OPTION = "Other / Custom" as const;
 
 export const SERVICE_OPTIONS = [
-  "Website Design & Development",
+  "App Development",
+  "E-Commerce Website Development",
+  "E-Commerce Website Redesign",
+  "IT Consulting & Solutions",
+  "SEO & Digital Optimization",
   "Software Development",
   "UI/UX Design",
-  "SEO & Digital Optimization",
+  "Website Design & Development",
   "Website Maintenance",
-  "IT Consulting & Solutions",
   CUSTOM_SERVICE_OPTION,
 ] as const;
 
