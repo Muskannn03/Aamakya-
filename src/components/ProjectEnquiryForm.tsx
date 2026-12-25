@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   Check,
   CheckCircle2,
@@ -338,8 +339,16 @@ export default function ProjectEnquiryForm({
     >
       {/* Form Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/[0.1]">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#38C988] shadow-[0_0_10px_rgba(56,201,136,0.8)] shrink-0" />
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden border border-white/15 shadow-sm shrink-0 bg-[#1B331F]">
+            <Image
+              src="/images/logo-mark.jpg"
+              alt="Aamakya Technologies Logo"
+              fill
+              sizes="36px"
+              className="object-cover"
+            />
+          </div>
           <span
             id={titleId}
             className="font-heading text-lg sm:text-[1.2rem] font-semibold text-[#F4F7F5] tracking-[-0.01em]"
