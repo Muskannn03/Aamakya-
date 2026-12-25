@@ -1,17 +1,26 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import {
-  Monitor,
+  Smartphone,
+  UserCheck,
+  CalendarCheck,
+  LayoutDashboard,
+  Store,
+  ShoppingCart,
+  RefreshCw,
+  Building2,
+  Hotel,
+  Layers,
+  TrendingUp,
   Code2,
   PenTool,
-  TrendingUp,
+  Monitor,
   Settings,
-  Layers,
   ArrowRight,
 } from "lucide-react";
+import { openEnquiryModal } from "@/components/EnquiryModal";
 
 interface ServiceItem {
   id: string;
@@ -27,63 +36,111 @@ interface ServiceItem {
 
 const services: ServiceItem[] = [
   {
-    id: "website-design-development",
-    icon: Monitor,
-    title: "Website Design & Development",
+    id: "app-development",
+    icon: Smartphone,
+    title: "App Development",
     description:
-      "High-performing, responsive websites engineered to represent your brand and convert visitors into clients.",
-    tags: ["Business Websites", "Portfolios", "E-commerce"],
+      "Fast, intuitive mobile and web applications built for Android, iOS, and modern cross-platform experiences.",
+    tags: ["Mobile Apps", "iOS & Android", "Cross-Platform"],
     theme: "forest",
     baseRadius: "36px 72px 44px 64px",
     hoverRadius: "56px 40px 64px 36px",
     offsetClass: "lg:translate-y-0",
   },
   {
-    id: "software-development",
-    icon: Code2,
-    title: "Software Development",
+    id: "attendance-member-check-in-systems",
+    icon: UserCheck,
+    title: "Attendance & Member Check-In Systems",
     description:
-      "Tailored software systems built to streamline operations, automate workflows, and scale your business.",
-    tags: ["Custom Solutions", "Web Apps", "Automation"],
+      "Smart digital attendance, QR check-ins, and membership tracking systems for gyms, studios, offices, and events.",
+    tags: ["QR Check-In", "Memberships", "Real-Time Logs"],
     theme: "beige",
     baseRadius: "64px 36px 56px 44px",
     hoverRadius: "40px 60px 36px 64px",
     offsetClass: "lg:translate-y-0",
   },
   {
-    id: "ui-ux-design",
-    icon: PenTool,
-    title: "UI/UX Design",
+    id: "booking-queue-appointment-portals",
+    icon: CalendarCheck,
+    title: "Booking, Queue & Appointment Portals",
     description:
-      "Human-centered interfaces that balance visual sophistication with intuitive user experiences.",
-    tags: ["Interface Design", "UX Strategy", "Prototypes"],
+      "Effortless online scheduling, token queues, and automated confirmation portals that save time for teams and clients.",
+    tags: ["Online Booking", "Queue Tokens", "Reminders"],
     theme: "forest",
     baseRadius: "44px 64px 36px 72px",
     hoverRadius: "60px 44px 56px 40px",
     offsetClass: "lg:translate-y-0",
   },
   {
-    id: "seo-digital-optimization",
-    icon: TrendingUp,
-    title: "SEO & Digital Optimization",
+    id: "cms-admin-panel-store",
+    icon: LayoutDashboard,
+    title: "CMS / Admin-Panel Store",
     description:
-      "Data-driven strategies to improve search visibility, performance and organic digital reach.",
-    tags: ["SEO", "Web Vitals", "Organic Growth"],
+      "Manage products, orders, inventory, and content easily through a clean, custom-built admin dashboard.",
+    tags: ["Admin Panel", "CMS", "Order Control"],
     theme: "beige",
     baseRadius: "56px 40px 68px 36px",
     hoverRadius: "36px 64px 44px 60px",
     offsetClass: "lg:translate-y-0",
   },
   {
-    id: "website-maintenance",
-    icon: Settings,
-    title: "Website Maintenance",
+    id: "digital-catalog-whatsapp-ordering-store",
+    icon: Store,
+    title: "Digital Catalog & WhatsApp Ordering Store",
     description:
-      "Proactive care, security updates and reliable technical support for your digital assets.",
-    tags: ["Updates", "Security", "Performance"],
+      "Interactive product catalogs that let customers browse effortlessly and place orders directly via WhatsApp.",
+    tags: ["Digital Catalog", "WhatsApp Orders", "Mobile-First"],
     theme: "forest",
     baseRadius: "40px 68px 48px 56px",
     hoverRadius: "64px 36px 60px 40px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "e-commerce-website-development",
+    icon: ShoppingCart,
+    title: "E-Commerce Website Development",
+    description:
+      "Scalable online storefronts with smooth checkout flows, payment gateways, and conversion-focused product pages.",
+    tags: ["Online Stores", "Payments", "Inventory"],
+    theme: "beige",
+    baseRadius: "68px 40px 44px 60px",
+    hoverRadius: "44px 60px 64px 36px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "e-commerce-website-redesign",
+    icon: RefreshCw,
+    title: "E-Commerce Website Redesign",
+    description:
+      "Modernize your existing store with faster load times, refreshed visuals, and higher-converting checkout journeys.",
+    tags: ["Store Redesign", "Speed Boost", "CRO"],
+    theme: "forest",
+    baseRadius: "36px 72px 44px 64px",
+    hoverRadius: "56px 40px 64px 36px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "erp-systems",
+    icon: Building2,
+    title: "ERP Systems",
+    description:
+      "Unified enterprise resource planning software to manage finance, HR, inventory, billing, and daily operations.",
+    tags: ["Operations", "Billing & HR", "Analytics"],
+    theme: "beige",
+    baseRadius: "64px 36px 56px 44px",
+    hoverRadius: "40px 60px 36px 64px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "hotel-management-systems",
+    icon: Hotel,
+    title: "Hotel Management Systems",
+    description:
+      "Streamlined room bookings, guest check-ins, housekeeping status, and billing systems for hotels and stays.",
+    tags: ["Room Bookings", "Front Desk", "Guest Billing"],
+    theme: "forest",
+    baseRadius: "44px 64px 36px 72px",
+    hoverRadius: "60px 44px 56px 40px",
     offsetClass: "lg:translate-y-0",
   },
   {
@@ -94,8 +151,68 @@ const services: ServiceItem[] = [
       "Strategic technology guidance to modernize infrastructure and support business growth.",
     tags: ["IT Strategy", "Integration", "Support"],
     theme: "beige",
+    baseRadius: "56px 40px 68px 36px",
+    hoverRadius: "36px 64px 44px 60px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "seo-digital-optimization",
+    icon: TrendingUp,
+    title: "SEO & Digital Optimization",
+    description:
+      "Data-driven strategies to improve search visibility, performance and organic digital reach.",
+    tags: ["SEO", "Web Vitals", "Organic Growth"],
+    theme: "forest",
+    baseRadius: "40px 68px 48px 56px",
+    hoverRadius: "64px 36px 60px 40px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "software-development",
+    icon: Code2,
+    title: "Software Development",
+    description:
+      "Tailored software systems built to streamline operations, automate workflows, and scale your business.",
+    tags: ["Custom Solutions", "Web Apps", "Automation"],
+    theme: "beige",
     baseRadius: "68px 40px 44px 60px",
     hoverRadius: "44px 60px 64px 36px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "ui-ux-design",
+    icon: PenTool,
+    title: "UI/UX Design",
+    description:
+      "Human-centered interfaces that balance visual sophistication with intuitive user experiences.",
+    tags: ["Interface Design", "UX Strategy", "Prototypes"],
+    theme: "forest",
+    baseRadius: "36px 72px 44px 64px",
+    hoverRadius: "56px 40px 64px 36px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "website-design-development",
+    icon: Monitor,
+    title: "Website Design & Development",
+    description:
+      "High-performing, responsive websites engineered to represent your brand and convert visitors into clients.",
+    tags: ["Business Websites", "Portfolios", "E-commerce"],
+    theme: "beige",
+    baseRadius: "64px 36px 56px 44px",
+    hoverRadius: "40px 60px 36px 64px",
+    offsetClass: "lg:translate-y-0",
+  },
+  {
+    id: "website-maintenance",
+    icon: Settings,
+    title: "Website Maintenance",
+    description:
+      "Proactive care, security updates and reliable technical support for your digital assets.",
+    tags: ["Updates", "Security", "Performance"],
+    theme: "forest",
+    baseRadius: "44px 64px 36px 72px",
+    hoverRadius: "60px 44px 56px 40px",
     offsetClass: "lg:translate-y-0",
   },
 ];
@@ -352,30 +469,24 @@ export default function ServicesSection() {
           {/* Desktop Curved SVG Connector Lines */}
           <svg
             className="pointer-events-none hidden lg:block absolute inset-0 w-full h-full z-0"
-            viewBox="0 0 1200 720"
+            viewBox="0 0 1200 1800"
             fill="none"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path
-              d="M 220 180 C 360 90, 440 250, 600 180 C 760 110, 840 260, 1000 180"
-              stroke="#9BA889"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
-            />
-            <path
-              d="M 200 520 C 380 440, 460 600, 600 510 C 750 420, 860 580, 1020 510"
-              stroke="#9BA889"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
-            />
-            {/* Tiny Golden Nodes */}
-            <circle cx="405" cy="175" r="4" fill="#D9AD45" />
-            <circle cx="805" cy="185" r="4" fill="#D9AD45" />
-            <circle cx="410" cy="515" r="4" fill="#D9AD45" />
-            <circle cx="810" cy="505" r="4" fill="#D9AD45" />
+            {[180, 540, 900, 1260, 1620].map((y, idx) => (
+              <g key={y}>
+                <path
+                  d={`M ${idx % 2 === 0 ? 220 : 200} ${y} C 360 ${y - 90}, 440 ${y + 70}, 600 ${y} C 760 ${y - 70}, 840 ${y + 80}, 1000 ${y}`}
+                  stroke="#9BA889"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                />
+                <circle cx={idx % 2 === 0 ? 405 : 410} cy={y - 2} r="4" fill="#D9AD45" />
+                <circle cx={idx % 2 === 0 ? 805 : 810} cy={y + 3} r="4" fill="#D9AD45" />
+              </g>
+            ))}
           </svg>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 relative z-10 [perspective:1200px]">
@@ -395,7 +506,7 @@ export default function ServicesSection() {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{
                     duration: 0.55,
-                    delay: shouldReduceMotion ? 0 : index * 0.08,
+                    delay: shouldReduceMotion ? 0 : (index % 3) * 0.07,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={service.offsetClass}
@@ -494,16 +605,17 @@ export default function ServicesSection() {
                         ))}
                       </div>
 
-                      <Link
-                        href="/#contact"
-                        aria-label={`Learn more about ${service.title}`}
-                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 group-active:translate-x-1 ${isForest
+                      <button
+                        type="button"
+                        onClick={openEnquiryModal}
+                        aria-label={`Enquire about ${service.title}`}
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer group-hover:translate-x-1 group-active:translate-x-1 ${isForest
                           ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] active:bg-[#D9AD45] hover:text-[#243D27] active:text-[#243D27]"
                           : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747] active:bg-[#536747]"
                           }`}
                       >
                         <ArrowRight className="w-4 h-4" />
-                      </Link>
+                      </button>
                     </div>
                   </motion.article>
                 </motion.div>
