@@ -148,13 +148,8 @@ export default function ProcessSection() {
                     {step.number}
                   </div>
 
-                  {/* Custom Illustration */}
-                  <div className="relative z-10 mt-3 w-full max-w-[210px] aspect-[220/155] flex items-center justify-center">
-                    <Illustration className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03] group-active:scale-[1.03] group-data-[active=true]:scale-[1.03]" />
-                  </div>
-
                   {/* Title & Copy */}
-                  <h3 className="relative z-10 mt-2 font-tagline text-2xl sm:text-[26px] font-bold text-[#1B3322] group-hover:text-[#F3EBDD] group-active:text-[#F3EBDD] group-data-[active=true]:text-[#F3EBDD] tracking-tight leading-tight transition-colors duration-500">
+                  <h3 className="relative z-10 mt-6 font-tagline text-2xl sm:text-[26px] font-bold text-[#1B3322] group-hover:text-[#F3EBDD] group-active:text-[#F3EBDD] group-data-[active=true]:text-[#F3EBDD] tracking-tight leading-tight transition-colors duration-500">
                     {step.title}
                   </h3>
                   <p className="relative z-10 mt-2.5 text-[13px] sm:text-sm text-[#243D27]/78 group-hover:text-[#F3EBDD]/85 group-active:text-[#F3EBDD]/85 group-data-[active=true]:text-[#F3EBDD]/85 leading-relaxed max-w-[240px] transition-colors duration-500">
