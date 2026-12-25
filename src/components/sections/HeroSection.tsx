@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -96,12 +97,20 @@ export default function HeroSection() {
             >
               <a
                 href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("contact");
+                }}
                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#3B4929] text-[#E8E0C9] border border-[#3B4929] font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_#243D27,0_8px_18px_rgba(36,61,39,0.2)] hover:bg-[#51603D] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#243D27,0_12px_24px_rgba(36,61,39,0.25)] active:translate-y-[1px] active:shadow-[0_1px_0_#243D27,0_3px_8px_rgba(36,61,39,0.18)] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70] dark:shadow-[0_3px_0_#B48F43,0_10px_24px_rgba(226,189,112,0.22)] dark:hover:bg-[#ECCD89] dark:hover:shadow-[0_4px_0_#B48F43,0_14px_28px_rgba(226,189,112,0.3)] dark:active:shadow-[0_1px_0_#B48F43,0_4px_10px_rgba(226,189,112,0.2)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B4929]/50 dark:focus-visible:ring-[#E2BD70]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F4EB] dark:focus-visible:ring-offset-[#0A1A14]"
               >
                 Get a Free Consultation
               </a>
               <a
                 href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("work");
+                }}
                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#F7F4EB] text-[#3B4929] border border-[#3B4929]/35 font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_rgba(59,73,41,0.22),0_6px_14px_rgba(36,61,39,0.08)] hover:bg-[#E8E0C9] hover:border-[#3B4929]/50 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(59,73,41,0.28),0_10px_20px_rgba(36,61,39,0.12)] active:translate-y-[1px] active:shadow-[0_1px_0_rgba(59,73,41,0.2),0_2px_6px_rgba(36,61,39,0.08)] dark:bg-[#11261E] dark:text-[#F4F2EA] dark:border-[#7BA895]/35 dark:shadow-[0_3px_0_rgba(0,0,0,0.45),0_6px_18px_rgba(0,0,0,0.3)] dark:hover:bg-[#173328] dark:hover:border-[#E2BD70]/55 dark:hover:shadow-[0_4px_0_rgba(0,0,0,0.5),0_10px_22px_rgba(0,0,0,0.35)] dark:active:shadow-[0_1px_0_rgba(0,0,0,0.4),0_2px_8px_rgba(0,0,0,0.25)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B4929]/50 dark:focus-visible:ring-[#E2BD70]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F4EB] dark:focus-visible:ring-offset-[#0A1A14]"
               >
                 Explore Our Work
