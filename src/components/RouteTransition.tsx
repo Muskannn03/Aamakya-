@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore }
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const emptySubscribe = () => () => {};
@@ -69,7 +69,6 @@ export function TransitionLink({
 
 export default function RouteTransitionOverlay() {
   const router = useRouter();
-  const pathname = usePathname();
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -77,8 +76,6 @@ export default function RouteTransitionOverlay() {
   );
   const [phase, setPhase] = useState<"idle" | "entering" | "exiting">("idle");
   const [label, setLabel] = useState("Our Services");
-  const targetPathRef = useRef<string | null>(null);
-  const hasNavigatedRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -91,9 +88,7 @@ export default function RouteTransitionOverlay() {
     setPhase("exiting");
     const doneId = window.setTimeout(() => {
       setPhase("idle");
-      targetPathRef.current = null;
-      hasNavigatedRef.current = false;
-    }, 450);
+    }, 520);
     timersRef.current.push(doneId);
   }, [clearTimers]);
 
@@ -102,30 +97,29 @@ export default function RouteTransitionOverlay() {
       const detail = (e as CustomEvent<TransitionDetail>).detail;
       if (!detail?.href) return;
 
-      const cleanTargetPath = detail.href.split("#")[0] || "/";
       clearTimers();
-      targetPathRef.current = cleanTargetPath;
-      hasNavigatedRef.current = false;
       setLabel(detail.label || "Aamakya Technologies");
       setPhase("entering");
 
       // Navigate once the curtain covers the viewport cleanly
       const navId = window.setTimeout(() => {
-        hasNavigatedRef.current = true;
         if (!detail.href.includes("#")) {
           window.scrollTo({ top: 0, behavior: "instant" });
         }
         router.push(detail.href, { scroll: false });
-      }, 340);
+      }, 450);
+
+      // Hold the branded curtain smoothly for ~2s total before revealing
+      const holdExitId = window.setTimeout(() => {
+        triggerExit();
+      }, 1500);
 
       // Hard failsafe so the curtain can never remain stuck
       const failsafeId = window.setTimeout(() => {
         setPhase("idle");
-        targetPathRef.current = null;
-        hasNavigatedRef.current = false;
-      }, 2200);
+      }, 4000);
 
-      timersRef.current.push(navId, failsafeId);
+      timersRef.current.push(navId, holdExitId, failsafeId);
     };
 
     window.addEventListener(ROUTE_TRANSITION_EVENT, handleStart);
@@ -133,17 +127,7 @@ export default function RouteTransitionOverlay() {
       window.removeEventListener(ROUTE_TRANSITION_EVENT, handleStart);
       clearTimers();
     };
-  }, [router, clearTimers]);
-
-  useEffect(() => {
-    if (phase !== "entering" || !hasNavigatedRef.current) return;
-    if (targetPathRef.current && pathname === targetPathRef.current) {
-      const revealId = window.setTimeout(() => {
-        triggerExit();
-      }, 140);
-      timersRef.current.push(revealId);
-    }
-  }, [phase, pathname, triggerExit]);
+  }, [router, clearTimers, triggerExit]);
 
   if (!isClient) return null;
 
@@ -156,7 +140,7 @@ export default function RouteTransitionOverlay() {
           animate={{ y: phase === "entering" ? "0%" : "-100%" }}
           exit={{ y: "-100%" }}
           transition={{
-            duration: phase === "entering" ? 0.34 : 0.42,
+            duration: phase === "entering" ? 0.45 : 0.5,
             ease: [0.76, 0, 0.24, 1],
           }}
           aria-hidden="true"
