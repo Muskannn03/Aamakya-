@@ -22,6 +22,7 @@ export const SERVICE_OPTIONS = [
 ] as const;
 
 const PHONE_ALLOWED_RE = /^\+?[0-9\s\-().]+$/;
+const STRICT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 
 function hasControlChars(value: string, allowNewlineAndTab = false): boolean {
   for (let i = 0; i < value.length; i += 1) {
@@ -54,10 +55,27 @@ export function stripHeaderControlChars(value: string): string {
   return out.trim();
 }
 
+export function isValidEmail(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > 254) return false;
+  if (hasControlChars(trimmed)) return false;
+  return STRICT_EMAIL_RE.test(trimmed);
+}
+
 export function isValidPhoneNumber(value: string): boolean {
-  if (!PHONE_ALLOWED_RE.test(value)) return false;
-  const digits = value.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
+  const trimmed = value.trim();
+  if (!PHONE_ALLOWED_RE.test(trimmed)) return false;
+  const digits = trimmed.replace(/\D/g, "");
+  if (trimmed.startsWith("+91")) {
+    return digits.length === 12;
+  }
+  if (trimmed.startsWith("+")) {
+    return digits.length >= 10 && digits.length <= 15;
+  }
+  if (digits.startsWith("91") && digits.length === 12) {
+    return true;
+  }
+  return digits.length === 10;
 }
 
 export const enquirySchema = z
@@ -79,14 +97,20 @@ export const enquirySchema = z
       .string()
       .trim()
       .max(254, "Email address is too long")
-      .email("Please enter a valid email address")
-      .refine((v) => !hasControlChars(v), "Email address contains invalid characters"),
+      .email("Please enter a complete email address (e.g. name@gmail.com)")
+      .refine(
+        isValidEmail,
+        "Please enter a complete email address (e.g. name@gmail.com)"
+      ),
     phone: z
       .string()
       .trim()
-      .min(7, "Please enter a valid phone number")
+      .min(10, "Please enter a valid 10-digit phone number")
       .max(25, "Please enter a valid phone number")
-      .refine(isValidPhoneNumber, "Please enter a valid phone number (7–15 digits)"),
+      .refine(
+        isValidPhoneNumber,
+        "Please enter a valid 10-digit phone number (e.g. 9876543210 or +91 98765 43210)"
+      ),
     service: z.enum(SERVICE_OPTIONS, {
       message: "Please select a valid service",
     }),

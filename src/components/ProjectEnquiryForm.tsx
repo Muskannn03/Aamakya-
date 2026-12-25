@@ -10,7 +10,22 @@ import {
   ChevronDown,
   X,
 } from "lucide-react";
-import { CUSTOM_SERVICE_OPTION, SERVICE_OPTIONS } from "@/lib/enquiry";
+import {
+  CUSTOM_SERVICE_OPTION,
+  SERVICE_OPTIONS,
+  isValidEmail,
+  isValidPhoneNumber,
+} from "@/lib/enquiry";
+
+type FieldErrorKey =
+  | "fullName"
+  | "email"
+  | "phone"
+  | "service"
+  | "customService"
+  | "description";
+
+type FieldErrors = Partial<Record<FieldErrorKey, string>>;
 
 interface FormState {
   fullName: string;
@@ -52,9 +67,14 @@ export default function ProjectEnquiryForm({
   const [form, setForm] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [serviceOpen, setServiceOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const firstInputRef = useRef<HTMLInputElement | null>(null);
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
+  const phoneInputRef = useRef<HTMLInputElement | null>(null);
+  const customServiceInputRef = useRef<HTMLInputElement | null>(null);
+  const descriptionInputRef = useRef<HTMLTextAreaElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const listboxRef = useRef<HTMLUListElement | null>(null);
   const serviceButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -122,10 +142,18 @@ export default function ProjectEnquiryForm({
 
   const fieldId = (name: string) => `${idPrefix}-${name}`;
 
-  const clearError = () => {
+  const clearError = (field?: FieldErrorKey) => {
     if (status === "error") {
       setStatus("idle");
       setFeedback("");
+    }
+    if (field) {
+      setFieldErrors((prev) => {
+        if (!prev[field]) return prev;
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
     }
   };
 
@@ -142,7 +170,7 @@ export default function ProjectEnquiryForm({
         ? { customService: "" }
         : {}),
     }));
-    clearError();
+    clearError(name as FieldErrorKey);
   };
 
   const handleSelectService = (value: string) => {
@@ -153,8 +181,9 @@ export default function ProjectEnquiryForm({
     }));
     setServiceOpen(false);
     setHighlightedIndex(-1);
-    clearError();
+    clearError("service");
     if (value !== CUSTOM_SERVICE_OPTION) {
+      clearError("customService");
       serviceButtonRef.current?.focus({ preventScroll: true });
     }
   };
@@ -203,15 +232,59 @@ export default function ProjectEnquiryForm({
     }
   };
 
+  const validateForm = (): FieldErrors => {
+    const errors: FieldErrors = {};
+
+    if (form.fullName.trim().length < 2) {
+      errors.fullName = "Please enter your full name (min 2 characters).";
+    }
+    if (!isValidEmail(form.email)) {
+      errors.email = "Please enter a complete email address (e.g. name@gmail.com).";
+    }
+    if (!isValidPhoneNumber(form.phone)) {
+      errors.phone = "Please enter a valid 10-digit phone number (e.g. 9876543210 or +91 98765 43210).";
+    }
+    if (!form.service) {
+      errors.service = "Please select a service or choose Other / Custom.";
+    } else if (
+      form.service === CUSTOM_SERVICE_OPTION &&
+      form.customService.trim().length < 2
+    ) {
+      errors.customService = "Please write the service you need (min 2 characters).";
+    }
+    if (form.description.trim().length < 1) {
+      errors.description = "Please enter a brief project description.";
+    }
+
+    return errors;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.service) {
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       setStatus("error");
-      setFeedback("Please select a service.");
-      setServiceOpen(true);
-      serviceButtonRef.current?.focus();
+      setFeedback("Please fix the highlighted fields before submitting.");
+
+      if (errors.fullName) {
+        firstInputRef.current?.focus();
+      } else if (errors.email) {
+        emailInputRef.current?.focus();
+      } else if (errors.phone) {
+        phoneInputRef.current?.focus();
+      } else if (errors.service) {
+        openServiceDropdown();
+        serviceButtonRef.current?.focus();
+      } else if (errors.customService) {
+        customServiceInputRef.current?.focus();
+      } else if (errors.description) {
+        descriptionInputRef.current?.focus();
+      }
       return;
     }
+
+    setFieldErrors({});
     setStatus("loading");
     setFeedback("");
 
@@ -259,6 +332,7 @@ export default function ProjectEnquiryForm({
 
   return (
     <form
+      noValidate
       onSubmit={handleSubmit}
       className={`relative rounded-[28px] bg-[radial-gradient(circle_at_top_left,_#265845_0%,_#1C4133_45%,_#143026_100%)] border border-[#5EA989]/25 shadow-[0_24px_60px_rgba(16,44,34,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] p-6 sm:p-8 overflow-visible ${className}`}
     >
@@ -317,11 +391,19 @@ export default function ProjectEnquiryForm({
               minLength={2}
               maxLength={100}
               autoComplete="name"
+              aria-invalid={Boolean(fieldErrors.fullName)}
               value={form.fullName}
               onChange={handleChange}
               placeholder="John Doe"
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
+              className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
+                fieldErrors.fullName
+                  ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
+                  : "border-white/[0.17] focus:border-[#49C58D]/75 focus:ring-[#38C988]/20"
+              }`}
             />
+            {fieldErrors.fullName && (
+              <p className="mt-1.5 text-[11.5px] text-red-200">{fieldErrors.fullName}</p>
+            )}
           </div>
 
           <div>
@@ -354,17 +436,26 @@ export default function ProjectEnquiryForm({
               Email Address <span className="text-[#E39C5C]">*</span>
             </label>
             <input
+              ref={emailInputRef}
               id={fieldId("email")}
               name="email"
               type="email"
               required
               maxLength={254}
               autoComplete="email"
+              aria-invalid={Boolean(fieldErrors.email)}
               value={form.email}
               onChange={handleChange}
-              placeholder="you@company.com"
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
+              placeholder="you@gmail.com"
+              className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
+                fieldErrors.email
+                  ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
+                  : "border-white/[0.17] focus:border-[#49C58D]/75 focus:ring-[#38C988]/20"
+              }`}
             />
+            {fieldErrors.email && (
+              <p className="mt-1.5 text-[11.5px] text-red-200">{fieldErrors.email}</p>
+            )}
           </div>
 
           <div>
@@ -375,20 +466,28 @@ export default function ProjectEnquiryForm({
               Phone Number <span className="text-[#E39C5C]">*</span>
             </label>
             <input
+              ref={phoneInputRef}
               id={fieldId("phone")}
               name="phone"
               type="tel"
               required
-              minLength={7}
+              minLength={10}
               maxLength={25}
               autoComplete="tel"
-              pattern="^\+?[0-9\s\-().]+$"
-              title="Enter a valid phone number (7–15 digits)"
+              inputMode="tel"
+              aria-invalid={Boolean(fieldErrors.phone)}
               value={form.phone}
               onChange={handleChange}
               placeholder="+91 98765 43210"
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
+              className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
+                fieldErrors.phone
+                  ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
+                  : "border-white/[0.17] focus:border-[#49C58D]/75 focus:ring-[#38C988]/20"
+              }`}
             />
+            {fieldErrors.phone && (
+              <p className="mt-1.5 text-[11.5px] text-red-200">{fieldErrors.phone}</p>
+            )}
           </div>
         </div>
 
@@ -418,10 +517,13 @@ export default function ProjectEnquiryForm({
                 }
               }}
               onKeyDown={handleServiceKeyDown}
-              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-left select-none transition-all cursor-pointer focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 ${
-                serviceOpen
-                  ? "bg-white/[0.12] border-[#49C58D]/75 ring-2 ring-[#38C988]/20"
-                  : "border-white/[0.17] hover:bg-white/[0.11]"
+              aria-invalid={Boolean(fieldErrors.service)}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-left select-none transition-all cursor-pointer focus:outline-none focus:bg-white/[0.12] focus:ring-2 ${
+                fieldErrors.service
+                  ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
+                  : serviceOpen
+                    ? "bg-white/[0.12] border-[#49C58D]/75 ring-2 ring-[#38C988]/20"
+                    : "border-white/[0.17] hover:bg-white/[0.11] focus:border-[#49C58D]/75 focus:ring-[#38C988]/20"
               } ${form.service ? "text-[#F5F8F6]" : "text-[#9CB2A8]"}`}
             >
               <span className="truncate select-none">
@@ -481,6 +583,9 @@ export default function ProjectEnquiryForm({
               </ul>
             )}
           </div>
+          {fieldErrors.service && (
+            <p className="mt-1.5 text-[11.5px] text-red-200">{fieldErrors.service}</p>
+          )}
           {form.service === CUSTOM_SERVICE_OPTION && (
             <div className="mt-3">
               <label
@@ -490,6 +595,7 @@ export default function ProjectEnquiryForm({
                 Specify Your Service <span className="text-[#E39C5C]">*</span>
               </label>
               <input
+                ref={customServiceInputRef}
                 id={fieldId("customService")}
                 name="customService"
                 type="text"
@@ -497,11 +603,21 @@ export default function ProjectEnquiryForm({
                 minLength={2}
                 maxLength={120}
                 autoFocus
+                aria-invalid={Boolean(fieldErrors.customService)}
                 value={form.customService}
                 onChange={handleChange}
                 placeholder="e.g. Mobile App, E-Commerce Store, AI Chatbot..."
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
+                className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
+                  fieldErrors.customService
+                    ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
+                    : "border-white/[0.17] focus:border-[#49C58D]/75 focus:ring-[#38C988]/20"
+                }`}
               />
+              {fieldErrors.customService && (
+                <p className="mt-1.5 text-[11.5px] text-red-200">
+                  {fieldErrors.customService}
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -514,16 +630,25 @@ export default function ProjectEnquiryForm({
             Project Description <span className="text-[#E39C5C]">*</span>
           </label>
           <textarea
+            ref={descriptionInputRef}
             id={fieldId("description")}
             name="description"
             rows={3}
             required
             maxLength={3000}
+            aria-invalid={Boolean(fieldErrors.description)}
             value={form.description}
             onChange={handleChange}
             placeholder="Tell us about your project goals, timeline, and key requirements..."
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all resize-y"
+            className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all resize-y ${
+              fieldErrors.description
+                ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
+                : "border-white/[0.17] focus:border-[#49C58D]/75 focus:ring-[#38C988]/20"
+            }`}
           />
+          {fieldErrors.description && (
+            <p className="mt-1.5 text-[11.5px] text-red-200">{fieldErrors.description}</p>
+          )}
         </div>
 
         {status === "success" && (
