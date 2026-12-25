@@ -403,7 +403,7 @@ export default function ProjectEnquiryForm({
               aria-invalid={Boolean(fieldErrors.fullName)}
               value={form.fullName}
               onChange={handleChange}
-              placeholder="John Doe"
+              placeholder="e.g. Aman Yadav"
               className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
                 fieldErrors.fullName
                   ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
@@ -430,7 +430,7 @@ export default function ProjectEnquiryForm({
               autoComplete="organization"
               value={form.businessName}
               onChange={handleChange}
-              placeholder="Your Company"
+              placeholder="e.g. Aamakya Technologies"
               className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
             />
           </div>
@@ -455,7 +455,7 @@ export default function ProjectEnquiryForm({
               aria-invalid={Boolean(fieldErrors.email)}
               value={form.email}
               onChange={handleChange}
-              placeholder="you@gmail.com"
+              placeholder="e.g. aamakyatechnologies@gmail.com"
               className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
                 fieldErrors.email
                   ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
@@ -487,7 +487,7 @@ export default function ProjectEnquiryForm({
               aria-invalid={Boolean(fieldErrors.phone)}
               value={form.phone}
               onChange={handleChange}
-              placeholder="+91 98765 43210"
+              placeholder="e.g. +91 99208 94980"
               className={`w-full px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:ring-2 transition-all ${
                 fieldErrors.phone
                   ? "border-red-400/75 focus:border-red-400 focus:ring-red-400/20"
