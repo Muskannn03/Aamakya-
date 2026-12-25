@@ -9,7 +9,7 @@ import {
   ChevronDown,
   X,
 } from "lucide-react";
-import { SERVICE_OPTIONS } from "@/lib/enquiry";
+import { CUSTOM_SERVICE_OPTION, SERVICE_OPTIONS } from "@/lib/enquiry";
 
 interface FormState {
   fullName: string;
@@ -17,6 +17,7 @@ interface FormState {
   email: string;
   phone: string;
   service: string;
+  customService: string;
   description: string;
   website: string; // honeypot
 }
@@ -27,6 +28,7 @@ const initialForm: FormState = {
   email: "",
   phone: "",
   service: "",
+  customService: "",
   description: "",
   website: "",
 };
@@ -74,7 +76,13 @@ export default function ProjectEnquiryForm({
     >
   ) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "service" && value !== CUSTOM_SERVICE_OPTION
+        ? { customService: "" }
+        : {}),
+    }));
     clearError();
   };
 
@@ -301,6 +309,29 @@ export default function ProjectEnquiryForm({
               aria-hidden="true"
             />
           </div>
+          {form.service === CUSTOM_SERVICE_OPTION && (
+            <div className="mt-3">
+              <label
+                htmlFor={fieldId("customService")}
+                className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
+              >
+                Specify Your Service <span className="text-[#E39C5C]">*</span>
+              </label>
+              <input
+                id={fieldId("customService")}
+                name="customService"
+                type="text"
+                required
+                minLength={2}
+                maxLength={120}
+                autoFocus
+                value={form.customService}
+                onChange={handleChange}
+                placeholder="e.g. Mobile App, E-Commerce Store, AI Chatbot..."
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
+              />
+            </div>
+          )}
         </div>
 
         <div>

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const CUSTOM_SERVICE_OPTION = "Other / Custom" as const;
+
 export const SERVICE_OPTIONS = [
   "Website Design & Development",
   "Software Development",
@@ -7,6 +9,7 @@ export const SERVICE_OPTIONS = [
   "SEO & Digital Optimization",
   "Website Maintenance",
   "IT Consulting & Solutions",
+  CUSTOM_SERVICE_OPTION,
 ] as const;
 
 const PHONE_ALLOWED_RE = /^\+?[0-9\s\-().]+$/;
@@ -78,6 +81,13 @@ export const enquirySchema = z
     service: z.enum(SERVICE_OPTIONS, {
       message: "Please select a valid service",
     }),
+    customService: z
+      .string()
+      .trim()
+      .max(120, "Custom service must be 120 characters or fewer")
+      .refine((v) => !hasControlChars(v), "Custom service contains invalid characters")
+      .optional()
+      .default(""),
     description: z
       .string()
       .transform((v) => v.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim())
@@ -95,6 +105,18 @@ export const enquirySchema = z
       ),
     website: z.string().max(200).optional().default(""),
   })
-  .strict();
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.service === CUSTOM_SERVICE_OPTION &&
+      data.customService.trim().length < 2
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["customService"],
+        message: "Please specify the service you need (min 2 characters)",
+      });
+    }
+  });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;

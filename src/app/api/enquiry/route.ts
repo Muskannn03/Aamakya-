@@ -4,6 +4,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
 import {
+  CUSTOM_SERVICE_OPTION,
   enquirySchema,
   stripHeaderControlChars,
   type EnquiryInput,
@@ -229,7 +230,11 @@ async function sendEnquiryEmail(
 
   const safeFullName = stripHeaderControlChars(data.fullName);
   const safeBusinessName = stripHeaderControlChars(data.businessName);
-  const safeService = stripHeaderControlChars(data.service);
+  const resolvedService =
+    data.service === CUSTOM_SERVICE_OPTION
+      ? `Custom: ${data.customService}`
+      : data.service;
+  const safeService = stripHeaderControlChars(resolvedService);
   const safeEmail = stripHeaderControlChars(data.email);
   const safePhone = stripHeaderControlChars(data.phone);
 
@@ -315,13 +320,18 @@ export async function POST(req: NextRequest) {
       return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
     }
 
+    const resolvedService =
+      parsed.data.service === CUSTOM_SERVICE_OPTION
+        ? `Custom: ${parsed.data.customService}`
+        : parsed.data.service;
+
     const record = {
       id: crypto.randomUUID(),
       fullName: parsed.data.fullName,
       businessName: parsed.data.businessName,
       email: parsed.data.email,
       phone: parsed.data.phone,
-      service: parsed.data.service,
+      service: resolvedService,
       description: parsed.data.description,
       submittedAt: new Date().toISOString(),
     };
