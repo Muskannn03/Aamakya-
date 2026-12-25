@@ -15,8 +15,8 @@ import {
 } from "@/lib/smooth-scroll";
 
 const navLinks = [
-  { label: "Work", href: "/#work", id: "work" },
   { label: "About", href: "/#about", id: "about" },
+  { label: "Work", href: "/#work", id: "work" },
   { label: "Services", href: "/#services", id: "services" },
   { label: "Why Us", href: "/#why-us", id: "why-us" },
   { label: "Process", href: "/#process", id: "process" },
