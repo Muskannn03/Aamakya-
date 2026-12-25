@@ -21,6 +21,7 @@ export interface ServiceCardData {
   title: string;
   description: string;
   tags: string[];
+  enquiryService?: string;
   theme: "forest" | "beige";
   baseRadius: string;
   hoverRadius: string;
@@ -36,7 +37,12 @@ const RADIUS_PAIRS: Array<{ base: string; hover: string }> = [
 ];
 
 function buildCards(
-  raw: Array<Pick<ServiceCardData, "id" | "icon" | "title" | "description" | "tags">>
+  raw: Array<
+    Pick<
+      ServiceCardData,
+      "id" | "icon" | "title" | "description" | "tags" | "enquiryService"
+    >
+  >
 ): ServiceCardData[] {
   return raw.map((item, idx) => {
     const radius = RADIUS_PAIRS[idx % RADIUS_PAIRS.length];
@@ -57,6 +63,7 @@ export const FEATURED_SERVICES: ServiceCardData[] = buildCards([
     description:
       "High-performing, responsive websites engineered to represent your brand and convert visitors into clients.",
     tags: ["Business Websites", "Portfolios", "Landing Pages"],
+    enquiryService: "Website Design & Development",
   },
   {
     id: "app-development",
@@ -65,6 +72,7 @@ export const FEATURED_SERVICES: ServiceCardData[] = buildCards([
     description:
       "Fast, intuitive mobile and web applications built for Android, iOS, and modern cross-platform experiences.",
     tags: ["Mobile Apps", "iOS & Android", "Cross-Platform"],
+    enquiryService: "App Development",
   },
   {
     id: "ecommerce-digital-stores",
@@ -73,6 +81,7 @@ export const FEATURED_SERVICES: ServiceCardData[] = buildCards([
     description:
       "Online storefronts, redesigns, CMS admin-panel stores, and digital catalogs with direct WhatsApp ordering.",
     tags: ["Online Stores", "WhatsApp Orders", "Redesigns"],
+    enquiryService: "E-Commerce Website Development",
   },
   {
     id: "custom-software-erp-systems",
@@ -81,6 +90,7 @@ export const FEATURED_SERVICES: ServiceCardData[] = buildCards([
     description:
       "Tailored software and unified ERP platforms built to streamline billing, HR, inventory, and daily operations.",
     tags: ["Custom Software", "ERP Systems", "Automation"],
+    enquiryService: "ERP Systems",
   },
   {
     id: "booking-management-portals",
@@ -89,6 +99,7 @@ export const FEATURED_SERVICES: ServiceCardData[] = buildCards([
     description:
       "Online scheduling, queue tokens, hotel management, and smart QR attendance & member check-in systems.",
     tags: ["Bookings", "Hotel Systems", "Check-Ins"],
+    enquiryService: "Booking, Queue & Appointment Portals",
   },
   {
     id: "ui-ux-seo-maintenance",
@@ -97,6 +108,7 @@ export const FEATURED_SERVICES: ServiceCardData[] = buildCards([
     description:
       "Intuitive interface design, search optimization, ongoing care, security updates, and strategic IT consulting.",
     tags: ["UI/UX Design", "SEO Growth", "Maintenance"],
+    enquiryService: "UI/UX Design",
   },
 ]);
 

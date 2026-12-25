@@ -56,7 +56,7 @@ export default function PortfolioSection() {
           </div>
           <button
             type="button"
-            onClick={openEnquiryModal}
+            onClick={() => openEnquiryModal()}
             className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-moss transition-colors shrink-0 cursor-pointer"
           >
             Discuss Your Project

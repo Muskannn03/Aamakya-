@@ -94,6 +94,18 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
               }}
             >
               <motion.article
+                role="button"
+                tabIndex={0}
+                aria-label={`Enquire about ${service.title}`}
+                onClick={() =>
+                  openEnquiryModal(service.enquiryService ?? service.title)
+                }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openEnquiryModal(service.enquiryService ?? service.title);
+                  }
+                }}
                 style={{
                   borderRadius: service.baseRadius,
                   transformStyle: "preserve-3d",
@@ -119,7 +131,7 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
                       }
                 }
                 transition={{ duration: 0.45, ease: "easeOut" }}
-                className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${
+                className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9AD45] ${
                   isForest
                     ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] dark:from-[#16382B] dark:via-[#112B21] dark:to-[#0D2119] text-[#F3EBDD] border-[#536747]/50 dark:border-[#2C5A48]/70 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)] active:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
                     : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] dark:from-[#122920] dark:via-[#10231B] dark:to-[#0D1E17] text-[#243D27] dark:text-[#F4F2EA] border-[#9BA889]/55 dark:border-[#244739] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
@@ -189,18 +201,16 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={openEnquiryModal}
-                    aria-label={`Enquire about ${service.title}`}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer group-hover:translate-x-1 group-active:translate-x-1 ${
+                  <span
+                    aria-hidden="true"
+                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 group-active:translate-x-1 ${
                       isForest
-                        ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] active:bg-[#D9AD45] hover:text-[#243D27] active:text-[#243D27]"
-                        : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747] active:bg-[#536747]"
+                        ? "bg-[#F3EBDD] text-[#243D27] group-hover:bg-[#D9AD45] group-active:bg-[#D9AD45] group-hover:text-[#243D27] group-active:text-[#243D27]"
+                        : "bg-[#243D27] text-[#F3EBDD] group-hover:bg-[#536747] group-active:bg-[#536747]"
                     }`}
                   >
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </span>
                 </div>
               </motion.article>
             </motion.div>

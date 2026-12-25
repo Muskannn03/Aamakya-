@@ -21,7 +21,7 @@ export default function OpenEnquiryButton({
   return (
     <button
       type="button"
-      onClick={openEnquiryModal}
+      onClick={() => openEnquiryModal()}
       className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border font-semibold text-sm sm:text-base whitespace-nowrap cursor-pointer hover:-translate-y-0.5 active:translate-y-[1px] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B4929]/50 dark:focus-visible:ring-[#E2BD70]/60 ${variantClasses} ${className}`}
     >
       {label}

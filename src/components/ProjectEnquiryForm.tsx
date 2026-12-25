@@ -53,6 +53,7 @@ const initialForm: FormState = {
 interface ProjectEnquiryFormProps {
   idPrefix?: string;
   titleId?: string;
+  defaultService?: string;
   onClose?: () => void;
   autoFocusFirst?: boolean;
   className?: string;
@@ -61,11 +62,20 @@ interface ProjectEnquiryFormProps {
 export default function ProjectEnquiryForm({
   idPrefix = "contact",
   titleId,
+  defaultService = "",
   onClose,
   autoFocusFirst = false,
   className = "",
 }: ProjectEnquiryFormProps) {
-  const [form, setForm] = useState<FormState>(initialForm);
+  const validDefaultService = (SERVICE_OPTIONS as readonly string[]).includes(
+    defaultService
+  )
+    ? defaultService
+    : "";
+  const [form, setForm] = useState<FormState>({
+    ...initialForm,
+    service: validDefaultService,
+  });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});

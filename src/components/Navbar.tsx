@@ -29,6 +29,7 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [enquiryService, setEnquiryService] = useState("");
   const [activeSection, setActiveSection] = useState<string>("");
   const mobileOpenRef = useRef(false);
   const navScrollingRef = useRef(false);
@@ -78,7 +79,9 @@ export default function Navbar() {
       }
     };
 
-    const handleOpenEnquiry = () => {
+    const handleOpenEnquiry = (e: Event) => {
+      const detail = (e as CustomEvent<{ service?: string }>).detail;
+      setEnquiryService(typeof detail?.service === "string" ? detail.service : "");
       setMobileOpen(false);
       setEnquiryOpen(true);
     };
@@ -224,7 +227,10 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            onClick={() => setEnquiryOpen(true)}
+            onClick={() => {
+              setEnquiryService("");
+              setEnquiryOpen(true);
+            }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] dark:shadow-[0_4px_16px_rgba(226,189,112,0.2)] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
           >
             Let&apos;s Work Together
@@ -294,6 +300,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
+                  setEnquiryService("");
                   setEnquiryOpen(true);
                 }}
                 className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#243D27] text-[#F3EBDD] text-sm font-semibold cursor-pointer hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] transition-colors"
@@ -308,7 +315,11 @@ export default function Navbar() {
 
       <EnquiryModal
         isOpen={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
+        defaultService={enquiryService}
+        onClose={() => {
+          setEnquiryOpen(false);
+          setEnquiryService("");
+        }}
       />
     </header>
   );

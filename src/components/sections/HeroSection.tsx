@@ -98,7 +98,7 @@ export default function HeroSection() {
             >
               <button
                 type="button"
-                onClick={openEnquiryModal}
+                onClick={() => openEnquiryModal()}
                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#3B4929] text-[#E8E0C9] border border-[#3B4929] font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_#243D27,0_8px_18px_rgba(36,61,39,0.2)] hover:bg-[#51603D] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#243D27,0_12px_24px_rgba(36,61,39,0.25)] active:translate-y-[1px] active:shadow-[0_1px_0_#243D27,0_3px_8px_rgba(36,61,39,0.18)] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70] dark:shadow-[0_3px_0_#B48F43,0_10px_24px_rgba(226,189,112,0.22)] dark:hover:bg-[#ECCD89] dark:hover:shadow-[0_4px_0_#B48F43,0_14px_28px_rgba(226,189,112,0.3)] dark:active:shadow-[0_1px_0_#B48F43,0_4px_10px_rgba(226,189,112,0.2)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B4929]/50 dark:focus-visible:ring-[#E2BD70]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F4EB] dark:focus-visible:ring-offset-[#0A1A14]"
               >
                 Get a Free Consultation

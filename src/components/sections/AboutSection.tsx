@@ -151,7 +151,7 @@ export default function AboutSection() {
               </span>
               <button
                 type="button"
-                onClick={openEnquiryModal}
+                onClick={() => openEnquiryModal()}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3EBDD] hover:text-[#D9AD45] active:text-[#D9AD45] transition-colors cursor-pointer"
               >
                 Work With Us

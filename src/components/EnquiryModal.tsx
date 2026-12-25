@@ -9,17 +9,26 @@ const emptySubscribe = () => () => {};
 
 export const ENQUIRY_MODAL_EVENT = "aamakya-open-enquiry";
 
-export function openEnquiryModal() {
+export function openEnquiryModal(service?: string) {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new Event(ENQUIRY_MODAL_EVENT));
+  window.dispatchEvent(
+    new CustomEvent(ENQUIRY_MODAL_EVENT, {
+      detail: { service: typeof service === "string" ? service : "" },
+    })
+  );
 }
 
 interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultService?: string;
 }
 
-export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
+export default function EnquiryModal({
+  isOpen,
+  onClose,
+  defaultService = "",
+}: EnquiryModalProps) {
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -82,8 +91,10 @@ export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
             className="w-full max-w-2xl my-auto"
           >
             <ProjectEnquiryForm
+              key={defaultService || "default"}
               idPrefix="modal"
               titleId="enquiry-modal-title"
+              defaultService={defaultService}
               onClose={onClose}
               autoFocusFirst
               className="shadow-[0_32px_90px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]"
