@@ -19,7 +19,7 @@ export default function HeroSection() {
         className="object-cover object-center md:object-right pointer-events-none"
       />
       {/* Subtle readability gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-offwhite/85 via-offwhite/65 to-offwhite/40 md:bg-gradient-to-r md:from-offwhite/90 md:via-offwhite/55 md:to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-offwhite/85 via-offwhite/65 to-offwhite/40 md:bg-gradient-to-r md:from-offwhite/90 md:via-offwhite/55 md:to-transparent dark:from-[#0E1610]/92 dark:via-[#101812]/80 dark:to-[#101812]/45 md:dark:from-[#0E1610]/92 md:dark:via-[#101812]/72 md:dark:to-[#101812]/25" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -79,13 +79,13 @@ export default function HeroSection() {
             >
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-forest text-beige border border-forest font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_#243D27,0_8px_18px_rgba(36,61,39,0.2)] hover:bg-moss hover:-translate-y-0.5 hover:shadow-[0_4px_0_#243D27,0_12px_24px_rgba(36,61,39,0.25)] active:translate-y-[1px] active:shadow-[0_1px_0_#243D27,0_3px_8px_rgba(36,61,39,0.18)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#243D27] text-[#F3EBDD] border border-[#243D27] font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_#162618,0_8px_18px_rgba(36,61,39,0.2)] hover:bg-[#3B5237] dark:bg-[#2B4B31] dark:border-[#9AB089]/35 dark:shadow-[0_3px_0_#122015,0_8px_20px_rgba(0,0,0,0.4)] dark:hover:bg-[#365D3E] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#162618,0_12px_24px_rgba(36,61,39,0.25)] active:translate-y-[1px] active:shadow-[0_1px_0_#162618,0_3px_8px_rgba(36,61,39,0.18)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
               >
                 Get a Free Consultation
               </a>
               <a
                 href="#work"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-offwhite text-forest border border-forest/35 font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_rgba(59,73,41,0.22),0_6px_14px_rgba(36,61,39,0.08)] hover:bg-beige hover:border-forest/50 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(59,73,41,0.28),0_10px_20px_rgba(36,61,39,0.12)] active:translate-y-[1px] active:shadow-[0_1px_0_rgba(59,73,41,0.2),0_2px_6px_rgba(36,61,39,0.08)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-offwhite text-forest border border-forest/35 font-semibold text-base whitespace-nowrap cursor-pointer shadow-[0_3px_0_rgba(59,73,41,0.22),0_6px_14px_rgba(36,61,39,0.08)] dark:bg-[#19241B] dark:border-[#9AB089]/35 dark:shadow-[0_3px_0_rgba(0,0,0,0.4),0_6px_16px_rgba(0,0,0,0.3)] hover:bg-beige hover:border-forest/50 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(59,73,41,0.28),0_10px_20px_rgba(36,61,39,0.12)] active:translate-y-[1px] active:shadow-[0_1px_0_rgba(59,73,41,0.2),0_2px_6px_rgba(36,61,39,0.08)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
               >
                 Explore Our Work
               </a>

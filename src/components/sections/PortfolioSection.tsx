@@ -80,7 +80,7 @@ export default function PortfolioSection() {
               }}
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
               whileTap={shouldReduceMotion ? undefined : { y: -6 }}
-              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] border border-[#9BA889]/45 hover:border-[#D9AD45]/70 active:border-[#D9AD45]/70 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] active:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
+              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] dark:bg-[#162119] border border-[#9BA889]/45 dark:border-[#9AB089]/25 hover:border-[#D9AD45]/70 active:border-[#D9AD45]/70 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.35)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] active:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
             >
               <div>
                 <div className="relative w-full overflow-hidden border-b border-forest/10">
@@ -101,7 +101,7 @@ export default function PortfolioSection() {
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-moss">
                     {project.category}
                   </p>
-                  <h3 className="font-heading text-xl font-bold text-[#243D27] mt-1.5">
+                  <h3 className="font-heading text-xl font-bold text-[#243D27] dark:text-[#EFE9DA] mt-1.5">
                     {project.name}
                   </h3>
                   <p className="mt-2.5 text-sm text-forest/80 leading-relaxed">
@@ -115,7 +115,7 @@ export default function PortfolioSection() {
                   href={getSafeExternalUrl(project.href)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#536747] active:bg-[#536747] transition-colors shadow-sm"
+                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] dark:bg-[#2B4B31] dark:border dark:border-[#9AB089]/25 text-sm font-semibold hover:bg-[#536747] active:bg-[#536747] dark:hover:bg-[#365D3E] dark:active:bg-[#365D3E] transition-colors shadow-sm"
                 >
                   <span>Visit Live Site</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5" />

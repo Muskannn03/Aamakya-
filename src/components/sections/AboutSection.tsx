@@ -52,7 +52,7 @@ export default function AboutSection() {
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
             whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: -3 }}
-            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-beige overflow-hidden flex flex-col justify-between min-h-[250px] shadow-[0_20px_44px_rgba(36,61,39,0.24),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] active:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] border border-sage/30 transition-shadow duration-500"
+            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#E8E0C9] overflow-hidden flex flex-col justify-between min-h-[250px] shadow-[0_20px_44px_rgba(36,61,39,0.24),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] active:shadow-[0_28px_60px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.28)] border border-[#8D9B6D]/30 transition-shadow duration-500"
           >
             <div className="absolute inset-0 bg-tech-grid-light opacity-25 pointer-events-none" />
 
@@ -63,11 +63,11 @@ export default function AboutSection() {
               <span className="w-8 h-[1px] bg-sage/60" />
             </div>
             <div className="relative z-10 mt-6">
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-beige">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F3EBDD]">
                 Who We Are
               </h3>
-              <p className="mt-3 text-sm sm:text-base text-beige/85 leading-relaxed max-w-xl">
-                Founded by <strong className="text-beige font-semibold">Muskan Kapri &amp; Aman Yadav</strong>, Aamakya Technologies is a dedicated team of engineers, designers, and strategists crafting reliable digital products for modern businesses.
+              <p className="mt-3 text-sm sm:text-base text-[#E8E0C9]/85 leading-relaxed max-w-xl">
+                Founded by <strong className="text-[#F3EBDD] font-semibold">Muskan Kapri &amp; Aman Yadav</strong>, Aamakya Technologies is a dedicated team of engineers, designers, and strategists crafting reliable digital products for modern businesses.
               </p>
             </div>
           </motion.div>
@@ -81,13 +81,13 @@ export default function AboutSection() {
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
             whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: 3 }}
-            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#FAF7F0] via-[#F7F4EB] to-[#EBE3D1] border border-forest/15 border-l-4 border-l-moss flex flex-col justify-between min-h-[250px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.85)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
+            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#FAF7F0] via-[#F7F4EB] to-[#EBE3D1] dark:from-[#18241B] dark:via-[#152017] dark:to-[#121C14] border border-forest/15 border-l-4 border-l-moss dark:border-l-[#8D9B6D] flex flex-col justify-between min-h-[250px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.85)] dark:shadow-[0_18px_38px_rgba(0,0,0,0.35)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-moss">
                 02 / Purpose
               </span>
-              <div className="w-7 h-9 rounded-t-full bg-forest flex items-center justify-center">
+              <div className="w-7 h-9 rounded-t-full bg-[#3B4929] dark:bg-[#2B4B31] flex items-center justify-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D9AD45] translate-x-1" />
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function AboutSection() {
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
             whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: -3 }}
-            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#F3EBDD] via-[#E8E0C9] to-[#DDD2B8] border border-forest/15 flex flex-col justify-between min-h-[240px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.75)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
+            className="lg:col-span-5 relative p-8 sm:p-10 rounded-[28px_56px_28px_56px] bg-gradient-to-br from-[#F3EBDD] via-[#E8E0C9] to-[#DDD2B8] dark:from-[#1D2B20] dark:via-[#19251B] dark:to-[#151F17] border border-forest/15 flex flex-col justify-between min-h-[240px] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.75)] dark:shadow-[0_18px_38px_rgba(0,0,0,0.35)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22)] transition-shadow duration-500"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-moss">
@@ -143,25 +143,25 @@ export default function AboutSection() {
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
             whileTap={shouldReduceMotion ? undefined : { y: -6, rotateX: 3, rotateY: 3 }}
-            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#5C6F49] via-[#51603D] to-[#3F4C2F] text-beige flex flex-col justify-between min-h-[240px] shadow-[0_20px_44px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.32)] active:shadow-[0_28px_60px_rgba(36,61,39,0.32)] overflow-hidden transition-shadow duration-500"
+            className="lg:col-span-7 relative p-8 sm:p-10 rounded-[56px_28px_56px_28px] bg-gradient-to-br from-[#5C6F49] via-[#51603D] to-[#3F4C2F] dark:from-[#263C2B] dark:via-[#1F3223] dark:to-[#18271B] text-[#E8E0C9] flex flex-col justify-between min-h-[240px] shadow-[0_20px_44px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.2)] hover:shadow-[0_28px_60px_rgba(36,61,39,0.32)] active:shadow-[0_28px_60px_rgba(36,61,39,0.32)] dark:border dark:border-[#9AB089]/25 overflow-hidden transition-shadow duration-500"
           >
             <div className="relative z-10 flex items-center justify-between">
-              <span className="font-mono text-xs uppercase tracking-widest text-beige/80">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#E8E0C9]/80">
                 04 / Advantage
               </span>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-beige hover:text-[#D9AD45] active:text-[#D9AD45] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3EBDD] hover:text-[#D9AD45] active:text-[#D9AD45] transition-colors"
               >
                 Work With Us
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
             <div className="relative z-10 mt-6">
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-beige">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F3EBDD]">
                 Why Choose Aamakya
               </h3>
-              <p className="mt-3 text-sm sm:text-base text-beige/85 leading-relaxed max-w-xl">
+              <p className="mt-3 text-sm sm:text-base text-[#E8E0C9]/85 leading-relaxed max-w-xl">
                 We combine clean architecture with business-first
                 thinking—delivering tailored solutions without unnecessary
                 complexity.

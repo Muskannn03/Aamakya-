@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { label: "Work", href: "/#work" },
@@ -109,34 +110,38 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-4">
+        {/* Desktop CTA & Theme Toggle */}
+        <div className="hidden lg:flex items-center gap-3">
+          <ThemeToggle />
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-beige text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-moss transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-[#3B5237] dark:bg-[#2B4930] dark:border dark:border-[#9AB089]/30 dark:hover:bg-[#375C3D] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 
-        {/* Mobile & Tablet Menu Button */}
-        <button
-          type="button"
-          onClick={() => {
-            setMobileOpen((prev) => {
-              const next = !prev;
-              if (next) setHidden(false);
-              return next;
-            });
-          }}
-          className="lg:hidden p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile & Tablet Actions */}
+        <div className="lg:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen((prev) => {
+                const next = !prev;
+                if (next) setHidden(false);
+                return next;
+              });
+            }}
+            className="p-2 rounded-lg text-forest hover:bg-beige/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
@@ -165,7 +170,7 @@ export default function Navbar() {
               <Link
                 href="/#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-forest text-beige text-sm font-semibold hover:bg-moss transition-colors"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#3B5237] dark:bg-[#2B4930] dark:border dark:border-[#9AB089]/30 transition-colors"
               >
                 Let&apos;s Work Together
                 <ArrowUpRight className="w-4 h-4" />

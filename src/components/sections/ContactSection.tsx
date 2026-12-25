@@ -186,7 +186,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 relative py-14 lg:py-20 bg-[#F4F2EA] border-t border-[#18382B]/10 overflow-hidden"
+      className="scroll-mt-20 relative py-14 lg:py-20 bg-[#F4F2EA] dark:bg-[#101812] border-t border-[#18382B]/10 dark:border-[#9AB089]/15 overflow-hidden transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -200,15 +200,15 @@ export default function ContactSection() {
           >
             <div>
               <div className="inline-flex items-center gap-2.5 mb-3.5">
-                <span className="w-6 h-[1.5px] bg-[#2D6A4F]" />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1D3E31]">
+                <span className="w-6 h-[1.5px] bg-[#2D6A4F] dark:bg-[#D9AD45]" />
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1D3E31] dark:text-[#D9AD45]">
                   Contact / Let&apos;s Talk
                 </span>
               </div>
-              <h2 className="font-heading text-4xl sm:text-[2.75rem] lg:text-[3.1rem] font-bold tracking-[-0.025em] text-[#132E24] leading-[1.08]">
+              <h2 className="font-heading text-4xl sm:text-[2.75rem] lg:text-[3.1rem] font-bold tracking-[-0.025em] text-[#132E24] dark:text-[#EFE9DA] leading-[1.08]">
                 Have an Idea? Let&apos;s Build Something Great.
               </h2>
-              <p className="mt-4 text-[15px] text-[#3E5248] leading-relaxed max-w-md">
+              <p className="mt-4 text-[15px] text-[#3E5248] dark:text-[#B9C6B0] leading-relaxed max-w-md">
                 Share your project requirements with us. Whether you need a new
                 website, custom software, or strategic IT consulting, we&apos;re
                 ready to help.
@@ -228,10 +228,10 @@ export default function ContactSection() {
                   href="mailto:aamakyatechnologies@gmail.com"
                   className="contact-card-link"
                 >
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66] dark:text-[#9AB089]">
                     Official Email
                   </p>
-                  <p className="text-[15px] font-semibold text-[#132E24] break-all mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] dark:text-[#EFE9DA] break-all mt-0.5">
                     aamakyatechnologies@gmail.com
                   </p>
                 </a>
@@ -277,10 +277,10 @@ export default function ContactSection() {
                   />
                 </div>
                 <a href="tel:+919920894980" className="contact-card-link">
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66] dark:text-[#9AB089]">
                     Phone Number
                   </p>
-                  <p className="text-[15px] font-semibold text-[#132E24] mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] dark:text-[#EFE9DA] mt-0.5">
                     +91 99208 94980
                   </p>
                 </a>
@@ -324,10 +324,10 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="contact-card-link"
                 >
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66] dark:text-[#9AB089]">
                     WhatsApp
                   </p>
-                  <p className="text-[15px] font-semibold text-[#132E24] mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] dark:text-[#EFE9DA] mt-0.5">
                     +91 93211 44967
                   </p>
                 </a>
@@ -347,10 +347,10 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="contact-card-link"
                 >
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66] dark:text-[#9AB089]">
                     Instagram
                   </p>
-                  <p className="text-[15px] font-semibold text-[#132E24] mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] dark:text-[#EFE9DA] mt-0.5">
                     @aamakya
                   </p>
                 </a>

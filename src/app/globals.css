@@ -3,6 +3,9 @@
 /* Enable hover & group-hover styles on touch/mobile screens to match desktop */
 @custom-variant hover (&:hover);
 
+/* Class-based dark mode variant */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --warm-beige: #E8E0C9;
   --off-white: #F7F4EB;
@@ -11,6 +14,16 @@
   --olive-sage: #8D9B6D;
   --background: #F7F4EB;
   --foreground: #3B4929;
+}
+
+.dark {
+  --warm-beige: #19241B;
+  --off-white: #101812;
+  --deep-forest: #EFE9DA;
+  --halftone-moss: #233326;
+  --olive-sage: #9AB089;
+  --background: #101812;
+  --foreground: #EFE9DA;
 }
 
 @theme inline {
@@ -293,4 +306,75 @@ button,
 a,
 article {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Dark mode overrides for contact directory */
+.dark .contact-list {
+  border-top-color: rgba(239, 233, 218, 0.14);
+}
+
+.dark .contact-card {
+  border-bottom-color: rgba(239, 233, 218, 0.12);
+}
+
+.dark .contact-card:hover,
+.dark .contact-card:focus-within,
+.dark .contact-card:active {
+  background-color: rgba(154, 176, 137, 0.08);
+  border-bottom-color: rgba(154, 176, 137, 0.34);
+}
+
+.dark .contact-card-icon {
+  border-color: rgba(239, 233, 218, 0.24);
+  color: #efe9da;
+}
+
+.dark .contact-card:hover .contact-card-icon,
+.dark .contact-card:focus-within .contact-card-icon,
+.dark .contact-card:active .contact-card-icon {
+  background-color: #2b4930;
+  border-color: #9ab089;
+  color: #f7f4eb;
+}
+
+.dark .contact-card:hover .contact-card-icon--gmail,
+.dark .contact-card:focus-within .contact-card-icon--gmail,
+.dark .contact-card:active .contact-card-icon--gmail {
+  background-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark .contact-card-arrow {
+  color: rgba(239, 233, 218, 0.5);
+}
+
+.dark .contact-card:hover .contact-card-arrow,
+.dark .contact-card:focus-within .contact-card-arrow,
+.dark .contact-card:active .contact-card-arrow {
+  color: #d9ad45;
+}
+
+.dark .contact-copy-btn {
+  color: rgba(239, 233, 218, 0.65);
+}
+
+.dark .contact-copy-btn:hover {
+  background-color: rgba(154, 176, 137, 0.14);
+  border-color: rgba(154, 176, 137, 0.28);
+  color: #efe9da;
+}
+
+.dark .contact-copy-btn[data-copied="true"] {
+  background-color: #2d6a4f;
+  border-color: #38c988;
+  color: #f7f4eb;
+}
+
+.dark .contact-copy-tooltip {
+  background-color: #2d6a4f;
+  color: #f7f4eb;
+}
+
+.dark .contact-copy-tooltip::after {
+  border-top-color: #2d6a4f;
 }

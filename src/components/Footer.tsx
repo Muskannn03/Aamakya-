@@ -24,13 +24,13 @@ const serviceLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-forest text-beige border-t border-sage/20">
+    <footer className="bg-[#3B4929] dark:bg-[#0B120D] text-[#E8E0C9] border-t border-[#8D9B6D]/20 dark:border-[#9AB089]/20 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-1 space-y-5">
             <Link href="/" className="inline-block">
-              <div className="relative w-48 h-16 rounded-lg overflow-hidden border border-beige/15">
+              <div className="relative w-48 h-16 rounded-lg overflow-hidden border border-[#E8E0C9]/15">
                 <Image
                   src="/images/logo-full.jpg"
                   alt="Aamakya Technologies"
@@ -40,22 +40,22 @@ export default function Footer() {
                 />
               </div>
             </Link>
-            <p className="text-sm text-beige/80 leading-relaxed">
+            <p className="text-sm text-[#E8E0C9]/80 leading-relaxed">
               Aamakya Technologies helps businesses establish, strengthen, and
               grow their digital presence through innovative technology
               solutions.
             </p>
-            <p className="text-xs font-semibold uppercase tracking-widest text-sage">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#9AB089]">
               Technology That Moves Businesses Forward.
             </p>
-            <p className="text-xs text-beige/75">
-              Founded by <span className="font-semibold text-beige">Muskan Kapri &amp; Aman Yadav</span>
+            <p className="text-xs text-[#E8E0C9]/75">
+              Founded by <span className="font-semibold text-[#F3EBDD]">Muskan Kapri &amp; Aman Yadav</span>
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-beige mb-5">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F3EBDD] mb-5">
               Quick Links
             </h3>
             <ul className="space-y-3">
@@ -63,7 +63,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-beige/75 hover:text-beige transition-colors inline-flex items-center gap-1 group"
+                    className="text-sm text-[#E8E0C9]/75 hover:text-[#F3EBDD] transition-colors inline-flex items-center gap-1 group"
                   >
                     {link.label}
                     <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
@@ -75,7 +75,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-beige mb-5">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F3EBDD] mb-5">
               Services
             </h3>
             <ul className="space-y-3">
@@ -83,7 +83,7 @@ export default function Footer() {
                 <li key={service.label}>
                   <Link
                     href={service.href}
-                    className="text-sm text-beige/75 hover:text-beige transition-colors"
+                    className="text-sm text-[#E8E0C9]/75 hover:text-[#F3EBDD] transition-colors"
                   >
                     {service.label}
                   </Link>
@@ -94,25 +94,25 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-beige mb-5">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F3EBDD] mb-5">
               Get in Touch
             </h3>
             <ul className="space-y-4">
               <li>
                 <a
                   href="mailto:aamakyatechnologies@gmail.com"
-                  className="flex items-start gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
+                  className="flex items-start gap-3 text-sm text-[#E8E0C9]/80 hover:text-[#F3EBDD] transition-colors group"
                 >
-                  <Mail className="w-4 h-4 mt-0.5 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <Mail className="w-4 h-4 mt-0.5 text-[#9AB089] group-hover:text-[#F3EBDD] transition-colors shrink-0" />
                   <span className="break-all">aamakyatechnologies@gmail.com</span>
                 </a>
               </li>
               <li>
                 <a
                   href="tel:+919920894980"
-                  className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#E8E0C9]/80 hover:text-[#F3EBDD] transition-colors group"
                 >
-                  <Phone className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <Phone className="w-4 h-4 text-[#9AB089] group-hover:text-[#F3EBDD] transition-colors shrink-0" />
                   <span>+91 99208 94980</span>
                 </a>
               </li>
@@ -121,9 +121,9 @@ export default function Footer() {
                   href="https://wa.me/919321144967"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#E8E0C9]/80 hover:text-[#F3EBDD] transition-colors group"
                 >
-                  <WhatsAppIcon className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#9AB089] group-hover:text-[#F3EBDD] transition-colors shrink-0" />
                   <span>+91 93211 44967 (WhatsApp)</span>
                 </a>
               </li>
@@ -132,17 +132,17 @@ export default function Footer() {
                   href="https://www.instagram.com/aamakya/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-beige/80 hover:text-beige transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#E8E0C9]/80 hover:text-[#F3EBDD] transition-colors group"
                 >
-                  <InstagramIcon className="w-4 h-4 text-sage group-hover:text-beige transition-colors shrink-0" />
+                  <InstagramIcon className="w-4 h-4 text-[#9AB089] group-hover:text-[#F3EBDD] transition-colors shrink-0" />
                   <span>@aamakya (Instagram)</span>
                 </a>
               </li>
             </ul>
-            <div className="mt-6 pt-6 border-t border-beige/10">
+            <div className="mt-6 pt-6 border-t border-[#E8E0C9]/10">
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-beige hover:text-sage transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#F3EBDD] hover:text-[#D9AD45] transition-colors"
               >
                 Start a Project
                 <ArrowUpRight className="w-4 h-4" />
@@ -152,18 +152,18 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-beige/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-beige/70">
+        <div className="mt-14 pt-8 border-t border-[#E8E0C9]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8E0C9]/70">
           <p>Copyright © 2026 Aamakya Technologies. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="hover:text-beige transition-colors"
+              className="hover:text-[#F3EBDD] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="hover:text-beige transition-colors"
+              className="hover:text-[#F3EBDD] transition-colors"
             >
               Terms &amp; Conditions
             </Link>

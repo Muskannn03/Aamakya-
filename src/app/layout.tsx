@@ -230,6 +230,8 @@ const structuredData = {
   ],
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem("aamakya-theme");var d=t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.style.colorScheme="light";}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -238,9 +240,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${geistMono.variable} ${comfortaa.variable} ${playfair.variable} ${outfit.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-offwhite text-forest">
+      <body className="min-h-full flex flex-col bg-offwhite text-forest transition-colors duration-300">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: themeInitScript,
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-forest focus:text-beige focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sage"
