@@ -6,29 +6,10 @@ import {
   AlertCircle,
   Loader2,
   ArrowUpRight,
+  ChevronDown,
   X,
-  Sparkles,
-  Sparkle,
-  Settings,
-  TrendingUp,
-  Wrench,
-  Lightbulb,
 } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
-
-type ServiceOption = (typeof SERVICE_OPTIONS)[number];
-
-const SERVICE_ICONS: Record<
-  ServiceOption,
-  React.ComponentType<{ className?: string }>
-> = {
-  "Website Design & Development": Sparkles,
-  "Software Development": Settings,
-  "UI/UX Design": Sparkle,
-  "SEO & Digital Optimization": TrendingUp,
-  "Website Maintenance": Wrench,
-  "IT Consulting & Solutions": Lightbulb,
-};
 
 interface FormState {
   fullName: string;
@@ -279,47 +260,46 @@ export default function ProjectEnquiryForm({
           </div>
         </div>
 
-        {/* Interactive Service Pill Selector */}
+        {/* Service Dropdown Selector */}
         <div>
-          <span
-            id={fieldId("service-label")}
-            className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2.5"
+          <label
+            htmlFor={fieldId("service")}
+            className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
           >
             Service Required <span className="text-[#E39C5C]">*</span>
-          </span>
-          <div
-            role="group"
-            aria-labelledby={fieldId("service-label")}
-            className="flex flex-wrap gap-2"
-          >
-            {SERVICE_OPTIONS.map((opt) => {
-              const selected = form.service === opt;
-              const Icon = SERVICE_ICONS[opt];
-              return (
-                <button
+          </label>
+          <div className="relative">
+            <select
+              id={fieldId("service")}
+              name="service"
+              required
+              value={form.service}
+              onChange={handleChange}
+              className={`w-full appearance-none px-4 pr-10 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all cursor-pointer ${
+                form.service ? "text-[#F5F8F6]" : "text-[#9CB2A8]"
+              }`}
+            >
+              <option
+                value=""
+                disabled
+                className="bg-[#143026] text-[#9CB2A8]"
+              >
+                Select a service...
+              </option>
+              {SERVICE_OPTIONS.map((opt) => (
+                <option
                   key={opt}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setForm((prev) => ({ ...prev, service: opt }));
-                    clearError();
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium transition-all duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#49C58D]/60 ${
-                    selected
-                      ? "bg-[#24A472]/30 text-white border-[#4AD298] shadow-[0_0_0_1px_rgba(74,210,152,0.22),0_4px_12px_rgba(20,160,104,0.24)]"
-                      : "bg-white/[0.06] text-[#E2ECE7] border-white/[0.16] hover:bg-white/[0.12] hover:border-white/[0.28]"
-                  }`}
+                  value={opt}
+                  className="bg-[#143026] text-[#F5F8F6]"
                 >
-                  <Icon
-                    className={`w-3.5 h-3.5 shrink-0 ${
-                      selected ? "text-[#7CE8B9]" : "text-[#6DD4A3]"
-                    }`}
-                    aria-hidden="true"
-                  />
                   {opt}
-                </button>
-              );
-            })}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CB2A8]"
+              aria-hidden="true"
+            />
           </div>
         </div>
 
