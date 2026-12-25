@@ -15,7 +15,7 @@ import {
 const steps = [
   {
     number: "01",
-    phase: "PHASE 01 • RESEARCH",
+    phase: "Phase 01",
     title: "Discover",
     description:
       "We dive deep to understand your requirements, business goals, and target audience.",
@@ -24,7 +24,7 @@ const steps = [
   },
   {
     number: "02",
-    phase: "PHASE 02 • UI/UX & IDENTITY",
+    phase: "Phase 02",
     title: "Design",
     description:
       "Crafting a strategic, intuitive, and visually breathtaking user experience.",
@@ -33,7 +33,7 @@ const steps = [
   },
   {
     number: "03",
-    phase: "PHASE 03 • ENGINEERING",
+    phase: "Phase 03",
     title: "Develop",
     description:
       "Building responsive, functional, secure, and highly scalable digital solutions.",
@@ -42,7 +42,7 @@ const steps = [
   },
   {
     number: "04",
-    phase: "PHASE 04 • LAUNCH & GROW",
+    phase: "Phase 04",
     title: "Deliver",
     description:
       "Rigorous testing, smooth deployment, and ongoing support to ensure lasting success.",
