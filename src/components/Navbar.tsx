@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "@/components/ThemeToggle";
+import EnquiryModal from "@/components/EnquiryModal";
 
 const navLinks = [
   { label: "Work", href: "/#work" },
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const mobileOpenRef = useRef(false);
 
   useEffect(() => {
@@ -113,13 +115,14 @@ export default function Navbar() {
         {/* Desktop CTA & Theme Toggle */}
         <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle />
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] dark:shadow-[0_4px_16px_rgba(226,189,112,0.2)] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+          <button
+            type="button"
+            onClick={() => setEnquiryOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] dark:shadow-[0_4px_16px_rgba(226,189,112,0.2)] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4 shrink-0" />
-          </Link>
+          </button>
         </div>
 
         {/* Mobile & Tablet Actions */}
@@ -167,18 +170,26 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setEnquiryOpen(true);
+                }}
+                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#243D27] text-[#F3EBDD] text-sm font-semibold cursor-pointer hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] transition-colors"
               >
                 Let&apos;s Work Together
                 <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              </button>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
+
+      <EnquiryModal
+        isOpen={enquiryOpen}
+        onClose={() => setEnquiryOpen(false)}
+      />
     </header>
   );
 }
