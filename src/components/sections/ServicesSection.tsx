@@ -261,6 +261,7 @@ export default function ServicesSection() {
         <div className="mt-12 flex justify-center">
           <Link
             href="/services"
+            scroll={true}
             className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#243D27] text-[#F3EBDD] border border-[#243D27] font-semibold text-base whitespace-nowrap shadow-[0_3px_0_#162618,0_10px_24px_rgba(36,61,39,0.22)] hover:bg-[#3B5237] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#162618,0_14px_28px_rgba(36,61,39,0.28)] active:translate-y-[1px] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70] dark:shadow-[0_3px_0_#B48F43,0_10px_26px_rgba(226,189,112,0.22)] dark:hover:bg-[#ECCD89] dark:hover:shadow-[0_4px_0_#B48F43,0_14px_30px_rgba(226,189,112,0.3)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B4929]/50 dark:focus-visible:ring-[#E2BD70]/60 focus-visible:ring-offset-2"
           >
             <span>Explore More Services</span>

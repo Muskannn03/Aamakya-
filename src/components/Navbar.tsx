@@ -33,6 +33,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("");
   const mobileOpenRef = useRef(false);
   const navScrollingRef = useRef(false);
+  const prevPathnameRef = useRef<string | null>(null);
 
   useEffect(() => {
     mobileOpenRef.current = mobileOpen;
@@ -98,6 +99,25 @@ export default function Navbar() {
       window.removeEventListener(ENQUIRY_MODAL_EVENT, handleOpenEnquiry);
     };
   }, []);
+
+  useEffect(() => {
+    const prevPath = prevPathnameRef.current;
+    prevPathnameRef.current = pathname;
+
+    // Only manage scroll when navigating between routes (not on initial page reload)
+    if (prevPath === null || prevPath === pathname) return;
+
+    const hash = window.location.hash.replace(/^#/, "");
+    const timer = window.setTimeout(() => {
+      setHidden(false);
+      if (pathname === "/" && hash) {
+        scrollToSection(hash, { updateHash: false });
+      } else if (!hash) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname !== "/") return;

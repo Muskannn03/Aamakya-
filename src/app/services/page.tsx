@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function AllServicesPage() {
   return (
-    <section className="pt-28 pb-20 lg:pt-32 lg:pb-24 bg-[#F3EBDD]/60 dark:bg-[#0C1F18] min-h-screen transition-colors duration-300 overflow-hidden">
+    <section className="animate-page-enter pt-28 pb-20 lg:pt-32 lg:pb-24 bg-[#F3EBDD]/60 dark:bg-[#0C1F18] min-h-screen transition-colors duration-300 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <Link
           href="/#services"
