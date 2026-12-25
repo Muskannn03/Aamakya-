@@ -5,18 +5,36 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   Mail,
   Phone,
-  Send,
   CheckCircle2,
   AlertCircle,
   Loader2,
   ArrowUpRight,
   Copy,
   Check,
+  Sparkles,
+  Sparkle,
+  Settings,
+  TrendingUp,
+  Wrench,
+  Lightbulb,
 } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import InstagramIcon from "@/components/InstagramIcon";
-import GmailIcon from "@/components/GmailIcon";
+
+type ServiceOption = (typeof SERVICE_OPTIONS)[number];
+
+const SERVICE_ICONS: Record<
+  ServiceOption,
+  React.ComponentType<{ className?: string }>
+> = {
+  "Website Design & Development": Sparkles,
+  "Software Development": Settings,
+  "UI/UX Design": Sparkle,
+  "SEO & Digital Optimization": TrendingUp,
+  "Website Maintenance": Wrench,
+  "IT Consulting & Solutions": Lightbulb,
+};
 
 interface FormState {
   fullName: string;
@@ -167,52 +185,48 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 relative py-8 lg:py-10 bg-beige/55 border-t border-forest/10 overflow-hidden"
+      className="scroll-mt-20 relative py-14 lg:py-20 bg-[#F4F2EA] border-t border-[#18382B]/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Info Column */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
-            className="lg:col-span-5 space-y-8"
+            className="lg:col-span-5"
           >
             <div>
-              <div className="inline-flex items-center gap-3 mb-3">
-                <span className="w-8 h-[2px] bg-[#D9AD45]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-forest">
+              <div className="inline-flex items-center gap-2.5 mb-3.5">
+                <span className="w-6 h-[1.5px] bg-[#2D6A4F]" />
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1D3E31]">
                   Contact / Let&apos;s Talk
                 </span>
               </div>
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-forest leading-[1.12]">
+              <h2 className="font-heading text-4xl sm:text-[2.75rem] lg:text-[3.1rem] font-bold tracking-[-0.025em] text-[#132E24] leading-[1.08]">
                 Have an Idea? Let&apos;s Build Something Great.
               </h2>
-              <p className="mt-4 text-base text-forest/80 leading-relaxed">
+              <p className="mt-4 text-[15px] text-[#3E5248] leading-relaxed max-w-md">
                 Share your project requirements with us. Whether you need a new
                 website, custom software, or strategic IT consulting, we&apos;re
                 ready to help.
               </p>
             </div>
 
-            <div className="contact-list mt-2">
+            <div className="contact-list mt-7">
               <div className="contact-card">
-                <div className="contact-card-icon contact-card-icon--gmail">
-                  <Mail
-                    className="w-[18px] h-[18px] contact-icon-mono"
-                    aria-hidden="true"
-                  />
-                  <GmailIcon className="w-[19px] h-[19px] contact-icon-brand" />
+                <div className="contact-card-icon">
+                  <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
                 </div>
                 <a
                   href="mailto:aamakyatechnologies@gmail.com"
                   className="contact-card-link"
                 >
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
                     Official Email
                   </p>
-                  <p className="text-[15px] font-semibold text-forest break-all mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] break-all mt-0.5">
                     aamakyatechnologies@gmail.com
                   </p>
                 </a>
@@ -228,9 +242,9 @@ export default function ContactSection() {
                     title="Copy email address"
                   >
                     {copiedKey === "email" ? (
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Check className="w-4 h-4" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Copy className="w-4 h-4" aria-hidden="true" />
                     )}
                     <span
                       role="status"
@@ -241,27 +255,18 @@ export default function ContactSection() {
                       {copiedKey === "email" ? "Copied!" : ""}
                     </span>
                   </button>
-                  <ArrowUpRight
-                    className="w-4 h-4 contact-card-arrow"
-                    aria-hidden="true"
-                  />
                 </div>
               </div>
 
               <div className="contact-card">
-                <div className="contact-card-icon contact-card-icon--phone">
-                  <Phone
-                    className="w-[18px] h-[18px]"
-                    fill="currentColor"
-                    strokeWidth={1.25}
-                    aria-hidden="true"
-                  />
+                <div className="contact-card-icon">
+                  <Phone className="w-[18px] h-[18px]" aria-hidden="true" />
                 </div>
                 <a href="tel:+919920894980" className="contact-card-link">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
                     Phone Number
                   </p>
-                  <p className="text-[15px] font-semibold text-forest mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] mt-0.5">
                     +91 99208 94980
                   </p>
                 </a>
@@ -275,9 +280,9 @@ export default function ContactSection() {
                     title="Copy phone number"
                   >
                     {copiedKey === "phone" ? (
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Check className="w-4 h-4" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Copy className="w-4 h-4" aria-hidden="true" />
                     )}
                     <span
                       role="status"
@@ -288,16 +293,12 @@ export default function ContactSection() {
                       {copiedKey === "phone" ? "Copied!" : ""}
                     </span>
                   </button>
-                  <ArrowUpRight
-                    className="w-4 h-4 contact-card-arrow"
-                    aria-hidden="true"
-                  />
                 </div>
               </div>
 
               <div className="contact-card">
-                <div className="contact-card-icon contact-card-icon--whatsapp">
-                  <WhatsAppIcon className="w-[18px] h-[18px]" />
+                <div className="contact-card-icon">
+                  <WhatsAppIcon className="w-[19px] h-[19px]" />
                 </div>
                 <a
                   href="https://wa.me/919321144967"
@@ -305,41 +306,40 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="contact-card-link"
                 >
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
                     WhatsApp
                   </p>
-                  <p className="text-[15px] font-semibold text-forest mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#132E24] mt-0.5">
                     +91 93211 44967
                   </p>
                 </a>
                 <ArrowUpRight
-                  className="w-4 h-4 contact-card-arrow"
+                  className="w-[18px] h-[18px] contact-card-arrow mr-1.5"
                   aria-hidden="true"
                 />
               </div>
+            </div>
 
-              <div className="contact-card">
-                <div className="contact-card-icon contact-card-icon--instagram">
-                  <InstagramIcon className="w-[18px] h-[18px]" />
-                </div>
-                <a
-                  href="https://www.instagram.com/aamakya/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-card-link"
-                >
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest/60">
-                    Instagram
-                  </p>
-                  <p className="text-[15px] font-semibold text-forest mt-0.5">
-                    @aamakya
-                  </p>
-                </a>
-                <ArrowUpRight
-                  className="w-4 h-4 contact-card-arrow"
-                  aria-hidden="true"
-                />
-              </div>
+            {/* Social Links Row */}
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <a
+                href="https://www.instagram.com/aamakya/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3F534A] hover:text-[#132E24] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://wa.me/919321144967"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3F534A] hover:text-[#132E24] transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </motion.div>
 
@@ -353,22 +353,22 @@ export default function ContactSection() {
           >
             <form
               onSubmit={handleSubmit}
-              className="rounded-[32px_64px_32px_64px] bg-[#FAF7F0] border border-[#9BA889]/45 shadow-[0_24px_54px_rgba(36,61,39,0.14)] overflow-hidden"
+              className="relative rounded-[28px] bg-[radial-gradient(circle_at_top_left,_#265845_0%,_#1C4133_45%,_#143026_100%)] border border-[#5EA989]/25 shadow-[0_24px_60px_rgba(16,44,34,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] p-6 sm:p-8 overflow-hidden"
             >
-              {/* Form Header Strip */}
-              <div className="bg-[#243D27] px-8 py-5 flex items-center justify-between border-b border-[#536747]/40">
-                <div className="flex items-center gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#D9AD45]" />
-                  <span className="font-heading text-lg font-bold text-[#F3EBDD]">
+              {/* Form Header */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/[0.1]">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#38C988] shadow-[0_0_10px_rgba(56,201,136,0.8)]" />
+                  <span className="font-heading text-lg sm:text-[1.2rem] font-semibold text-[#F4F7F5] tracking-[-0.01em]">
                     Project Enquiry Brief
                   </span>
                 </div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#9BA889]">
+                <span className="px-3 py-1 rounded-full bg-white/[0.08] border border-white/[0.14] font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#D9E6DF]">
                   Response &lt; 24h
                 </span>
               </div>
 
-              <div className="p-6 sm:p-7 space-y-4">
+              <div className="space-y-5">
                 {/* Honeypot field for spam protection */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website">Website</label>
@@ -383,13 +383,13 @@ export default function ContactSection() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label
                       htmlFor="fullName"
-                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                      className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
                     >
-                      Full Name <span className="text-[#D9AD45]">*</span>
+                      Full Name <span className="text-[#E39C5C]">*</span>
                     </label>
                     <input
                       id="fullName"
@@ -402,14 +402,14 @@ export default function ContactSection() {
                       value={form.fullName}
                       onChange={handleChange}
                       placeholder="John Doe"
-                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="businessName"
-                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                      className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
                     >
                       Business Name
                     </label>
@@ -422,18 +422,18 @@ export default function ContactSection() {
                       value={form.businessName}
                       onChange={handleChange}
                       placeholder="Your Company"
-                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                      className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
                     >
-                      Email Address <span className="text-[#D9AD45]">*</span>
+                      Email Address <span className="text-[#E39C5C]">*</span>
                     </label>
                     <input
                       id="email"
@@ -445,16 +445,16 @@ export default function ContactSection() {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="you@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                      className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
                     >
-                      Phone Number <span className="text-[#D9AD45]">*</span>
+                      Phone Number <span className="text-[#E39C5C]">*</span>
                     </label>
                     <input
                       id="phone"
@@ -469,7 +469,7 @@ export default function ContactSection() {
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all"
                     />
                   </div>
                 </div>
@@ -478,9 +478,9 @@ export default function ContactSection() {
                 <div>
                   <span
                     id="service-label"
-                    className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2.5"
+                    className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2.5"
                   >
-                    Service Required <span className="text-[#D9AD45]">*</span>
+                    Service Required <span className="text-[#E39C5C]">*</span>
                   </span>
                   <div
                     role="group"
@@ -489,6 +489,7 @@ export default function ContactSection() {
                   >
                     {SERVICE_OPTIONS.map((opt) => {
                       const selected = form.service === opt;
+                      const Icon = SERVICE_ICONS[opt];
                       return (
                         <button
                           key={opt}
@@ -498,12 +499,18 @@ export default function ContactSection() {
                             setForm((prev) => ({ ...prev, service: opt }));
                             clearError();
                           }}
-                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium transition-all duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#49C58D]/60 ${
                             selected
-                              ? "bg-[#243D27] text-[#F3EBDD] border-[#243D27] shadow-sm"
-                              : "bg-beige/40 text-forest border-forest/15 hover:border-forest/40 hover:bg-beige/70"
+                              ? "bg-[#24A472]/30 text-white border-[#4AD298] shadow-[0_0_0_1px_rgba(74,210,152,0.22),0_4px_12px_rgba(20,160,104,0.24)]"
+                              : "bg-white/[0.06] text-[#E2ECE7] border-white/[0.16] hover:bg-white/[0.12] hover:border-white/[0.28]"
                           }`}
                         >
+                          <Icon
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              selected ? "text-[#7CE8B9]" : "text-[#6DD4A3]"
+                            }`}
+                            aria-hidden="true"
+                          />
                           {opt}
                         </button>
                       );
@@ -514,21 +521,21 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="description"
-                    className="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-2"
+                    className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C0D2C9] mb-2"
                   >
-                    Project Description <span className="text-[#D9AD45]">*</span>
+                    Project Description <span className="text-[#E39C5C]">*</span>
                   </label>
                   <textarea
                     id="description"
                     name="description"
-                    rows={2}
+                    rows={3}
                     required
                     minLength={10}
                     maxLength={3000}
                     value={form.description}
                     onChange={handleChange}
                     placeholder="Tell us about your project goals, timeline, and key requirements..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/80 border border-forest/15 text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all resize-y"
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.085] border border-white/[0.17] text-sm text-[#F5F8F6] placeholder:text-[#9CB2A8] focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 transition-all resize-y"
                   />
                 </div>
 
@@ -536,9 +543,9 @@ export default function ContactSection() {
                   <div
                     role="status"
                     aria-live="polite"
-                    className="flex items-start gap-3 p-4 rounded-xl bg-forest text-beige text-sm"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-[#24A472]/20 border border-[#4AD298]/40 text-[#E6FBF2] text-sm"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#6BE2B0] shrink-0 mt-0.5" />
                     <p>{feedback}</p>
                   </div>
                 )}
@@ -547,9 +554,9 @@ export default function ContactSection() {
                   <div
                     role="alert"
                     aria-live="assertive"
-                    className="flex items-start gap-3 p-4 rounded-xl bg-red-900/10 border border-red-800/30 text-red-900 text-sm"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-red-500/15 border border-red-400/35 text-red-100 text-sm"
                   >
-                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-5 h-5 text-red-300 shrink-0 mt-0.5" />
                     <p>{feedback}</p>
                   </div>
                 )}
@@ -557,7 +564,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#243D27] text-[#F3EBDD] font-semibold text-base hover:bg-[#536747] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 shadow-md hover:shadow-xl cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#239B6D] via-[#2CB981] to-[#239B6D] hover:from-[#27AA77] hover:via-[#32C68B] hover:to-[#27AA77] text-white font-semibold text-[15px] border border-[#6BE2B0]/40 shadow-[0_10px_28px_rgba(32,168,112,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] hover:shadow-[0_14px_34px_rgba(32,168,112,0.42)] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
                 >
                   {status === "loading" ? (
                     <>
@@ -567,7 +574,7 @@ export default function ContactSection() {
                   ) : (
                     <>
                       Submit Enquiry
-                      <Send className="w-4 h-4" />
+                      <ArrowUpRight className="w-[18px] h-[18px]" />
                     </>
                   )}
                 </button>
