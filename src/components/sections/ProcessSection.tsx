@@ -57,7 +57,7 @@ export default function ProcessSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="max-w-2xl mx-auto text-center"
         >
@@ -106,7 +106,7 @@ export default function ProcessSection() {
                       : { opacity: 0, y: 22 }
                   }
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
+                  viewport={{ once: true, amount: 0.01 }}
                   transition={{
                     duration: shouldReduceMotion ? 0 : 0.45,
                     delay: shouldReduceMotion ? 0 : index * 0.08,

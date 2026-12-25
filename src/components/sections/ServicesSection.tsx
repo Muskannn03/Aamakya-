@@ -216,7 +216,7 @@ export default function ServicesSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="max-w-2xl"
           >

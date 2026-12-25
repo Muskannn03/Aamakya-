@@ -22,7 +22,7 @@ export default function AboutSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
           className="max-w-3xl"
         >
@@ -47,7 +47,7 @@ export default function AboutSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
@@ -76,7 +76,7 @@ export default function AboutSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.08 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}
@@ -107,7 +107,7 @@ export default function AboutSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.14 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
@@ -138,7 +138,7 @@ export default function AboutSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.2 }}
             style={{ transformStyle: "preserve-3d" }}
             whileHover={shouldReduceMotion ? undefined : { y: -8, rotateX: 4, rotateY: 4 }}

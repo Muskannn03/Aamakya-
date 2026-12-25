@@ -99,11 +99,16 @@ export function scrollToSection(
   const startTime = performance.now();
 
   const onUserInterrupt = () => stopActiveScroll(sectionId);
+  const onVisibilityChange = () => {
+    if (document.hidden) stopActiveScroll(sectionId);
+  };
   window.addEventListener("wheel", onUserInterrupt, { passive: true, once: true });
   window.addEventListener("touchmove", onUserInterrupt, { passive: true, once: true });
+  document.addEventListener("visibilitychange", onVisibilityChange);
   cleanupListeners = () => {
     window.removeEventListener("wheel", onUserInterrupt);
     window.removeEventListener("touchmove", onUserInterrupt);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
   };
 
   const step = (now: number) => {
@@ -159,11 +164,16 @@ export function scrollToTop() {
   const startTime = performance.now();
 
   const onUserInterrupt = () => stopActiveScroll("");
+  const onVisibilityChange = () => {
+    if (document.hidden) stopActiveScroll("");
+  };
   window.addEventListener("wheel", onUserInterrupt, { passive: true, once: true });
   window.addEventListener("touchmove", onUserInterrupt, { passive: true, once: true });
+  document.addEventListener("visibilitychange", onVisibilityChange);
   cleanupListeners = () => {
     window.removeEventListener("wheel", onUserInterrupt);
     window.removeEventListener("touchmove", onUserInterrupt);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
   };
 
   const step = (now: number) => {

@@ -110,7 +110,8 @@ export default function Navbar() {
       const probeY = window.scrollY + Math.min(220, window.innerHeight * 0.32);
       let current = "";
       for (const el of sectionElements) {
-        if (el.offsetTop <= probeY) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= probeY) {
           current = el.id;
         }
       }

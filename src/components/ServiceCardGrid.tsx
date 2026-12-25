@@ -86,7 +86,7 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
                   : { opacity: 0, y: 28, scale: 0.96 }
               }
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{
                 duration: 0.55,
                 delay: shouldReduceMotion ? 0 : (index % 3) * 0.07,

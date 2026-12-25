@@ -45,9 +45,9 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="lg:col-span-7 space-y-8">
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
               className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#E8E0C9] border border-[#3B4929]/15 text-[#3B4929] dark:bg-[#132A22] dark:border-[#7BA895]/30 dark:text-[#E2BD70] text-xs font-semibold tracking-wider uppercase"
             >
               <span className="w-2 h-2 rounded-full bg-[#51603D] dark:bg-[#E2BD70] animate-pulse" />
@@ -55,9 +55,9 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.h1
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.1 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.05 }}
               className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#3B4929] dark:text-[#F4F2EA] leading-[1.08]"
             >
               Building Digital Experiences That Drive{" "}
@@ -81,9 +81,9 @@ export default function HeroSection() {
             </motion.h1>
 
             <motion.p
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.1 }}
               className="text-lg sm:text-xl text-[#3B4929]/80 dark:text-[#9AB2A7] max-w-2xl leading-relaxed"
             >
               We design and build fast, mobile-first websites, booking portals,
@@ -91,9 +91,9 @@ export default function HeroSection() {
             </motion.p>
 
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.3 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.15 }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
             >
               <button

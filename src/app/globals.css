@@ -101,7 +101,8 @@ body {
     rgba(22, 61, 47, 0.55) 0%,
     rgba(10, 26, 20, 0) 70%
   );
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 900px;
 }
 
 ::selection {

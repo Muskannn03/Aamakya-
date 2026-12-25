@@ -19,6 +19,9 @@ export default function PageLoader() {
   };
 
   useEffect(() => {
+    const isFreshHomeLoad =
+      window.location.pathname === "/" && !window.location.hash;
+
     let alreadySeen = false;
     try {
       alreadySeen = window.sessionStorage.getItem("aamakya_intro_seen") === "1";
@@ -26,7 +29,7 @@ export default function PageLoader() {
       alreadySeen = false;
     }
 
-    if (alreadySeen || shouldReduceMotion) {
+    if (!isFreshHomeLoad || alreadySeen || shouldReduceMotion) {
       const immediateTimer = setTimeout(() => setVisible(false), 0);
       return () => clearTimeout(immediateTimer);
     }
@@ -40,16 +43,22 @@ export default function PageLoader() {
 
     const zoomTimer = setTimeout(() => {
       setZooming(true);
-    }, 1250);
+    }, 1150);
 
     const hideTimer = setTimeout(() => {
       dismiss();
-    }, 2550);
+    }, 2350);
+
+    // Hard failsafe so the overlay can never remain stuck over the page
+    const failsafeTimer = setTimeout(() => {
+      setVisible(false);
+    }, 3000);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       clearTimeout(zoomTimer);
       clearTimeout(hideTimer);
+      clearTimeout(failsafeTimer);
     };
   }, [shouldReduceMotion]);
 

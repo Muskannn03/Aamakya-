@@ -35,7 +35,7 @@ export default function PortfolioSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
@@ -74,7 +74,7 @@ export default function PortfolioSection() {
                   : { opacity: 0, y: 24, scale: 0.97 }
               }
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{
                 duration: 0.45,
                 delay: shouldReduceMotion ? 0 : index * 0.08,
