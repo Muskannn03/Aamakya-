@@ -7,6 +7,13 @@ import ProjectEnquiryForm from "@/components/ProjectEnquiryForm";
 
 const emptySubscribe = () => () => {};
 
+export const ENQUIRY_MODAL_EVENT = "aamakya-open-enquiry";
+
+export function openEnquiryModal() {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(ENQUIRY_MODAL_EVENT));
+}
+
 interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;

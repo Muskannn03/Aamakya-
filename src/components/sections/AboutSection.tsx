@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { openEnquiryModal } from "@/components/EnquiryModal";
 import { DotGridMotif, OrbitDotMotif } from "@/components/BrandMotifs";
 
 export default function AboutSection() {
@@ -149,13 +149,14 @@ export default function AboutSection() {
               <span className="font-mono text-xs uppercase tracking-widest text-[#E8E0C9]/80">
                 04 / Advantage
               </span>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3EBDD] hover:text-[#D9AD45] active:text-[#D9AD45] transition-colors"
+              <button
+                type="button"
+                onClick={openEnquiryModal}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3EBDD] hover:text-[#D9AD45] active:text-[#D9AD45] transition-colors cursor-pointer"
               >
                 Work With Us
                 <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              </button>
             </div>
             <div className="relative z-10 mt-6">
               <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F3EBDD]">

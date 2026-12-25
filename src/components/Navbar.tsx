@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "@/components/ThemeToggle";
-import EnquiryModal from "@/components/EnquiryModal";
+import EnquiryModal, { ENQUIRY_MODAL_EVENT } from "@/components/EnquiryModal";
 import {
   NAV_SCROLL_EVENT,
   scrollToSection,
@@ -78,14 +78,21 @@ export default function Navbar() {
       }
     };
 
+    const handleOpenEnquiry = () => {
+      setMobileOpen(false);
+      setEnquiryOpen(true);
+    };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener(NAV_SCROLL_EVENT, handleNavScroll);
+    window.addEventListener(ENQUIRY_MODAL_EVENT, handleOpenEnquiry);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener(NAV_SCROLL_EVENT, handleNavScroll);
+      window.removeEventListener(ENQUIRY_MODAL_EVENT, handleOpenEnquiry);
     };
   }, []);
 
