@@ -318,28 +318,29 @@ export default function ContactSection() {
                   aria-hidden="true"
                 />
               </div>
-            </div>
 
-            {/* Social Links Row */}
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <a
-                href="https://www.instagram.com/aamakya/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3F534A] hover:text-[#132E24] transition-colors"
-              >
-                <InstagramIcon className="w-4 h-4" />
-                <span>Instagram</span>
-              </a>
-              <a
-                href="https://wa.me/919321144967"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#3F534A] hover:text-[#132E24] transition-colors"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
+              <div className="contact-card">
+                <div className="contact-card-icon">
+                  <InstagramIcon className="w-[18px] h-[18px]" />
+                </div>
+                <a
+                  href="https://www.instagram.com/aamakya/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card-link"
+                >
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
+                    Instagram
+                  </p>
+                  <p className="text-[15px] font-semibold text-[#132E24] mt-0.5">
+                    @aamakya
+                  </p>
+                </a>
+                <ArrowUpRight
+                  className="w-[18px] h-[18px] contact-card-arrow mr-1.5"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
           </motion.div>
 
