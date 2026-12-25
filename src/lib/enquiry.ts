@@ -4,8 +4,14 @@ export const CUSTOM_SERVICE_OPTION = "Other / Custom" as const;
 
 export const SERVICE_OPTIONS = [
   "App Development",
+  "Attendance & Member Check-In Systems",
+  "Booking, Queue & Appointment Portals",
+  "CMS / Admin-Panel Store",
+  "Digital Catalog & WhatsApp Ordering Store",
   "E-Commerce Website Development",
   "E-Commerce Website Redesign",
+  "ERP Systems",
+  "Hotel Management Systems",
   "IT Consulting & Solutions",
   "SEO & Digital Optimization",
   "Software Development",
