@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FEATURED_SERVICES } from "@/data/services";
 import ServiceCardGrid from "@/components/ServiceCardGrid";
+import { TransitionLink } from "@/components/RouteTransition";
 
 const pendulumSlides = [
   {
@@ -257,16 +257,16 @@ export default function ServicesSection() {
         {/* 6 Core Services Grid */}
         <ServiceCardGrid items={FEATURED_SERVICES} />
 
-        {/* Explore All 15 Services CTA */}
+        {/* Explore More Services CTA */}
         <div className="mt-12 flex justify-center">
-          <Link
+          <TransitionLink
             href="/services"
-            scroll={true}
+            label="Explore More Services"
             className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#243D27] text-[#F3EBDD] border border-[#243D27] font-semibold text-base whitespace-nowrap shadow-[0_3px_0_#162618,0_10px_24px_rgba(36,61,39,0.22)] hover:bg-[#3B5237] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#162618,0_14px_28px_rgba(36,61,39,0.28)] active:translate-y-[1px] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70] dark:shadow-[0_3px_0_#B48F43,0_10px_26px_rgba(226,189,112,0.22)] dark:hover:bg-[#ECCD89] dark:hover:shadow-[0_4px_0_#B48F43,0_14px_30px_rgba(226,189,112,0.3)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B4929]/50 dark:focus-visible:ring-[#E2BD70]/60 focus-visible:ring-offset-2"
           >
             <span>Explore More Services</span>
             <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </section>

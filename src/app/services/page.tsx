@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ALL_SERVICES } from "@/data/services";
 import ServiceCardGrid from "@/components/ServiceCardGrid";
 import OpenEnquiryButton from "@/components/OpenEnquiryButton";
+import { TransitionLink } from "@/components/RouteTransition";
 
 export const metadata: Metadata = {
   title: "Our Services",
@@ -25,13 +25,14 @@ export default function AllServicesPage() {
   return (
     <section className="animate-page-enter pt-28 pb-20 lg:pt-32 lg:pb-24 bg-[#F3EBDD]/60 dark:bg-[#0C1F18] min-h-screen transition-colors duration-300 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <Link
+        <TransitionLink
           href="/#services"
+          label="Back to Home"
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#536747] dark:text-[#9AB2A7] hover:text-[#243D27] dark:hover:text-[#E2BD70] transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
-        </Link>
+        </TransitionLink>
 
         <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 lg:mb-14">
           <div className="max-w-2xl">

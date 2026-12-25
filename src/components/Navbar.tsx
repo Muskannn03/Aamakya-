@@ -8,6 +8,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "@/components/ThemeToggle";
 import EnquiryModal, { ENQUIRY_MODAL_EVENT } from "@/components/EnquiryModal";
+import RouteTransitionOverlay from "@/components/RouteTransition";
 import {
   NAV_SCROLL_EVENT,
   scrollToSection,
@@ -341,6 +342,7 @@ export default function Navbar() {
           setEnquiryService("");
         }}
       />
+      <RouteTransitionOverlay />
     </header>
   );
 }
