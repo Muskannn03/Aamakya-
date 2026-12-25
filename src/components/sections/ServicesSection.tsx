@@ -301,7 +301,7 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 relative py-12 lg:py-16 bg-[#F3EBDD]/60 dark:bg-[#131D15] overflow-hidden transition-colors duration-300"
+      className="scroll-mt-20 relative py-12 lg:py-16 bg-[#F3EBDD]/60 dark:bg-[#0C1F18] overflow-hidden transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         {/* Section Header with Decorative Aamakya Arch */}
@@ -315,16 +315,16 @@ export default function ServicesSection() {
           >
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="w-8 h-[2px] bg-[#D9AD45]" />
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#243D27] dark:text-[#D9AD45]">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#243D27] dark:text-[#E2BD70]">
                 Our Services
               </span>
             </div>
 
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#243D27] dark:text-[#EFE9DA] leading-[1.12]">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#243D27] dark:text-[#F4F2EA] leading-[1.12]">
               Comprehensive Digital Solutions
             </h2>
 
-            <p className="mt-4 text-base sm:text-lg text-[#536747] dark:text-[#B9C6B0] leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#536747] dark:text-[#9AB2A7] leading-relaxed">
               From idea to impact — we build, optimize, and scale your digital
               presence.
             </p>
@@ -427,8 +427,8 @@ export default function ServicesSection() {
                     }
                     transition={{ duration: 0.45, ease: "easeOut" }}
                     className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${isForest
-                      ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] text-[#F3EBDD] border-[#536747]/50 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)] active:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
-                      : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] dark:from-[#1B281E] dark:via-[#172219] dark:to-[#131C15] text-[#243D27] dark:text-[#EFE9DA] border-[#9BA889]/55 dark:border-[#9AB089]/25 shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] dark:shadow-[0_18px_38px_rgba(0,0,0,0.35)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
+                      ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] dark:from-[#16382B] dark:via-[#112B21] dark:to-[#0D2119] text-[#F3EBDD] border-[#536747]/50 dark:border-[#2C5A48]/70 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)] active:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
+                      : "bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDD] to-[#E6DCC8] dark:from-[#122920] dark:via-[#10231B] dark:to-[#0D1E17] text-[#243D27] dark:text-[#F4F2EA] border-[#9BA889]/55 dark:border-[#244739] shadow-[0_18px_38px_rgba(36,61,39,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)] active:shadow-[0_28px_56px_rgba(36,61,39,0.22),inset_0_1px_2px_rgba(255,255,255,0.9)]"
                       }`}
                   >
                     {/* Subtle Golden Accent Stroke on Hover / Tap */}
@@ -471,7 +471,7 @@ export default function ServicesSection() {
 
                       {/* Description */}
                       <p
-                        className={`text-sm leading-relaxed mb-6 ${isForest ? "text-[#F3EBDD]/80" : "text-[#536747] dark:text-[#B9C6B0]"
+                        className={`text-sm leading-relaxed mb-6 ${isForest ? "text-[#F3EBDD]/80 dark:text-[#B9CFC5]" : "text-[#536747] dark:text-[#9AB2A7]"
                           }`}
                       >
                         {service.description}
@@ -485,8 +485,8 @@ export default function ServicesSection() {
                           <span
                             key={tag}
                             className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${isForest
-                              ? "bg-[#536747]/45 text-[#F3EBDD]/90 border border-[#9BA889]/20"
-                              : "bg-[#243D27]/[0.07] dark:bg-[#9AB089]/15 text-[#243D27] dark:text-[#EFE9DA]/90 border border-[#9BA889]/30 dark:border-[#9AB089]/25"
+                              ? "bg-[#536747]/45 dark:bg-[#1B3F31] text-[#F3EBDD]/90 dark:text-[#DCEAE4] border border-[#9BA889]/20 dark:border-[#2C5A48]"
+                              : "bg-[#243D27]/[0.07] dark:bg-[#173328] text-[#243D27] dark:text-[#DCEAE4] border border-[#9BA889]/30 dark:border-[#244739]"
                               }`}
                           >
                             {tag}

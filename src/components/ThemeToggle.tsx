@@ -50,7 +50,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={isDark}
-      className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border border-forest/20 bg-offwhite/70 text-forest hover:bg-beige hover:border-forest/35 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite shrink-0 ${className}`}
+      className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border border-forest/20 bg-offwhite/70 text-forest hover:bg-beige hover:border-forest/35 dark:border-[#7BA895]/30 dark:bg-[#11261E] dark:hover:bg-[#173328] dark:hover:border-[#E2BD70]/55 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite shrink-0 ${className}`}
     >
       {isDark ? (
         <Sun className="w-[17px] h-[17px] text-[#D9AD45]" aria-hidden="true" />

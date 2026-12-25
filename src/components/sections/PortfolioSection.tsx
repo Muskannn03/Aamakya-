@@ -26,7 +26,7 @@ export default function PortfolioSection() {
   return (
     <section
       id="work"
-      className="scroll-mt-20 relative py-12 lg:py-16 bg-beige/40 border-y border-forest/10 overflow-hidden"
+      className="scroll-mt-20 relative py-12 lg:py-16 bg-beige/40 dark:bg-[#0A1A14]/70 border-y border-forest/10 dark:border-[#7BA895]/18 overflow-hidden"
     >
       <LeafMotif className="absolute top-6 right-4 lg:top-12 lg:right-56 w-16 h-16 lg:w-24 lg:h-24 opacity-20 lg:opacity-30 rotate-12 z-0" />
       <GeoSquaresMotif className="absolute bottom-4 left-2 lg:bottom-6 lg:left-8 w-20 h-16 lg:w-32 lg:h-28 opacity-20 lg:opacity-35 z-0" />
@@ -80,7 +80,7 @@ export default function PortfolioSection() {
               }}
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
               whileTap={shouldReduceMotion ? undefined : { y: -6 }}
-              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] dark:bg-[#162119] border border-[#9BA889]/45 dark:border-[#9AB089]/25 hover:border-[#D9AD45]/70 active:border-[#D9AD45]/70 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.35)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] active:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
+              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] dark:bg-[#11261E] border border-[#9BA889]/45 dark:border-[#244739] hover:border-[#D9AD45]/70 active:border-[#D9AD45]/70 dark:hover:border-[#E2BD70]/65 dark:active:border-[#E2BD70]/65 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.45)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] active:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
             >
               <div>
                 <div className="relative w-full overflow-hidden border-b border-forest/10">
@@ -98,13 +98,13 @@ export default function PortfolioSection() {
 
                 {/* Card Body */}
                 <div className="p-6 sm:p-7">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-moss">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-moss dark:text-[#E2BD70]">
                     {project.category}
                   </p>
-                  <h3 className="font-heading text-xl font-bold text-[#243D27] dark:text-[#EFE9DA] mt-1.5">
+                  <h3 className="font-heading text-xl font-bold text-[#243D27] dark:text-[#F4F2EA] mt-1.5">
                     {project.name}
                   </h3>
-                  <p className="mt-2.5 text-sm text-forest/80 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-forest/80 dark:text-[#9AB2A7] leading-relaxed">
                     {project.description}
                   </p>
                 </div>
@@ -115,7 +115,7 @@ export default function PortfolioSection() {
                   href={getSafeExternalUrl(project.href)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] dark:bg-[#2B4B31] dark:border dark:border-[#9AB089]/25 text-sm font-semibold hover:bg-[#536747] active:bg-[#536747] dark:hover:bg-[#365D3E] dark:active:bg-[#365D3E] transition-colors shadow-sm"
+                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] dark:bg-[#1B3A2E] dark:text-[#E2BD70] dark:border dark:border-[#2C5A48] text-sm font-semibold hover:bg-[#536747] active:bg-[#536747] dark:hover:bg-[#E2BD70] dark:hover:text-[#0A1A14] dark:active:bg-[#E2BD70] dark:active:text-[#0A1A14] transition-colors shadow-sm"
                 >
                   <span>Visit Live Site</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5" />

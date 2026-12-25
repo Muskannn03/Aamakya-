@@ -17,13 +17,13 @@
 }
 
 .dark {
-  --warm-beige: #19241B;
-  --off-white: #101812;
-  --deep-forest: #EFE9DA;
-  --halftone-moss: #233326;
-  --olive-sage: #9AB089;
-  --background: #101812;
-  --foreground: #EFE9DA;
+  --warm-beige: #132A22;
+  --off-white: #0A1A14;
+  --deep-forest: #F4F2EA;
+  --halftone-moss: #173328;
+  --olive-sage: #7BA895;
+  --background: #0A1A14;
+  --foreground: #F4F2EA;
 }
 
 @theme inline {
@@ -52,6 +52,15 @@ body {
   color: var(--deep-forest);
   font-family: var(--font-sans);
   overflow-x: clip;
+}
+
+.dark body {
+  background-image: radial-gradient(
+    ellipse 80% 55% at 50% 0%,
+    rgba(22, 61, 47, 0.55) 0%,
+    rgba(10, 26, 20, 0) 70%
+  );
+  background-attachment: fixed;
 }
 
 ::selection {
@@ -310,31 +319,31 @@ article {
 
 /* Dark mode overrides for contact directory */
 .dark .contact-list {
-  border-top-color: rgba(239, 233, 218, 0.14);
+  border-top-color: rgba(123, 168, 149, 0.22);
 }
 
 .dark .contact-card {
-  border-bottom-color: rgba(239, 233, 218, 0.12);
+  border-bottom-color: rgba(123, 168, 149, 0.18);
 }
 
 .dark .contact-card:hover,
 .dark .contact-card:focus-within,
 .dark .contact-card:active {
-  background-color: rgba(154, 176, 137, 0.08);
-  border-bottom-color: rgba(154, 176, 137, 0.34);
+  background-color: rgba(23, 51, 40, 0.55);
+  border-bottom-color: rgba(226, 189, 112, 0.42);
 }
 
 .dark .contact-card-icon {
-  border-color: rgba(239, 233, 218, 0.24);
-  color: #efe9da;
+  border-color: rgba(123, 168, 149, 0.34);
+  color: #f4f2ea;
 }
 
 .dark .contact-card:hover .contact-card-icon,
 .dark .contact-card:focus-within .contact-card-icon,
 .dark .contact-card:active .contact-card-icon {
-  background-color: #2b4930;
-  border-color: #9ab089;
-  color: #f7f4eb;
+  background-color: #1c3d31;
+  border-color: #e2bd70;
+  color: #f4f2ea;
 }
 
 .dark .contact-card:hover .contact-card-icon--gmail,
@@ -345,36 +354,36 @@ article {
 }
 
 .dark .contact-card-arrow {
-  color: rgba(239, 233, 218, 0.5);
+  color: rgba(154, 178, 167, 0.65);
 }
 
 .dark .contact-card:hover .contact-card-arrow,
 .dark .contact-card:focus-within .contact-card-arrow,
 .dark .contact-card:active .contact-card-arrow {
-  color: #d9ad45;
+  color: #e2bd70;
 }
 
 .dark .contact-copy-btn {
-  color: rgba(239, 233, 218, 0.65);
+  color: rgba(154, 178, 167, 0.8);
 }
 
 .dark .contact-copy-btn:hover {
-  background-color: rgba(154, 176, 137, 0.14);
-  border-color: rgba(154, 176, 137, 0.28);
-  color: #efe9da;
+  background-color: rgba(23, 51, 40, 0.85);
+  border-color: rgba(123, 168, 149, 0.36);
+  color: #e2bd70;
 }
 
 .dark .contact-copy-btn[data-copied="true"] {
-  background-color: #2d6a4f;
-  border-color: #38c988;
-  color: #f7f4eb;
+  background-color: #e2bd70;
+  border-color: #e2bd70;
+  color: #0a1a14;
 }
 
 .dark .contact-copy-tooltip {
-  background-color: #2d6a4f;
-  color: #f7f4eb;
+  background-color: #e2bd70;
+  color: #0a1a14;
 }
 
 .dark .contact-copy-tooltip::after {
-  border-top-color: #2d6a4f;
+  border-top-color: #e2bd70;
 }

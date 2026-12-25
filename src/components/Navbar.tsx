@@ -74,7 +74,7 @@ export default function Navbar() {
         hidden ? "-translate-y-full" : "translate-y-0"
       } ${
         scrolled
-          ? "bg-offwhite/90 backdrop-blur-md border-b border-forest/10 shadow-sm py-1.5"
+          ? "bg-offwhite/90 dark:bg-[#091712]/90 backdrop-blur-md border-b border-forest/10 dark:border-[#7BA895]/20 shadow-sm py-1.5"
           : "bg-transparent py-2"
       }`}
     >
@@ -115,7 +115,7 @@ export default function Navbar() {
           <ThemeToggle />
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-[#3B5237] dark:bg-[#2B4930] dark:border dark:border-[#9AB089]/30 dark:hover:bg-[#375C3D] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#243D27] text-[#F3EBDD] text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] dark:shadow-[0_4px_16px_rgba(226,189,112,0.2)] transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
           >
             Let&apos;s Work Together
             <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -170,7 +170,7 @@ export default function Navbar() {
               <Link
                 href="/#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#3B5237] dark:bg-[#2B4930] dark:border dark:border-[#9AB089]/30 transition-colors"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#3B5237] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] transition-colors"
               >
                 Let&apos;s Work Together
                 <ArrowUpRight className="w-4 h-4" />

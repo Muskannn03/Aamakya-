@@ -24,7 +24,7 @@ const serviceLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#3B4929] dark:bg-[#0B120D] text-[#E8E0C9] border-t border-[#8D9B6D]/20 dark:border-[#9AB089]/20 transition-colors duration-300">
+    <footer className="bg-[#3B4929] dark:bg-[#08130F] text-[#E8E0C9] dark:text-[#D9E5DF] border-t border-[#8D9B6D]/20 dark:border-[#7BA895]/20 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10">
           {/* Brand Column */}
