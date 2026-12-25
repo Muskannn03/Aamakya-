@@ -17,36 +17,32 @@ const steps = [
     number: "01",
     phase: "Phase 01",
     title: "Discover",
-    description:
-      "We dive deep to understand your requirements, business goals, and target audience.",
-    deliverables: "User Research • Strategy • Competitive Analysis",
+    description: "Understand your goals, users, and project scope.",
+    deliverables: "Research • Strategy",
     Illustration: DiscoverIllustration,
   },
   {
     number: "02",
     phase: "Phase 02",
     title: "Design",
-    description:
-      "Crafting a strategic, intuitive, and visually breathtaking user experience.",
-    deliverables: "Wireframes • Visual Systems • Prototypes",
+    description: "Craft a clean, intuitive, and modern interface.",
+    deliverables: "Wireframes • Prototypes",
     Illustration: DesignIllustration,
   },
   {
     number: "03",
     phase: "Phase 03",
     title: "Develop",
-    description:
-      "Building responsive, functional, secure, and highly scalable digital solutions.",
-    deliverables: "Clean Code • Performance • Full-Stack Build",
+    description: "Build fast, responsive, and scalable solutions.",
+    deliverables: "Clean Code • Full-Stack",
     Illustration: DevelopIllustration,
   },
   {
     number: "04",
     phase: "Phase 04",
     title: "Deliver",
-    description:
-      "Rigorous testing, smooth deployment, and ongoing support to ensure lasting success.",
-    deliverables: "QA Testing • Deployment • Continuous Support",
+    description: "Test, launch, and provide ongoing support.",
+    deliverables: "QA • Launch • Support",
     Illustration: DeliverIllustration,
   },
 ];
