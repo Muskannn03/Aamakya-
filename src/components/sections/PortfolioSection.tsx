@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { openEnquiryModal } from "@/components/EnquiryModal";
 import { projects } from "@/data/projects";
 import { LeafMotif, GeoSquaresMotif } from "@/components/BrandMotifs";
 
@@ -54,13 +54,14 @@ export default function PortfolioSection() {
               businesses and professionals.
             </p>
           </div>
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-moss transition-colors shrink-0"
+          <button
+            type="button"
+            onClick={openEnquiryModal}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-moss transition-colors shrink-0 cursor-pointer"
           >
             Discuss Your Project
             <ArrowUpRight className="w-4 h-4" />
-          </Link>
+          </button>
         </motion.div>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
