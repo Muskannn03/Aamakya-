@@ -21,6 +21,7 @@ import {
 import { SERVICE_OPTIONS } from "@/lib/enquiry";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import InstagramIcon from "@/components/InstagramIcon";
+import GmailIcon from "@/components/GmailIcon";
 
 type ServiceOption = (typeof SERVICE_OPTIONS)[number];
 
@@ -216,8 +217,12 @@ export default function ContactSection() {
 
             <div className="contact-list mt-7">
               <div className="contact-card">
-                <div className="contact-card-icon">
-                  <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
+                <div className="contact-card-icon contact-card-icon--gmail">
+                  <Mail
+                    className="w-[18px] h-[18px] contact-icon-mono"
+                    aria-hidden="true"
+                  />
+                  <GmailIcon className="w-[19px] h-[19px] contact-icon-brand" />
                 </div>
                 <a
                   href="mailto:aamakyatechnologies@gmail.com"
@@ -255,12 +260,21 @@ export default function ContactSection() {
                       {copiedKey === "email" ? "Copied!" : ""}
                     </span>
                   </button>
+                  <ArrowUpRight
+                    className="w-[17px] h-[17px] contact-card-arrow"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
 
               <div className="contact-card">
-                <div className="contact-card-icon">
-                  <Phone className="w-[18px] h-[18px]" aria-hidden="true" />
+                <div className="contact-card-icon contact-card-icon--phone">
+                  <Phone
+                    className="w-[18px] h-[18px]"
+                    fill="currentColor"
+                    strokeWidth={1.25}
+                    aria-hidden="true"
+                  />
                 </div>
                 <a href="tel:+919920894980" className="contact-card-link">
                   <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C6F66]">
@@ -293,11 +307,15 @@ export default function ContactSection() {
                       {copiedKey === "phone" ? "Copied!" : ""}
                     </span>
                   </button>
+                  <ArrowUpRight
+                    className="w-[17px] h-[17px] contact-card-arrow"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
 
               <div className="contact-card">
-                <div className="contact-card-icon">
+                <div className="contact-card-icon contact-card-icon--whatsapp">
                   <WhatsAppIcon className="w-[19px] h-[19px]" />
                 </div>
                 <a
@@ -314,13 +332,13 @@ export default function ContactSection() {
                   </p>
                 </a>
                 <ArrowUpRight
-                  className="w-[18px] h-[18px] contact-card-arrow mr-1.5"
+                  className="w-[17px] h-[17px] contact-card-arrow"
                   aria-hidden="true"
                 />
               </div>
 
               <div className="contact-card">
-                <div className="contact-card-icon">
+                <div className="contact-card-icon contact-card-icon--instagram">
                   <InstagramIcon className="w-[18px] h-[18px]" />
                 </div>
                 <a
@@ -337,7 +355,7 @@ export default function ContactSection() {
                   </p>
                 </a>
                 <ArrowUpRight
-                  className="w-[18px] h-[18px] contact-card-arrow mr-1.5"
+                  className="w-[17px] h-[17px] contact-card-arrow"
                   aria-hidden="true"
                 />
               </div>
