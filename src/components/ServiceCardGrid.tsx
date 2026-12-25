@@ -96,29 +96,16 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
               <motion.article
                 style={{
                   borderRadius: service.baseRadius,
-                  transformStyle: "preserve-3d",
                 }}
                 whileHover={
                   shouldReduceMotion
                     ? undefined
                     : {
-                        y: -8,
-                        rotateX: 4,
-                        rotateY: index % 2 === 0 ? -4 : 4,
-                        borderRadius: service.hoverRadius,
-                      }
-                }
-                whileTap={
-                  shouldReduceMotion
-                    ? undefined
-                    : {
                         y: -6,
-                        rotateX: 3,
-                        rotateY: index % 2 === 0 ? -3 : 3,
                         borderRadius: service.hoverRadius,
                       }
                 }
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className={`group relative h-full min-h-[300px] px-8 py-9 sm:px-9 sm:py-10 flex flex-col justify-between transition-shadow duration-500 border ${
                   isForest
                     ? "bg-gradient-to-br from-[#2A472D] via-[#243D27] to-[#1B2F1E] dark:from-[#16382B] dark:via-[#112B21] dark:to-[#0D2119] text-[#F3EBDD] border-[#536747]/50 dark:border-[#2C5A48]/70 shadow-[0_18px_38px_rgba(36,61,39,0.22),inset_0_1px_1px_rgba(243,235,221,0.18)] hover:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)] active:shadow-[0_28px_56px_rgba(36,61,39,0.34),inset_0_1px_2px_rgba(243,235,221,0.25)]"
@@ -131,7 +118,7 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
                   aria-hidden="true"
                 />
 
-                <div>
+                <div className="relative z-10">
                   {/* Icon Badge + Title */}
                   <div className="flex items-start gap-4 mb-4">
                     <motion.div
@@ -173,7 +160,7 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
                 </div>
 
                 {/* Footer: Tags + Circular Arrow Button */}
-                <div className="flex items-end justify-between gap-3 pt-2">
+                <div className="relative z-20 flex items-end justify-between gap-3 pt-2">
                   <div className="flex flex-wrap gap-1.5">
                     {service.tags.map((tag) => (
                       <span
@@ -191,17 +178,20 @@ export default function ServiceCardGrid({ items }: { items: ServiceCardData[] })
 
                   <button
                     type="button"
-                    onClick={() =>
-                      openEnquiryModal(service.enquiryService ?? service.title)
-                    }
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openEnquiryModal(service.enquiryService ?? service.title);
+                    }}
                     aria-label={`Enquire about ${service.title}`}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer hover:translate-x-1 active:translate-x-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9AD45] ${
+                    className={`group/btn relative z-30 w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9AD45] ${
                       isForest
-                        ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] active:bg-[#D9AD45] hover:text-[#243D27] active:text-[#243D27]"
-                        : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747] active:bg-[#536747]"
+                        ? "bg-[#F3EBDD] text-[#243D27] hover:bg-[#D9AD45] active:bg-[#C99B35] hover:text-[#243D27] active:text-[#243D27]"
+                        : "bg-[#243D27] text-[#F3EBDD] hover:bg-[#536747] active:bg-[#3B4929]"
                     }`}
                   >
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 pointer-events-none" />
                   </button>
                 </div>
               </motion.article>
