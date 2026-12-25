@@ -4,8 +4,10 @@ import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
 import {
-  CUSTOM_SERVICE_OPTION,
+  WHATSAPP_NUMBER,
   enquirySchema,
+  formatEnquiryWhatsAppMessage,
+  resolveEnquiryService,
   stripHeaderControlChars,
   type EnquiryInput,
 } from "@/lib/enquiry";
@@ -230,10 +232,7 @@ async function sendEnquiryEmail(
 
   const safeFullName = stripHeaderControlChars(data.fullName);
   const safeBusinessName = stripHeaderControlChars(data.businessName);
-  const resolvedService =
-    data.service === CUSTOM_SERVICE_OPTION
-      ? `Custom: ${data.customService}`
-      : data.service;
+  const resolvedService = resolveEnquiryService(data.service, data.customService);
   const safeService = stripHeaderControlChars(resolvedService);
   const safeEmail = stripHeaderControlChars(data.email);
   const safePhone = stripHeaderControlChars(data.phone);
@@ -270,6 +269,68 @@ async function sendEnquiryEmail(
     // Log internally for diagnostics; never surface raw upstream details to the client.
     console.error("[Enquiry API] Resend dispatch rejected:", error.name || "error", error.message || "");
     throw new Error("EMAIL_DISPATCH_FAILED");
+  }
+}
+
+async function sendWhatsAppNotification(
+  data: EnquiryInput,
+  token: string,
+  phoneNumberId: string
+) {
+  const cleanPhoneId = phoneNumberId.trim();
+  if (!/^\d+$/.test(cleanPhoneId)) {
+    console.error("[Enquiry API] Invalid WHATSAPP_PHONE_NUMBER_ID format.");
+    return;
+  }
+
+  const rawTo = process.env.WHATSAPP_TO_NUMBER?.trim() || WHATSAPP_NUMBER;
+  const cleanTo = rawTo.replace(/\D/g, "");
+  if (cleanTo.length < 7 || cleanTo.length > 15) {
+    console.error("[Enquiry API] Invalid WHATSAPP_TO_NUMBER format.");
+    return;
+  }
+
+  const resolvedService = resolveEnquiryService(data.service, data.customService);
+  const bodyText = formatEnquiryWhatsAppMessage({
+    fullName: data.fullName,
+    businessName: data.businessName,
+    email: data.email,
+    phone: data.phone,
+    service: resolvedService,
+    description: data.description,
+  });
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10_000);
+  try {
+    const res = await fetch(
+      `https://graph.facebook.com/v21.0/${cleanPhoneId}/messages`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          to: cleanTo,
+          type: "text",
+          text: { preview_url: false, body: bodyText.slice(0, 4096) },
+        }),
+        signal: controller.signal,
+      }
+    );
+
+    if (!res.ok) {
+      console.error("[Enquiry API] WhatsApp Cloud API rejected:", res.status);
+    }
+  } catch (err) {
+    console.error(
+      "[Enquiry API] WhatsApp Cloud API failed:",
+      err instanceof Error ? err.message : "Unknown error"
+    );
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -320,10 +381,10 @@ export async function POST(req: NextRequest) {
       return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
     }
 
-    const resolvedService =
-      parsed.data.service === CUSTOM_SERVICE_OPTION
-        ? `Custom: ${parsed.data.customService}`
-        : parsed.data.service;
+    const resolvedService = resolveEnquiryService(
+      parsed.data.service,
+      parsed.data.customService
+    );
 
     const record = {
       id: crypto.randomUUID(),
@@ -337,6 +398,8 @@ export async function POST(req: NextRequest) {
     };
 
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
+    const waToken = process.env.WHATSAPP_CLOUD_TOKEN?.trim();
+    const waPhoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
 
     if (resendApiKey) {
       // Send via Resend first so read-only serverless hosts don't block delivery
@@ -361,6 +424,10 @@ export async function POST(req: NextRequest) {
       console.info(
         "[Enquiry API] RESEND_API_KEY not configured; enquiry stored locally without email dispatch."
       );
+    }
+
+    if (waToken && waPhoneNumberId) {
+      await sendWhatsAppNotification(parsed.data, waToken, waPhoneNumberId);
     }
 
     return jsonResponse({ message: SUCCESS_MESSAGE }, 201);

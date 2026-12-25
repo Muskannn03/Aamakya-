@@ -10,7 +10,13 @@ import {
   ChevronDown,
   X,
 } from "lucide-react";
-import { CUSTOM_SERVICE_OPTION, SERVICE_OPTIONS } from "@/lib/enquiry";
+import {
+  CUSTOM_SERVICE_OPTION,
+  SERVICE_OPTIONS,
+  buildEnquiryWhatsAppUrl,
+  resolveEnquiryService,
+} from "@/lib/enquiry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 interface FormState {
   fullName: string;
@@ -52,6 +58,7 @@ export default function ProjectEnquiryForm({
   const [form, setForm] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [serviceOpen, setServiceOpen] = useState(false);
   const firstInputRef = useRef<HTMLInputElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -139,6 +146,7 @@ export default function ProjectEnquiryForm({
     }
     setStatus("loading");
     setFeedback("");
+    setWhatsappUrl("");
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15_000);
@@ -164,12 +172,32 @@ export default function ProjectEnquiryForm({
         return;
       }
 
+      const resolvedService = resolveEnquiryService(
+        form.service,
+        form.customService
+      );
+      const waUrl = buildEnquiryWhatsAppUrl({
+        fullName: form.fullName,
+        businessName: form.businessName,
+        email: form.email,
+        phone: form.phone,
+        service: resolvedService,
+        description: form.description,
+      });
+
       setStatus("success");
       setFeedback(
         data.message ||
           "Thank you! Your enquiry has been received. Our team will get back to you shortly."
       );
+      setWhatsappUrl(waUrl);
       setForm(initialForm);
+
+      try {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      } catch {
+        // Popup blocked; user can click the WhatsApp button right in the confirmation box
+      }
     } catch (error) {
       setStatus("error");
       if (error instanceof DOMException && error.name === "AbortError") {
@@ -447,10 +475,24 @@ export default function ProjectEnquiryForm({
           <div
             role="status"
             aria-live="polite"
-            className="flex items-start gap-3 p-4 rounded-xl bg-[#24A472]/20 border border-[#4AD298]/40 text-[#E6FBF2] text-sm"
+            className="space-y-3 p-4 rounded-xl bg-[#24A472]/20 border border-[#4AD298]/40 text-[#E6FBF2] text-sm"
           >
-            <CheckCircle2 className="w-5 h-5 text-[#6BE2B0] shrink-0 mt-0.5" />
-            <p>{feedback}</p>
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-[#6BE2B0] shrink-0 mt-0.5" />
+              <p>{feedback}</p>
+            </div>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1FB858] text-[#082413] font-semibold text-xs sm:text-sm transition-colors shadow-sm"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                Send on WhatsApp (+91 93211 44967)
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </a>
+            )}
           </div>
         )}
 

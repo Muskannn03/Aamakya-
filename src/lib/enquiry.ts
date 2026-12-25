@@ -129,3 +129,52 @@ export const enquirySchema = z
   });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;
+
+export const WHATSAPP_NUMBER = "919321144967";
+
+export function resolveEnquiryService(service: string, customService?: string): string {
+  if (service === CUSTOM_SERVICE_OPTION && customService?.trim()) {
+    return `Custom: ${customService.trim()}`;
+  }
+  return service;
+}
+
+export function formatEnquiryWhatsAppMessage(data: {
+  fullName: string;
+  businessName?: string;
+  email: string;
+  phone: string;
+  service: string;
+  description: string;
+}): string {
+  const safeDescription =
+    data.description.length > 1000
+      ? `${data.description.slice(0, 997)}...`
+      : data.description;
+
+  const lines = [
+    "New Project Enquiry — Aamakya Technologies",
+    "",
+    `Name: ${stripHeaderControlChars(data.fullName)}`,
+    `Business: ${stripHeaderControlChars(data.businessName || "") || "N/A"}`,
+    `Email: ${stripHeaderControlChars(data.email)}`,
+    `Phone: ${stripHeaderControlChars(data.phone)}`,
+    `Service: ${stripHeaderControlChars(data.service)}`,
+    "",
+    "Project Details:",
+    safeDescription,
+  ];
+  return lines.join("\n");
+}
+
+export function buildEnquiryWhatsAppUrl(data: {
+  fullName: string;
+  businessName?: string;
+  email: string;
+  phone: string;
+  service: string;
+  description: string;
+}): string {
+  const text = formatEnquiryWhatsAppMessage(data);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
