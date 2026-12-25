@@ -10,13 +10,7 @@ import {
   ChevronDown,
   X,
 } from "lucide-react";
-import {
-  CUSTOM_SERVICE_OPTION,
-  SERVICE_OPTIONS,
-  buildEnquiryWhatsAppUrl,
-  resolveEnquiryService,
-} from "@/lib/enquiry";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { CUSTOM_SERVICE_OPTION, SERVICE_OPTIONS } from "@/lib/enquiry";
 
 interface FormState {
   fullName: string;
@@ -58,10 +52,11 @@ export default function ProjectEnquiryForm({
   const [form, setForm] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [serviceOpen, setServiceOpen] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const firstInputRef = useRef<HTMLInputElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const listboxRef = useRef<HTMLUListElement | null>(null);
   const serviceButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -74,6 +69,18 @@ export default function ProjectEnquiryForm({
 
   useEffect(() => {
     if (!serviceOpen) return;
+
+    const selectedIdx = SERVICE_OPTIONS.findIndex((o) => o === form.service);
+    const frameId = window.requestAnimationFrame(() => {
+      if (selectedIdx >= 0) {
+        const optionEl = listboxRef.current?.children[selectedIdx] as
+          | HTMLElement
+          | undefined;
+        optionEl?.scrollIntoView({ block: "nearest" });
+      } else if (listboxRef.current) {
+        listboxRef.current.scrollTop = 0;
+      }
+    });
 
     const handleOutside = (e: MouseEvent) => {
       if (
@@ -88,17 +95,30 @@ export default function ProjectEnquiryForm({
       if (e.key === "Escape") {
         e.stopPropagation();
         setServiceOpen(false);
-        serviceButtonRef.current?.focus();
+        serviceButtonRef.current?.focus({ preventScroll: true });
       }
     };
 
     document.addEventListener("mousedown", handleOutside);
     window.addEventListener("keydown", handleEscape, true);
     return () => {
+      window.cancelAnimationFrame(frameId);
       document.removeEventListener("mousedown", handleOutside);
       window.removeEventListener("keydown", handleEscape, true);
     };
-  }, [serviceOpen]);
+  }, [serviceOpen, form.service]);
+
+  const openServiceDropdown = (initialIndex?: number) => {
+    const selectedIdx = SERVICE_OPTIONS.findIndex((o) => o === form.service);
+    setHighlightedIndex(
+      initialIndex !== undefined
+        ? initialIndex
+        : selectedIdx >= 0
+          ? selectedIdx
+          : 0
+    );
+    setServiceOpen(true);
+  };
 
   const fieldId = (name: string) => `${idPrefix}-${name}`;
 
@@ -132,7 +152,55 @@ export default function ProjectEnquiryForm({
       ...(value !== CUSTOM_SERVICE_OPTION ? { customService: "" } : {}),
     }));
     setServiceOpen(false);
+    setHighlightedIndex(-1);
     clearError();
+    if (value !== CUSTOM_SERVICE_OPTION) {
+      serviceButtonRef.current?.focus({ preventScroll: true });
+    }
+  };
+
+  const handleServiceKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!serviceOpen) {
+        openServiceDropdown();
+        return;
+      }
+      setHighlightedIndex((prev) => {
+        const next = Math.min(SERVICE_OPTIONS.length - 1, prev + 1);
+        const el = listboxRef.current?.children[next] as HTMLElement | undefined;
+        el?.scrollIntoView({ block: "nearest" });
+        return next;
+      });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!serviceOpen) {
+        openServiceDropdown(SERVICE_OPTIONS.length - 1);
+        return;
+      }
+      setHighlightedIndex((prev) => {
+        const next = Math.max(0, prev - 1);
+        const el = listboxRef.current?.children[next] as HTMLElement | undefined;
+        el?.scrollIntoView({ block: "nearest" });
+        return next;
+      });
+    } else if (e.key === "Home" && serviceOpen) {
+      e.preventDefault();
+      setHighlightedIndex(0);
+      (listboxRef.current?.children[0] as HTMLElement | undefined)?.scrollIntoView({
+        block: "nearest",
+      });
+    } else if (e.key === "End" && serviceOpen) {
+      e.preventDefault();
+      const last = SERVICE_OPTIONS.length - 1;
+      setHighlightedIndex(last);
+      (listboxRef.current?.children[last] as HTMLElement | undefined)?.scrollIntoView({
+        block: "nearest",
+      });
+    } else if (e.key === "Enter" && serviceOpen && highlightedIndex >= 0) {
+      e.preventDefault();
+      handleSelectService(SERVICE_OPTIONS[highlightedIndex]);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -146,7 +214,6 @@ export default function ProjectEnquiryForm({
     }
     setStatus("loading");
     setFeedback("");
-    setWhatsappUrl("");
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15_000);
@@ -172,32 +239,12 @@ export default function ProjectEnquiryForm({
         return;
       }
 
-      const resolvedService = resolveEnquiryService(
-        form.service,
-        form.customService
-      );
-      const waUrl = buildEnquiryWhatsAppUrl({
-        fullName: form.fullName,
-        businessName: form.businessName,
-        email: form.email,
-        phone: form.phone,
-        service: resolvedService,
-        description: form.description,
-      });
-
       setStatus("success");
       setFeedback(
         data.message ||
           "Thank you! Your enquiry has been received. Our team will get back to you shortly."
       );
-      setWhatsappUrl(waUrl);
       setForm(initialForm);
-
-      try {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      } catch {
-        // Popup blocked; user can click the WhatsApp button right in the confirmation box
-      }
     } catch (error) {
       setStatus("error");
       if (error instanceof DOMException && error.name === "AbortError") {
@@ -353,7 +400,7 @@ export default function ProjectEnquiryForm({
           >
             Service Required <span className="text-[#E39C5C]">*</span>
           </span>
-          <div ref={dropdownRef} className="relative">
+          <div ref={dropdownRef} className="relative select-none">
             <button
               ref={serviceButtonRef}
               id={fieldId("service")}
@@ -363,20 +410,21 @@ export default function ProjectEnquiryForm({
               aria-haspopup="listbox"
               aria-expanded={serviceOpen}
               aria-controls={fieldId("service-listbox")}
-              onClick={() => setServiceOpen((prev) => !prev)}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                  e.preventDefault();
-                  setServiceOpen(true);
+              onClick={() => {
+                if (serviceOpen) {
+                  setServiceOpen(false);
+                } else {
+                  openServiceDropdown();
                 }
               }}
-              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-left transition-all cursor-pointer focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 ${
+              onKeyDown={handleServiceKeyDown}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/[0.085] border text-sm text-left select-none transition-all cursor-pointer focus:outline-none focus:bg-white/[0.12] focus:border-[#49C58D]/75 focus:ring-2 focus:ring-[#38C988]/20 ${
                 serviceOpen
                   ? "bg-white/[0.12] border-[#49C58D]/75 ring-2 ring-[#38C988]/20"
                   : "border-white/[0.17] hover:bg-white/[0.11]"
               } ${form.service ? "text-[#F5F8F6]" : "text-[#9CB2A8]"}`}
             >
-              <span className="truncate">
+              <span className="truncate select-none">
                 {form.service || "Select a service..."}
               </span>
               <ChevronDown
@@ -389,13 +437,15 @@ export default function ProjectEnquiryForm({
 
             {serviceOpen && (
               <ul
+                ref={listboxRef}
                 id={fieldId("service-listbox")}
                 role="listbox"
                 aria-labelledby={fieldId("service-label")}
-                className="absolute left-0 right-0 top-full mt-1.5 z-50 max-h-52 overflow-y-auto rounded-xl bg-[#0F281F] border border-[#5EA989]/35 shadow-[0_20px_48px_rgba(0,0,0,0.5)] py-1.5 overscroll-contain"
+                className="emerald-scrollbar absolute left-0 right-0 top-full mt-2 z-50 max-h-56 overflow-y-auto scroll-py-2 rounded-xl bg-[#0D241C] border border-[#5EA989]/40 shadow-[0_22px_54px_rgba(0,0,0,0.58)] p-1.5 space-y-0.5 overscroll-contain select-none"
               >
-                {SERVICE_OPTIONS.map((opt) => {
+                {SERVICE_OPTIONS.map((opt, index) => {
                   const isSelected = form.service === opt;
+                  const isHighlighted = highlightedIndex === index;
                   return (
                     <li
                       key={opt}
@@ -404,14 +454,20 @@ export default function ProjectEnquiryForm({
                     >
                       <button
                         type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onMouseEnter={() => setHighlightedIndex(index)}
                         onClick={() => handleSelectService(opt)}
-                        className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm transition-colors cursor-pointer ${
+                        className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-left text-sm leading-snug select-none transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-[#24A472]/28 text-white font-medium"
-                            : "text-[#E2ECE7] hover:bg-[#1A4234] hover:text-white"
+                            ? "bg-[#24A472]/30 text-white font-medium"
+                            : isHighlighted
+                              ? "bg-[#1A4234] text-white"
+                              : "text-[#E2ECE7] hover:bg-[#1A4234] hover:text-white"
                         }`}
                       >
-                        <span className="truncate">{opt}</span>
+                        <span className="whitespace-normal select-none">
+                          {opt}
+                        </span>
                         {isSelected && (
                           <Check
                             className="w-4 h-4 text-[#6BE2B0] shrink-0"
@@ -474,24 +530,10 @@ export default function ProjectEnquiryForm({
           <div
             role="status"
             aria-live="polite"
-            className="space-y-3 p-4 rounded-xl bg-[#24A472]/20 border border-[#4AD298]/40 text-[#E6FBF2] text-sm"
+            className="flex items-start gap-3 p-4 rounded-xl bg-[#24A472]/20 border border-[#4AD298]/40 text-[#E6FBF2] text-sm"
           >
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#6BE2B0] shrink-0 mt-0.5" />
-              <p>{feedback}</p>
-            </div>
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1FB858] text-[#082413] font-semibold text-xs sm:text-sm transition-colors shadow-sm"
-              >
-                <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                Send on WhatsApp (+91 93211 44967)
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
-              </a>
-            )}
+            <CheckCircle2 className="w-5 h-5 text-[#6BE2B0] shrink-0 mt-0.5" />
+            <p>{feedback}</p>
           </div>
         )}
 

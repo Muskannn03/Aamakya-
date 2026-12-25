@@ -4,9 +4,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
 import {
-  WHATSAPP_NUMBER,
   enquirySchema,
-  formatEnquiryWhatsAppMessage,
   resolveEnquiryService,
   stripHeaderControlChars,
   type EnquiryInput,
@@ -272,68 +270,6 @@ async function sendEnquiryEmail(
   }
 }
 
-async function sendWhatsAppNotification(
-  data: EnquiryInput,
-  token: string,
-  phoneNumberId: string
-) {
-  const cleanPhoneId = phoneNumberId.trim();
-  if (!/^\d+$/.test(cleanPhoneId)) {
-    console.error("[Enquiry API] Invalid WHATSAPP_PHONE_NUMBER_ID format.");
-    return;
-  }
-
-  const rawTo = process.env.WHATSAPP_TO_NUMBER?.trim() || WHATSAPP_NUMBER;
-  const cleanTo = rawTo.replace(/\D/g, "");
-  if (cleanTo.length < 7 || cleanTo.length > 15) {
-    console.error("[Enquiry API] Invalid WHATSAPP_TO_NUMBER format.");
-    return;
-  }
-
-  const resolvedService = resolveEnquiryService(data.service, data.customService);
-  const bodyText = formatEnquiryWhatsAppMessage({
-    fullName: data.fullName,
-    businessName: data.businessName,
-    email: data.email,
-    phone: data.phone,
-    service: resolvedService,
-    description: data.description,
-  });
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10_000);
-  try {
-    const res = await fetch(
-      `https://graph.facebook.com/v21.0/${cleanPhoneId}/messages`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          messaging_product: "whatsapp",
-          to: cleanTo,
-          type: "text",
-          text: { preview_url: false, body: bodyText.slice(0, 4096) },
-        }),
-        signal: controller.signal,
-      }
-    );
-
-    if (!res.ok) {
-      console.error("[Enquiry API] WhatsApp Cloud API rejected:", res.status);
-    }
-  } catch (err) {
-    console.error(
-      "[Enquiry API] WhatsApp Cloud API failed:",
-      err instanceof Error ? err.message : "Unknown error"
-    );
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
 export async function POST(req: NextRequest) {
   try {
     if (!isAllowedOrigin(req)) {
@@ -398,8 +334,6 @@ export async function POST(req: NextRequest) {
     };
 
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const waToken = process.env.WHATSAPP_CLOUD_TOKEN?.trim();
-    const waPhoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
 
     if (resendApiKey) {
       // Send via Resend first so read-only serverless hosts don't block delivery
@@ -424,10 +358,6 @@ export async function POST(req: NextRequest) {
       console.info(
         "[Enquiry API] RESEND_API_KEY not configured; enquiry stored locally without email dispatch."
       );
-    }
-
-    if (waToken && waPhoneNumberId) {
-      await sendWhatsAppNotification(parsed.data, waToken, waPhoneNumberId);
     }
 
     return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
