@@ -66,7 +66,9 @@ export default function PageLoader() {
             ease: [0.4, 0, 0.2, 1],
           }}
           onClick={dismiss}
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#F3EBDD] via-[#EDE3D0] to-[#E2D6BE] dark:from-[#08130F] dark:via-[#0A1A14] dark:to-[#11261E] select-none pointer-events-auto cursor-pointer"
+          className={`fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#F3EBDD] via-[#EDE3D0] to-[#E2D6BE] dark:from-[#08130F] dark:via-[#0A1A14] dark:to-[#11261E] select-none ${
+            zooming ? "pointer-events-none" : "pointer-events-auto cursor-pointer"
+          }`}
           aria-hidden="true"
         >
           {/* Realistic Workspace Desk Surface & Ambient Props */}

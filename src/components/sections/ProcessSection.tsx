@@ -5,10 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Leaf } from "lucide-react";
 import {
   BotanicalBranch,
-  DeliverIllustration,
-  DesignIllustration,
-  DevelopIllustration,
-  DiscoverIllustration,
   ProcessConnector,
 } from "@/components/ProcessIllustrations";
 
@@ -19,7 +15,6 @@ const steps = [
     title: "Discover",
     description: "Understand your goals, users, and project scope.",
     deliverables: "Research • Strategy",
-    Illustration: DiscoverIllustration,
   },
   {
     number: "02",
@@ -27,7 +22,6 @@ const steps = [
     title: "Design",
     description: "Craft a clean, intuitive, and modern interface.",
     deliverables: "Wireframes • Prototypes",
-    Illustration: DesignIllustration,
   },
   {
     number: "03",
@@ -35,7 +29,6 @@ const steps = [
     title: "Develop",
     description: "Build fast, responsive, and scalable solutions.",
     deliverables: "Clean Code • Full-Stack",
-    Illustration: DevelopIllustration,
   },
   {
     number: "04",
@@ -43,7 +36,6 @@ const steps = [
     title: "Deliver",
     description: "Test, launch, and provide ongoing support.",
     deliverables: "QA • Launch • Support",
-    Illustration: DeliverIllustration,
   },
 ];
 
@@ -93,7 +85,6 @@ export default function ProcessSection() {
         {/* 4 Arched Process Cards */}
         <div className="mt-10 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-7 relative">
           {steps.map((step, index) => {
-            const Illustration = step.Illustration;
             const isActive = activeStep === step.number;
             return (
               <div key={step.number} className="relative flex flex-col">

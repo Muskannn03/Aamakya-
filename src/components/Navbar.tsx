@@ -190,13 +190,15 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
           {navLinks.map((link) => {
-            const isActive = pathname === "/" && activeSection === link.id;
+            const isServicesPage = pathname === "/services" && link.id === "services";
+            const isActive =
+              (pathname === "/" && activeSection === link.id) || isServicesPage;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.id)}
-                aria-current={isActive ? "location" : undefined}
+                aria-current={isServicesPage ? "page" : isActive ? "location" : undefined}
                 className={`text-sm whitespace-nowrap transition-colors relative py-1 ${
                   isActive
                     ? "font-semibold text-forest dark:text-[#E2BD70]"
@@ -265,13 +267,15 @@ export default function Navbar() {
           >
             <div className="px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => {
-                const isActive = pathname === "/" && activeSection === link.id;
+                const isServicesPage = pathname === "/services" && link.id === "services";
+                const isActive =
+                  (pathname === "/" && activeSection === link.id) || isServicesPage;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.id, true)}
-                    aria-current={isActive ? "location" : undefined}
+                    aria-current={isServicesPage ? "page" : isActive ? "location" : undefined}
                     className={`text-base py-2 border-b border-forest/5 transition-colors flex items-center justify-between ${
                       isActive
                         ? "font-semibold text-forest dark:text-[#E2BD70]"
