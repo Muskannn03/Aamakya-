@@ -8,7 +8,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import ConditionalFooter from "@/components/ConditionalFooter";
 import PageLoader from "@/components/PageLoader";
 import { getSiteUrl } from "@/lib/site-url";
 import { serializeJsonLd } from "@/lib/json-ld";
@@ -266,7 +266,7 @@ export default function RootLayout({
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <ConditionalFooter />
       </body>
     </html>
   );
