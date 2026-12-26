@@ -69,6 +69,9 @@ export default function DigitalCardPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-2 text-xs font-medium italic text-[#51603D]">
+            &amp; many more...
+          </p>
 
           <div className="my-4 h-[1px] bg-[#9BA889]/45" />
 
