@@ -121,7 +121,7 @@ export default function RouteTransitionOverlay() {
       if (!detail?.href) return;
 
       const isExternal = Boolean(detail.external);
-      const totalMs = detail.durationMs ?? (isExternal ? 1000 : 1500);
+      const totalMs = detail.durationMs ?? (isExternal ? 1300 : 1500);
       const enterMs = isExternal ? 280 : 380;
       const exitMs = isExternal ? 300 : 400;
       const holdMs = Math.max(200, totalMs - enterMs - exitMs);
