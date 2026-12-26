@@ -232,10 +232,10 @@ export default function PortfolioSection() {
                     href={`/work/${project.id}`}
                     label={project.name}
                     eyebrow="Case Study"
-                    className="group/cs inline-flex items-center gap-1 text-xs sm:text-[13px] font-semibold text-[#233628] dark:text-[#DCEAE4] hover:text-[#536747] dark:hover:text-[#E2BD70] transition-colors cursor-pointer"
+                    className="group/cs relative inline-flex items-center gap-1.5 py-1 text-xs sm:text-[13px] font-semibold text-[#1B4332] dark:text-[#E2BD70] hover:text-[#112A1F] dark:hover:text-[#F0D390] border-b-[1.5px] border-[#1B4332]/40 hover:border-[#1B4332] dark:border-[#E2BD70]/45 dark:hover:border-[#E2BD70] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]/45 dark:focus-visible:ring-[#E2BD70]/50 focus-visible:rounded-sm"
                   >
                     <span>View Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cs:translate-x-0.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cs:translate-x-1" />
                   </TransitionLink>
                 </div>
               </div>
