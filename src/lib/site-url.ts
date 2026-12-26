@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://aamakyatechnologies.com";
+const DEFAULT_SITE_URL = "https://www.aamakya.com";
 
 /**
  * Returns a validated, normalized site base URL with no trailing slash.

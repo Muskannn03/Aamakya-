@@ -4,16 +4,31 @@ import DigitalCardActions from "@/components/DigitalCardActions";
 export const metadata: Metadata = {
   title: "Digital Business Card",
   description:
-    "Interactive multi-page Digital Business Card for Aamakya Technologies — Contact, Services, Portfolio & Consultation.",
+    "Muskan Kapri & Aman Yadav — Founders, Aamakya Technologies. View our Digital Business Card, Services, Portfolio & Book a Free Consultation.",
   alternates: {
     canonical: "/card",
   },
   openGraph: {
-    title: "Digital Business Card | Aamakya Technologies",
+    title: "Aamakya Technologies — Digital Business Card",
     description:
-      "Smart contact, services, featured work, and direct consultation for Aamakya Technologies.",
+      "Smart Contact, Services, Featured Work & Consultation by Muskan Kapri & Aman Yadav.",
     url: "/card",
     type: "website",
+    images: [
+      {
+        url: "/card/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Aamakya Technologies — Digital Business Card",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aamakya Technologies — Digital Business Card",
+    description:
+      "Smart Contact, Services, Featured Work & Consultation by Muskan Kapri & Aman Yadav.",
+    images: ["/card/twitter-image"],
   },
 };
 

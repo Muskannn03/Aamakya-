@@ -220,13 +220,44 @@ export default function DigitalCardActions() {
   const handleShare = async () => {
     const shareUrl =
       typeof window !== "undefined"
-        ? window.location.href
+        ? `${window.location.origin}/card`
         : "https://www.aamakya.com/card";
+    const shareTitle = "Aamakya Technologies — Digital Business Card";
+    const shareText =
+      "Muskan Kapri & Aman Yadav — Founders, Aamakya Technologies. View our Digital Business Card, Services, Work & Book a Consultation:";
+
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      // Attach the full generated card preview PNG when the device share sheet supports files.
+      if (typeof navigator.canShare === "function") {
+        try {
+          const res = await fetch("/card/opengraph-image", { cache: "force-cache" });
+          if (res.ok) {
+            const blob = await res.blob();
+            const cardFile = new File([blob], "Aamakya-Digital-Card.png", {
+              type: blob.type || "image/png",
+            });
+            const filePayload: ShareData = {
+              title: shareTitle,
+              text: `${shareText}\n${shareUrl}`,
+              files: [cardFile],
+            };
+            if (navigator.canShare(filePayload)) {
+              await navigator.share(filePayload);
+              return;
+            }
+          }
+        } catch (err) {
+          if (err instanceof DOMException && err.name === "AbortError") {
+            return;
+          }
+          // Fall through to link-only share
+        }
+      }
+
       try {
         await navigator.share({
-          title: "Aamakya Technologies — Digital Business Card",
-          text: "Technology That Moves Businesses Forward.",
+          title: shareTitle,
+          text: shareText,
           url: shareUrl,
         });
         return;
@@ -236,6 +267,7 @@ export default function DigitalCardActions() {
         }
       }
     }
+
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
