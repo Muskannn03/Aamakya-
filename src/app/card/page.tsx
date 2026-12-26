@@ -4,14 +4,14 @@ import DigitalCardActions from "@/components/DigitalCardActions";
 export const metadata: Metadata = {
   title: "Digital Business Card",
   description:
-    "Connect with Aamakya Technologies — IT Services, Web Development & Digital Solutions.",
+    "Interactive multi-page Digital Business Card for Aamakya Technologies — Contact, Services, Portfolio & Consultation.",
   alternates: {
     canonical: "/card",
   },
   openGraph: {
     title: "Digital Business Card | Aamakya Technologies",
     description:
-      "Connect with Aamakya Technologies — IT Services, Web Development & Digital Solutions.",
+      "Smart contact, services, featured work, and direct consultation for Aamakya Technologies.",
     url: "/card",
     type: "website",
   },
@@ -19,8 +19,24 @@ export const metadata: Metadata = {
 
 export default function DigitalCardPage() {
   return (
-    <section className="min-h-screen pt-20 pb-8 px-4 sm:px-6 bg-gradient-to-b from-[#EDE6D6] via-[#F4EFE4] to-[#E5DEC9] dark:from-[#0C1F18] dark:via-[#0A1A14] dark:to-[#06110D] flex items-center justify-center transition-colors duration-300">
-      <DigitalCardActions />
+    <section className="relative min-h-screen pt-20 pb-10 px-4 sm:px-6 bg-[#EDE6D6] dark:bg-[#0A1A14] flex flex-col items-center justify-center overflow-hidden transition-colors duration-300">
+      {/* Split olive-forest backdrop positioned below fixed navbar for crisp link contrast */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 left-0 right-0 h-[300px] bg-gradient-to-br from-[#243D27] via-[#3A5337] to-[#7C8664] dark:from-[#0C2119] dark:via-[#112A20] dark:to-[#173328]"
+      />
+      <div className="relative z-10 w-full max-w-4xl text-center mb-5 pt-2">
+        <p className="font-mono text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#E2BD70]">
+          Aamakya Technologies &mdash; Digital Business Card
+        </p>
+        <p className="mt-1 text-xs sm:text-sm text-[#F3EBDD]/85">
+          Smart Contact, Services, Portfolio &amp; Consultation
+        </p>
+      </div>
+
+      <div className="relative z-10 w-full flex justify-center">
+        <DigitalCardActions />
+      </div>
     </section>
   );
 }

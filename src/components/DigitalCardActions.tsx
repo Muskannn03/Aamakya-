@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,29 +9,49 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
+  Building2,
+  CalendarCheck,
   Check,
+  Code2,
   CreditCard,
   Download,
   Globe,
-  Laptop,
+  Hotel,
   Layers,
-  LayoutGrid,
+  LayoutDashboard,
   Mail,
+  MapPin,
+  Monitor,
+  PenTool,
   Phone,
   QrCode,
+  RefreshCw,
   Search,
+  Settings,
   Share2,
+  ShoppingCart,
   Smartphone,
-  Sparkles,
-  UserPlus,
+  Store,
+  TrendingUp,
+  UserCheck,
   X,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import InstagramIcon from "@/components/InstagramIcon";
+import CardConnectForm from "@/components/CardConnectForm";
 import { openEnquiryModal } from "@/components/EnquiryModal";
 import { TransitionLink } from "@/components/RouteTransition";
+import {
+  ALL_SERVICES,
+  FEATURED_SERVICES,
+  type ServiceIconKey,
+} from "@/data/services";
+import { projects } from "@/data/projects";
 
 const emptySubscribe = () => () => {};
+
+type CardTab = "card" | "services" | "work" | "connect";
+type ServiceFilter = "all" | "software" | "design" | "growth";
 
 const WHATSAPP_URL =
   "https://wa.me/919321144967?text=Hi%20Aamakya%20Technologies%2C%20I%27m%20%5BYour%20Name%5D%20and%20I%27m%20interested%20in%20talking%20with%20you%20about%20a%20project.";
@@ -59,9 +79,84 @@ function downloadVCard() {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  // Delay revocation so Safari/Firefox finish reading the blob before cleanup.
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+function ServiceMiniIcon({ type }: { type: ServiceIconKey }) {
+  const cls = "w-4 h-4 shrink-0";
+  switch (type) {
+    case "smartphone":
+      return <Smartphone className={cls} aria-hidden="true" />;
+    case "user-check":
+      return <UserCheck className={cls} aria-hidden="true" />;
+    case "calendar-check":
+      return <CalendarCheck className={cls} aria-hidden="true" />;
+    case "layout-dashboard":
+      return <LayoutDashboard className={cls} aria-hidden="true" />;
+    case "store":
+      return <Store className={cls} aria-hidden="true" />;
+    case "shopping-cart":
+      return <ShoppingCart className={cls} aria-hidden="true" />;
+    case "refresh-cw":
+      return <RefreshCw className={cls} aria-hidden="true" />;
+    case "building-2":
+      return <Building2 className={cls} aria-hidden="true" />;
+    case "hotel":
+      return <Hotel className={cls} aria-hidden="true" />;
+    case "layers":
+      return <Layers className={cls} aria-hidden="true" />;
+    case "trending-up":
+      return <TrendingUp className={cls} aria-hidden="true" />;
+    case "code-2":
+      return <Code2 className={cls} aria-hidden="true" />;
+    case "pen-tool":
+      return <PenTool className={cls} aria-hidden="true" />;
+    case "monitor":
+      return <Monitor className={cls} aria-hidden="true" />;
+    case "settings":
+      return <Settings className={cls} aria-hidden="true" />;
+  }
+}
+
+function matchesFilter(id: string, filter: ServiceFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "software") {
+    return [
+      "app-development",
+      "attendance-member-check-in-systems",
+      "booking-queue-appointment-portals",
+      "booking-management-portals",
+      "cms-admin-panel-store",
+      "custom-software-erp-systems",
+      "erp-systems",
+      "hotel-management-systems",
+      "software-development",
+    ].includes(id);
+  }
+  if (filter === "design") {
+    return [
+      "website-design-development",
+      "ui-ux-design",
+      "ui-ux-seo-maintenance",
+      "e-commerce-website-redesign",
+    ].includes(id);
+  }
+  return [
+    "seo-digital-optimization",
+    "e-commerce-website-development",
+    "ecommerce-digital-stores",
+    "digital-catalog-whatsapp-ordering-store",
+    "it-consulting-solutions",
+    "website-maintenance",
+  ].includes(id);
+}
+
+const TABS: Array<{ id: CardTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: "card", label: "Card", icon: CreditCard },
+  { id: "services", label: "Services", icon: Layers },
+  { id: "work", label: "Work", icon: Briefcase },
+  { id: "connect", label: "Connect", icon: CalendarCheck },
+];
 
 export default function DigitalCardActions() {
   const isClient = useSyncExternalStore(
@@ -70,60 +165,58 @@ export default function DigitalCardActions() {
     () => false
   );
   const shouldReduceMotion = useReducedMotion();
+  const [activeTab, setActiveTab] = useState<CardTab>("card");
   const [copied, setCopied] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [qrError, setQrError] = useState(false);
+  const [serviceQuery, setServiceQuery] = useState("");
+  const [serviceFilter, setServiceFilter] = useState<ServiceFilter>("all");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
+      if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
 
+  // Generate real scannable vCard QR once on client mount
   useEffect(() => {
-    if (!qrOpen) return;
-
+    if (!isClient || qrDataUrl) return;
     let cancelled = false;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    if (!qrDataUrl) {
-      QRCode.toDataURL(VCARD_TEXT, {
-        width: 320,
-        margin: 2,
-        color: {
-          dark: "#1A3022",
-          light: "#FAF7F0",
-        },
-        errorCorrectionLevel: "M",
+    QRCode.toDataURL(VCARD_TEXT, {
+      width: 320,
+      margin: 2,
+      color: { dark: "#1A3022", light: "#FAF7F0" },
+      errorCorrectionLevel: "M",
+    })
+      .then((url) => {
+        if (!cancelled) {
+          setQrDataUrl(url);
+          setQrError(false);
+        }
       })
-        .then((url) => {
-          if (!cancelled) {
-            setQrDataUrl(url);
-            setQrError(false);
-          }
-        })
-        .catch(() => {
-          if (!cancelled) {
-            setQrError(true);
-          }
-        });
-    }
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setQrOpen(false);
-    };
-    window.addEventListener("keydown", handleKeyDown);
+      .catch(() => {
+        if (!cancelled) setQrError(true);
+      });
     return () => {
       cancelled = true;
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [qrOpen, qrDataUrl]);
+  }, [isClient, qrDataUrl]);
+
+  useEffect(() => {
+    if (!qrOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setQrOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [qrOpen]);
 
   const handleShare = async () => {
     const shareUrl =
@@ -133,7 +226,7 @@ export default function DigitalCardActions() {
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
         await navigator.share({
-          title: "Aamakya Technologies — Digital Card",
+          title: "Aamakya Technologies — Digital Business Card",
           text: "Technology That Moves Businesses Forward.",
           url: shareUrl,
         });
@@ -154,273 +247,587 @@ export default function DigitalCardActions() {
     }
   };
 
+  const visibleServices = useMemo(() => {
+    const q = serviceQuery.trim().toLowerCase();
+    const source = q || serviceFilter !== "all" ? ALL_SERVICES : FEATURED_SERVICES;
+    return source.filter((item) => {
+      if (!matchesFilter(item.id, serviceFilter)) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [serviceQuery, serviceFilter]);
+
   return (
     <>
-      <div className="relative w-full max-w-[440px] rounded-[28px] bg-[#F7F3EA] dark:bg-[#11261E] border border-[#D8D1C2] dark:border-[#2C5A48] shadow-[0_24px_70px_rgba(24,41,30,0.16)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.55)] overflow-hidden">
-        {/* Top Forest Green Header */}
-        <div className="relative bg-[#243D27] dark:bg-[#0D2119] px-5 py-4 flex items-center justify-between border-b border-white/10 dark:border-[#244739]">
-          <div className="w-16" aria-hidden="true" />
-          <div className="relative w-36 h-10 rounded-lg overflow-hidden shrink-0">
-            <Image
-              src="/images/logo-full.jpg"
-              alt="Aamakya Technologies - Build with us"
-              fill
-              sizes="144px"
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div className="flex items-center justify-end gap-1.5 w-16">
-            <button
-              type="button"
-              onClick={() => setQrOpen(true)}
-              aria-label="Open scannable QR code"
-              title="QR Code"
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-[#F3EBDD] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <QrCode className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={downloadVCard}
-              aria-label="Save contact vCard"
-              title="Save Contact"
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-[#F3EBDD] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Main Card Content */}
-        <div className="px-4 sm:px-5 pt-4 pb-5 space-y-4">
-          {/* Co-Founders Profile Card */}
-          <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E4DDD0] dark:border-[#264D3E] shadow-[0_6px_20px_rgba(36,61,39,0.05)]">
-            <div className="flex items-center -space-x-2.5 shrink-0" aria-hidden="true">
-              <div className="w-11 h-11 rounded-full bg-[#243D27] dark:bg-[#1E4435] text-[#F3EBDD] border-2 border-[#FCFBF7] dark:border-[#152E24] flex items-center justify-center font-heading text-xs font-bold shadow-sm">
-                MK
-              </div>
-              <div className="w-11 h-11 rounded-full bg-[#5B704E] dark:bg-[#E2BD70] text-[#F3EBDD] dark:text-[#0A1A14] border-2 border-[#FCFBF7] dark:border-[#152E24] flex items-center justify-center font-heading text-xs font-bold shadow-sm">
-                AY
-              </div>
-            </div>
-            <div className="min-w-0">
-              <h2 className="font-heading text-[15px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-tight truncate">
-                Muskan Kapri &amp; Aman Yadav
-              </h2>
-              <p className="text-[11.5px] text-[#56665A] dark:text-[#9AB2A7] mt-0.5 truncate">
-                Co-Founders, Aamakya Technologies
-              </p>
-              <span className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F3E9CB] dark:bg-[#23382C] border border-[#E2CF95] dark:border-[#E2BD70]/35 text-[10px] font-semibold text-[#5C4917] dark:text-[#E2BD70]">
-                <Sparkles className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
-                IT Services &amp; Digital Solutions
-              </span>
-            </div>
-          </div>
-
-          {/* Tagline Headline */}
-          <div className="text-center px-1 pt-0.5">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4E5E52] dark:text-[#E2BD70]">
-              Technology That Moves Businesses Forward
-            </p>
-            <h1 className="mt-1.5 font-heading text-[1.45rem] sm:text-[1.6rem] font-bold text-[#142219] dark:text-[#F4F2EA] leading-[1.18] tracking-tight">
-              Building Digital Experiences
-              <br />
-              That Drive Growth.
-            </h1>
-          </div>
-
-          {/* Primary Buttons: Save Contact & Share Card */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={downloadVCard}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#1F3A26] hover:bg-[#2C4E35] text-[#F4F2EA] dark:bg-[#E2BD70] dark:hover:bg-[#ECCD89] dark:text-[#0A1A14] text-xs sm:text-[13px] font-semibold shadow-sm transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>Save Contact</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#FCFBF7] hover:bg-[#EFEAE0] text-[#1F3A26] border border-[#CFC7B7] dark:bg-[#173328] dark:hover:bg-[#1E4032] dark:text-[#F4F2EA] dark:border-[#2C5A48] text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer"
-            >
-              {copied ? (
-                <Check className="w-3.5 h-3.5 text-[#2D6A4F] dark:text-[#E2BD70] shrink-0" />
-              ) : (
-                <Share2 className="w-3.5 h-3.5 shrink-0" />
-              )}
-              <span>{copied ? "Link Copied" : "Share Card"}</span>
-            </button>
-          </div>
-
-          {/* 4 Quick Nav Pill Tabs */}
-          <div className="grid grid-cols-4 gap-1.5" role="navigation" aria-label="Quick card actions">
-            <span className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-full bg-[#ECE7DB] dark:bg-[#1C3D30] border border-[#C8C0AF] dark:border-[#E2BD70]/45 text-[11px] font-semibold text-[#18291E] dark:text-[#E2BD70]">
-              <CreditCard className="w-3 h-3 shrink-0" aria-hidden="true" />
-              Card
-            </span>
-            <TransitionLink
-              href="/services"
-              label="Our Services"
-              eyebrow="Aamakya Technologies"
-              className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-full bg-[#FCFBF7] hover:bg-[#ECE7DB] dark:bg-[#142D23] dark:hover:bg-[#1C3D30] border border-[#E0D9CA] dark:border-[#264D3E] text-[11px] font-medium text-[#3B4C40] dark:text-[#DCEAE4] transition-colors"
-            >
-              <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
-              Services
-            </TransitionLink>
-            <TransitionLink
-              href="/#work"
-              label="Our Work"
-              eyebrow="Portfolio"
-              className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-full bg-[#FCFBF7] hover:bg-[#ECE7DB] dark:bg-[#142D23] dark:hover:bg-[#1C3D30] border border-[#E0D9CA] dark:border-[#264D3E] text-[11px] font-medium text-[#3B4C40] dark:text-[#DCEAE4] transition-colors"
-            >
-              <Briefcase className="w-3 h-3 shrink-0" aria-hidden="true" />
-              Work
-            </TransitionLink>
-            <button
-              type="button"
-              onClick={() => openEnquiryModal()}
-              className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-full bg-[#FCFBF7] hover:bg-[#ECE7DB] dark:bg-[#142D23] dark:hover:bg-[#1C3D30] border border-[#E0D9CA] dark:border-[#264D3E] text-[11px] font-medium text-[#3B4C40] dark:text-[#DCEAE4] transition-colors cursor-pointer"
-            >
-              <Phone className="w-3 h-3 shrink-0" aria-hidden="true" />
-              Book
-            </button>
-          </div>
-
-          {/* 3x2 Interactive Contact Grid */}
-          <div className="grid grid-cols-3 gap-2.5">
-            <a
-              href="tel:+919920894980"
-              className="group flex flex-col items-center justify-center text-center px-2 py-3.5 rounded-2xl bg-[#FCFBF7] hover:bg-[#FFFFFF] dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/35 dark:hover:border-[#E2BD70]/50 shadow-[0_4px_14px_rgba(36,61,39,0.04)] transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <Phone className="w-5 h-5 text-[#1F3A26] dark:text-[#E2BD70] mb-1.5" />
-              <span className="text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-                Call
-              </span>
-              <span className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 leading-tight">
-                +91 99208 94980
-              </span>
-            </a>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center justify-center text-center px-2 py-3.5 rounded-2xl bg-[#FCFBF7] hover:bg-[#FFFFFF] dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#25D366]/55 dark:hover:border-[#25D366]/55 shadow-[0_4px_14px_rgba(36,61,39,0.04)] transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <WhatsAppIcon className="w-5 h-5 text-[#1F3A26] group-hover:text-[#1F9E4E] dark:text-[#E2BD70] dark:group-hover:text-[#4ADE80] transition-colors mb-1.5" />
-              <span className="text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-                WhatsApp
-              </span>
-              <span className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 leading-tight">
-                Direct chat
-              </span>
-            </a>
-
-            <a
-              href="mailto:aamakyatechnologies@gmail.com"
-              className="group flex flex-col items-center justify-center text-center px-1.5 py-3.5 rounded-2xl bg-[#FCFBF7] hover:bg-[#FFFFFF] dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/35 dark:hover:border-[#E2BD70]/50 shadow-[0_4px_14px_rgba(36,61,39,0.04)] transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <Mail className="w-5 h-5 text-[#1F3A26] dark:text-[#E2BD70] mb-1.5" />
-              <span className="text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-                Email
-              </span>
-              <span className="text-[8.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 leading-tight break-all">
-                aamakyatechnologies@gmail.com
-              </span>
-            </a>
-
+      <div className="w-full max-w-[440px] flex flex-col gap-3.5">
+        {/* Main Interactive Phone-Style Card */}
+        <div className="w-full rounded-[28px] bg-[#F7F3EA] dark:bg-[#11261E] border border-[#D4CCC0] dark:border-[#2C5A48] shadow-[0_26px_76px_rgba(20,38,26,0.2)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.55)] overflow-hidden">
+          {/* Shared Brand Header (adapts subtly per screen) */}
+          <div
+            className={`px-5 py-3.5 flex items-center justify-between border-b transition-colors duration-300 ${
+              activeTab === "card"
+                ? "bg-[#243D27] dark:bg-[#0D2119] border-white/10 dark:border-[#244739]"
+                : "bg-[#FCFBF7] dark:bg-[#0F231B] border-[#E4DDD0] dark:border-[#244739]"
+            }`}
+          >
             <Link
               href="/"
-              className="group flex flex-col items-center justify-center text-center px-2 py-3.5 rounded-2xl bg-[#FCFBF7] hover:bg-[#FFFFFF] dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/35 dark:hover:border-[#E2BD70]/50 shadow-[0_4px_14px_rgba(36,61,39,0.04)] transition-all duration-200 hover:-translate-y-0.5"
+              aria-label="Aamakya Technologies Home"
+              className="relative w-32 h-9 rounded-lg overflow-hidden shrink-0 border border-black/10 dark:border-white/10"
             >
-              <Globe className="w-5 h-5 text-[#1F3A26] dark:text-[#E2BD70] mb-1.5" />
-              <span className="text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-                Website
-              </span>
-              <span className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 leading-tight">
-                www.aamakya.com
-              </span>
+              <Image
+                src="/images/logo-full.jpg"
+                alt="Aamakya Technologies - Build with us"
+                fill
+                sizes="128px"
+                className="object-cover"
+                priority
+              />
             </Link>
-
-            <a
-              href="https://www.instagram.com/aamakya/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center justify-center text-center px-2 py-3.5 rounded-2xl bg-[#FCFBF7] hover:bg-[#FFFFFF] dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#E1306C]/45 shadow-[0_4px_14px_rgba(36,61,39,0.04)] transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <InstagramIcon className="w-5 h-5 text-[#1F3A26] group-hover:text-[#E1306C] dark:text-[#E2BD70] dark:group-hover:text-[#F472B6] transition-colors mb-1.5" />
-              <span className="text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-                Instagram
-              </span>
-              <span className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 leading-tight">
-                @aamakya
-              </span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setQrOpen(true)}
-              className="group flex flex-col items-center justify-center text-center px-2 py-3.5 rounded-2xl bg-[#FCFBF7] hover:bg-[#FFFFFF] dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/35 dark:hover:border-[#E2BD70]/50 shadow-[0_4px_14px_rgba(36,61,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-            >
-              <QrCode className="w-5 h-5 text-[#1F3A26] dark:text-[#E2BD70] mb-1.5" />
-              <span className="text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-                QR Code
-              </span>
-              <span className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 leading-tight">
-                Scannable vCard
-              </span>
-            </button>
-          </div>
-
-          {/* Core Expertise Card */}
-          <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E] shadow-[0_4px_14px_rgba(36,61,39,0.04)]">
-            <div
-              className="grid grid-cols-2 gap-1.5 p-2 rounded-xl bg-[#EFEAE0] dark:bg-[#1A372B] border border-[#E2DBD0] dark:border-[#2C5A48] shrink-0 text-[#243D27] dark:text-[#E2BD70]"
-              aria-hidden="true"
-            >
-              <Laptop className="w-3.5 h-3.5" />
-              <Smartphone className="w-3.5 h-3.5" />
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <Search className="w-3.5 h-3.5" />
-            </div>
-            <div className="min-w-0">
-              <p className="font-heading text-xs sm:text-[13px] font-bold text-[#142219] dark:text-[#F4F2EA]">
-                Core Expertise
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#56665A] dark:text-[#9AB2A7] leading-relaxed">
-                Web &amp; App Development &bull; Custom Software &amp; ERP &bull;
-                Booking Portals &bull; E-Commerce &bull; UI/UX &amp; SEO
-              </p>
-              <TransitionLink
-                href="/services"
-                label="Our Services"
-                eyebrow="What We Build"
-                className="group/svc mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B4332] dark:text-[#E2BD70] hover:underline underline-offset-4"
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setQrOpen(true)}
+                aria-label="Open scannable QR code"
+                title="Scannable vCard QR"
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  activeTab === "card"
+                    ? "bg-white/12 hover:bg-white/22 text-[#F3EBDD]"
+                    : "bg-[#EFEAE0] hover:bg-[#E2DDD1] text-[#1F3A26] dark:bg-[#173328] dark:hover:bg-[#1F4435] dark:text-[#E2BD70]"
+                }`}
               >
-                <span>View All Services</span>
-                <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover/svc:translate-x-0.5" />
-              </TransitionLink>
+                <QrCode className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={downloadVCard}
+                aria-label="Download contact vCard"
+                title="Save Contact"
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  activeTab === "card"
+                    ? "bg-white/12 hover:bg-white/22 text-[#F3EBDD]"
+                    : "bg-[#EFEAE0] hover:bg-[#E2DDD1] text-[#1F3A26] dark:bg-[#173328] dark:hover:bg-[#1F4435] dark:text-[#E2BD70]"
+                }`}
+              >
+                <Download className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
-          {/* Bottom Brand Line + Quick WhatsApp Button */}
-          <div className="flex items-center justify-between pt-1 pl-1">
-            <p className="text-[10.5px] font-medium text-[#4C5C50] dark:text-[#9AB2A7]">
-              Digital Experience Lab &bull; www.aamakya.com
-            </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              title="Chat on WhatsApp"
-              className="w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#1EBE5A] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(37,211,102,0.38)] hover:scale-105 transition-all duration-200 shrink-0"
-            >
-              <WhatsAppIcon className="w-5 h-5" />
-            </a>
-          </div>
+          {/* 4-Screen Animated Body */}
+          <AnimatePresence mode="wait">
+            {activeTab === "card" && (
+              <motion.div
+                key="tab-card"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+              >
+                {/* Upper Dark Curve Accent behind Founders Card */}
+                <div className="bg-[#243D27] dark:bg-[#0D2119] px-4 pt-1 pb-7 rounded-b-[32px]">
+                  <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E4DDD0] dark:border-[#264D3E] shadow-[0_10px_24px_rgba(0,0,0,0.14)]">
+                    <div className="flex items-center -space-x-2.5 shrink-0" aria-hidden="true">
+                      <div className="w-11 h-11 rounded-full bg-[#243D27] dark:bg-[#1E4435] text-[#F3EBDD] border-2 border-[#FCFBF7] dark:border-[#152E24] flex items-center justify-center font-heading text-xs font-bold shadow-sm">
+                        MK
+                      </div>
+                      <div className="w-11 h-11 rounded-full bg-[#5B704E] dark:bg-[#E2BD70] text-[#F3EBDD] dark:text-[#0A1A14] border-2 border-[#FCFBF7] dark:border-[#152E24] flex items-center justify-center font-heading text-xs font-bold shadow-sm">
+                        AY
+                      </div>
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="font-heading text-[15px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-tight truncate">
+                        Muskan Kapri &amp; Aman Yadav
+                      </h2>
+                      <p className="text-[11.5px] text-[#56665A] dark:text-[#9AB2A7] mt-0.5">
+                        Founders, Aamakya Technologies
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-4 sm:px-5 pb-5 space-y-4">
+                  {/* Headline */}
+                  <div className="text-center pt-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4E5E52] dark:text-[#E2BD70]">
+                      Technology That Moves Businesses Forward
+                    </p>
+                    <h1 className="mt-1.5 font-heading text-[1.45rem] sm:text-[1.6rem] font-bold text-[#142219] dark:text-[#F4F2EA] leading-[1.18] tracking-tight">
+                      Building Digital Experiences
+                      <br />
+                      That Drive Growth.
+                    </h1>
+                  </div>
+
+                  {/* Floating Save & Share Bar */}
+                  <div className="grid grid-cols-2 gap-2.5 p-2 rounded-2xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E0D9CA] dark:border-[#264D3E] shadow-[0_8px_22px_rgba(36,61,39,0.08)]">
+                    <button
+                      type="button"
+                      onClick={downloadVCard}
+                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1F3A26] hover:bg-[#2C4E35] text-[#F4F2EA] dark:bg-[#E2BD70] dark:hover:bg-[#ECCD89] dark:text-[#0A1A14] text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5 shrink-0" />
+                      <span>Save Contact</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F4EFE4] hover:bg-[#E8E1D2] text-[#1F3A26] border border-[#D4CCB8] dark:bg-[#1A382C] dark:hover:bg-[#214536] dark:text-[#F4F2EA] dark:border-[#2C5A48] text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {copied ? (
+                        <Check className="w-3.5 h-3.5 text-[#2D6A4F] dark:text-[#E2BD70] shrink-0" />
+                      ) : (
+                        <Share2 className="w-3.5 h-3.5 shrink-0" />
+                      )}
+                      <span>{copied ? "Link Copied" : "Share Card"}</span>
+                    </button>
+                  </div>
+
+                  {/* 3x2 Contact Grid with Live Scannable QR Tile */}
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <a
+                      href="tel:+919920894980"
+                      className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#243D27] dark:bg-[#E2BD70] text-[#F3EBDD] dark:text-[#0A1A14] flex items-center justify-center mb-1.5">
+                        <Phone className="w-4 h-4" />
+                      </span>
+                      <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
+                        Call
+                      </span>
+                      <span className="text-[9px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5">
+                        +91 99208 94980
+                      </span>
+                    </a>
+
+                    <a
+                      href="mailto:aamakyatechnologies@gmail.com"
+                      className="group flex flex-col items-center justify-center text-center px-1.5 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#243D27] dark:bg-[#E2BD70] text-[#F3EBDD] dark:text-[#0A1A14] flex items-center justify-center mb-1.5">
+                        <Mail className="w-4 h-4" />
+                      </span>
+                      <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
+                        Email
+                      </span>
+                      <span className="text-[8.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5 truncate w-full">
+                        aamakyatech...
+                      </span>
+                    </a>
+
+                    <Link
+                      href="/"
+                      className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#243D27] dark:bg-[#E2BD70] text-[#F3EBDD] dark:text-[#0A1A14] flex items-center justify-center mb-1.5">
+                        <Globe className="w-4 h-4" />
+                      </span>
+                      <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
+                        Website
+                      </span>
+                      <span className="text-[9px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5">
+                        aamakya.com
+                      </span>
+                    </Link>
+
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center mb-1.5">
+                        <WhatsAppIcon className="w-4 h-4" />
+                      </span>
+                      <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
+                        WhatsApp
+                      </span>
+                      <span className="text-[9px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5">
+                        Direct chat
+                      </span>
+                    </a>
+
+                    <a
+                      href="https://www.instagram.com/aamakya/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#243D27] group-hover:bg-[#E1306C] dark:bg-[#1E4435] dark:group-hover:bg-[#E1306C] text-[#F3EBDD] transition-colors flex items-center justify-center mb-1.5">
+                        <InstagramIcon className="w-4 h-4" />
+                      </span>
+                      <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
+                        Instagram
+                      </span>
+                      <span className="text-[9px] text-[#5B685E] dark:text-[#9AB2A7] mt-0.5">
+                        @aamakya
+                      </span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => setQrOpen(true)}
+                      aria-label="Open enlarged scannable vCard QR code"
+                      className="group flex flex-col items-center justify-center text-center px-2 py-2.5 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      {qrDataUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={qrDataUrl}
+                          alt="vCard QR thumbnail"
+                          className="w-11 h-11 rounded-md border border-[#E2DBD0]"
+                        />
+                      ) : (
+                        <span className="w-10 h-10 rounded-lg bg-[#EFEAE0] dark:bg-[#1A372B] text-[#1F3A26] dark:text-[#E2BD70] flex items-center justify-center">
+                          <QrCode className="w-5 h-5" />
+                        </span>
+                      )}
+                      <span className="text-[8.5px] font-semibold text-[#5B685E] dark:text-[#9AB2A7] mt-1">
+                        Instant vCard
+                      </span>
+                    </button>
+                  </div>
+
+                  <p className="text-center text-[10px] font-medium text-[#56665A] dark:text-[#9AB2A7] pt-0.5">
+                    Founded by Muskan Kapri &amp; Aman Yadav &bull; Digital Experience Lab
+                  </p>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "services" && (
+              <motion.div
+                key="tab-services"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+                className="px-4 sm:px-5 py-4 space-y-3.5"
+              >
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5B685E] dark:text-[#E2BD70]">
+                    02 / Services
+                  </p>
+                  <h2 className="font-heading text-xl font-bold text-[#142219] dark:text-[#F4F2EA] mt-0.5">
+                    Our Services
+                  </h2>
+                </div>
+
+                {/* Search Input */}
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-[#6E7D72] dark:text-[#7BA895] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={serviceQuery}
+                    onChange={(e) => setServiceQuery(e.target.value)}
+                    placeholder="Search 15 services..."
+                    aria-label="Search services"
+                    className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#DDD5C5] dark:border-[#264D3E] text-xs text-[#142219] dark:text-[#F4F2EA] placeholder:text-[#7A887E] focus:outline-none focus:ring-2 focus:ring-[#243D27]/30 dark:focus:ring-[#E2BD70]/45"
+                  />
+                </div>
+
+                {/* 2-Column Service Cards */}
+                <div className="grid grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-0.5 emerald-scrollbar">
+                  {visibleServices.length > 0 ? (
+                    visibleServices.map((svc) => (
+                      <button
+                        key={svc.id}
+                        type="button"
+                        onClick={() => openEnquiryModal(svc.enquiryService ?? svc.title)}
+                        className="text-left rounded-2xl p-3 bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/40 dark:hover:border-[#E2BD70]/50 shadow-sm transition-all flex flex-col justify-between gap-2 cursor-pointer"
+                      >
+                        <div>
+                          <span className="w-7 h-7 rounded-lg bg-[#E9F0EC] dark:bg-[#1C3D30] text-[#1F3A26] dark:text-[#E2BD70] flex items-center justify-center mb-2">
+                            <ServiceMiniIcon type={svc.icon} />
+                          </span>
+                          <p className="font-heading text-[11.5px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-snug">
+                            {svc.title}
+                          </p>
+                          <p className="mt-1 text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] leading-snug line-clamp-2">
+                            {svc.description}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {svc.tags.slice(0, 2).map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-1.5 py-0.5 rounded-md text-[8.5px] font-medium bg-[#EFEAE0] dark:bg-[#10261D] text-[#354438] dark:text-[#DCEAE4]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </button>
+                    ))
+                  ) : (
+                    <p className="col-span-2 text-center py-8 text-xs text-[#5B685E] dark:text-[#9AB2A7]">
+                      No matching services found.
+                    </p>
+                  )}
+                </div>
+
+                {/* Filter Chips */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  {(
+                    [
+                      { id: "all", label: "All Services" },
+                      { id: "software", label: "Software" },
+                      { id: "design", label: "Design" },
+                      { id: "growth", label: "Growth" },
+                    ] as const
+                  ).map((chip) => {
+                    const active = serviceFilter === chip.id;
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        onClick={() => setServiceFilter(chip.id)}
+                        className={`px-3 py-1 rounded-full text-[10.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[#1F3A26] text-[#F4F2EA] dark:bg-[#E2BD70] dark:text-[#0A1A14]"
+                            : "bg-[#EFEAE0] text-[#3B4C40] hover:bg-[#E2DDD1] dark:bg-[#173328] dark:text-[#DCEAE4] dark:hover:bg-[#1F4435]"
+                        }`}
+                      >
+                        {chip.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => openEnquiryModal()}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#1F3A26] hover:bg-[#2C4E35] text-[#F4F2EA] dark:bg-[#E2BD70] dark:hover:bg-[#ECCD89] dark:text-[#0A1A14] text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>Enquire About Services</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <TransitionLink
+                    href="/services"
+                    label="Our Services"
+                    eyebrow="Full Catalog"
+                    className="px-3 py-2.5 rounded-xl bg-[#FCFBF7] dark:bg-[#173328] border border-[#DDD5C5] dark:border-[#2C5A48] text-[11px] font-semibold text-[#1F3A26] dark:text-[#E2BD70] whitespace-nowrap hover:bg-[#EFEAE0] dark:hover:bg-[#1E4032] transition-colors"
+                  >
+                    All 15
+                  </TransitionLink>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "work" && (
+              <motion.div
+                key="tab-work"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+                className="px-4 sm:px-5 py-4 space-y-3.5"
+              >
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5B685E] dark:text-[#E2BD70]">
+                    03 / Featured Work
+                  </p>
+                  <h2 className="font-heading text-xl font-bold text-[#142219] dark:text-[#F4F2EA] mt-0.5">
+                    Our Work &amp; Impact
+                  </h2>
+                </div>
+
+                <div className="space-y-2.5">
+                  {projects.map((project) => (
+                    <TransitionLink
+                      key={project.id}
+                      href={`/work/${project.id}`}
+                      label={project.name}
+                      eyebrow="Case Study"
+                      className="group relative flex items-center gap-3 p-2.5 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/40 dark:hover:border-[#E2BD70]/50 shadow-sm transition-all overflow-hidden"
+                    >
+                      <div className="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-[#E2DBD0] dark:border-[#2C5A48]">
+                        {project.image && (
+                          <Image
+                            src={project.image}
+                            alt={project.name}
+                            fill
+                            sizes="96px"
+                            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.12em] text-[#5B685E] dark:text-[#E2BD70] truncate">
+                          {project.number} / {project.category}
+                        </p>
+                        <p className="font-heading text-xs sm:text-[13px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-snug truncate mt-0.5">
+                          {project.name}
+                        </p>
+                        <p className="text-[10px] text-[#56665A] dark:text-[#9AB2A7] line-clamp-1 mt-0.5">
+                          {project.tags.slice(0, 2).join(" • ")}
+                        </p>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#1F3A26] dark:text-[#E2BD70] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 mr-1" />
+                    </TransitionLink>
+                  ))}
+                </div>
+
+                {/* Honest Highlight Strip */}
+                <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                  <div className="rounded-xl py-2.5 px-2 bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E]">
+                    <p className="font-heading text-lg font-bold text-[#142219] dark:text-[#E2BD70] leading-none">
+                      3
+                    </p>
+                    <p className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-1 leading-tight">
+                      Live Platforms
+                    </p>
+                  </div>
+                  <div className="rounded-xl py-2.5 px-2 bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E]">
+                    <p className="font-heading text-lg font-bold text-[#142219] dark:text-[#E2BD70] leading-none">
+                      15
+                    </p>
+                    <p className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-1 leading-tight">
+                      Core Services
+                    </p>
+                  </div>
+                  <div className="rounded-xl py-2.5 px-2 bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E]">
+                    <p className="font-heading text-base font-bold text-[#142219] dark:text-[#E2BD70] leading-none pt-0.5">
+                      B2B
+                    </p>
+                    <p className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-1 leading-tight">
+                      Custom Built
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl p-3.5 bg-[#EFEAE0] dark:bg-[#152E24] border border-[#DDD5C5] dark:border-[#264D3E]">
+                  <p className="text-[11px] font-medium text-[#24382A] dark:text-[#DCEAE4] leading-relaxed">
+                    Every project is built mobile-first, SEO-structured, and tailored
+                    around real business enquiries — tap any project above to explore
+                    its full case study.
+                  </p>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "connect" && (
+              <motion.div
+                key="tab-connect"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+                className="px-4 sm:px-5 py-4 space-y-3.5"
+              >
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5B685E] dark:text-[#E2BD70]">
+                    04 / Connect &amp; Book
+                  </p>
+                  <h2 className="font-heading text-xl font-bold text-[#142219] dark:text-[#F4F2EA] mt-0.5">
+                    Get In Touch
+                  </h2>
+                  <p className="text-[11.5px] text-[#56665A] dark:text-[#9AB2A7]">
+                    Book a Free Consultation
+                  </p>
+                </div>
+
+                {/* Live Quick Contact Form (wired to /api/enquiry) */}
+                <CardConnectForm />
+
+                {/* Direct Contact Lines */}
+                <div className="space-y-1.5 text-[11.5px] text-[#243D27] dark:text-[#DCEAE4] px-1">
+                  <a
+                    href="tel:+919920894980"
+                    className="flex items-center gap-2 hover:text-[#51603D] dark:hover:text-[#E2BD70] transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#51603D] dark:text-[#E2BD70] shrink-0" />
+                    <span>+91 99208 94980</span>
+                  </a>
+                  <a
+                    href="mailto:aamakyatechnologies@gmail.com"
+                    className="flex items-center gap-2 hover:text-[#51603D] dark:hover:text-[#E2BD70] transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#51603D] dark:text-[#E2BD70] shrink-0" />
+                    <span className="break-all">aamakyatechnologies@gmail.com</span>
+                  </a>
+                  <Link
+                    href="/"
+                    className="flex items-center gap-2 hover:text-[#51603D] dark:hover:text-[#E2BD70] transition-colors"
+                  >
+                    <Globe className="w-3.5 h-3.5 text-[#51603D] dark:text-[#E2BD70] shrink-0" />
+                    <span>www.aamakya.com</span>
+                  </Link>
+                  <a
+                    href="https://www.instagram.com/aamakya/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[#51603D] dark:hover:text-[#E2BD70] transition-colors"
+                  >
+                    <InstagramIcon className="w-3.5 h-3.5 text-[#51603D] dark:text-[#E2BD70] shrink-0" />
+                    <span>@aamakya</span>
+                  </a>
+                  <p className="flex items-center gap-2 text-[#56665A] dark:text-[#9AB2A7]">
+                    <MapPin className="w-3.5 h-3.5 text-[#51603D] dark:text-[#E2BD70] shrink-0" />
+                    <span>Mumbai, India</span>
+                  </p>
+                </div>
+
+                {/* Bottom Dual CTA Bar */}
+                <div className="grid grid-cols-2 gap-2.5 pt-0.5">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1F3A26] hover:bg-[#2C4E35] text-[#F4F2EA] dark:bg-[#25D366] dark:hover:bg-[#1EBE5A] dark:text-[#0A1A14] text-xs font-semibold transition-colors"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                  <a
+                    href="tel:+919920894980"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#2B4333] hover:bg-[#3A5A45] text-[#F4F2EA] dark:bg-[#E2BD70] dark:hover:bg-[#ECCD89] dark:text-[#0A1A14] text-xs font-semibold transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
+                    <span>Call Now</span>
+                  </a>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Bottom 4-Screen Switcher Tab Bar */}
+          <nav
+            aria-label="Digital Card Sections"
+            className="grid grid-cols-4 gap-1 px-2.5 py-2.5 bg-[#EFEAE0] dark:bg-[#0D2119] border-t border-[#DCD5C5] dark:border-[#244739]"
+          >
+            {TABS.map(({ id, label, icon: Icon }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "text-[#F4F2EA] dark:text-[#0A1A14]"
+                      : "text-[#4C5C50] hover:text-[#1F3A26] dark:text-[#9AB2A7] dark:hover:text-[#F4F2EA]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="card-active-tab-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-[#1F3A26] dark:bg-[#E2BD70] shadow-sm"
+                    />
+                  )}
+                  <Icon className="w-3.5 h-3.5 relative z-10" />
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </div>
 
