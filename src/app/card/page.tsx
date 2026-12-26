@@ -22,14 +22,14 @@ const cardServices = [
 
 export default function DigitalCardPage() {
   return (
-    <section className="min-h-screen pt-24 pb-16 px-4 sm:px-6 bg-[#E8E0C9]/55 flex flex-col items-center justify-center gap-6">
+    <section className="min-h-screen pt-20 pb-6 px-4 sm:px-6 bg-[#E8E0C9]/55 flex flex-col items-center justify-center gap-3.5">
       {/* Digital Card matching official Aamakya card design */}
-      <div className="w-full max-w-[520px] rounded-2xl bg-[#F3EBDD] border-2 border-[#243D27] shadow-[0_24px_60px_rgba(36,61,39,0.18)] overflow-hidden">
+      <div className="w-full max-w-[490px] rounded-2xl bg-[#F3EBDD] border-2 border-[#243D27] shadow-[0_24px_60px_rgba(36,61,39,0.18)] overflow-hidden">
         {/* Top Curved Forest Green Header */}
-        <div className="relative bg-[#8D9B6D] pt-2 overflow-hidden">
-          <div className="bg-[#51603D] rounded-t-[120px] pt-2">
-            <div className="bg-[#243D27] rounded-t-[110px] px-6 py-8 flex items-center justify-center">
-              <div className="relative w-56 h-16 sm:w-64 sm:h-20 rounded-xl overflow-hidden">
+        <div className="relative bg-[#8D9B6D] pt-1.5 overflow-hidden">
+          <div className="bg-[#51603D] rounded-t-[100px] pt-1.5">
+            <div className="bg-[#243D27] rounded-t-[90px] px-6 py-4 sm:py-5 flex items-center justify-center">
+              <div className="relative w-44 h-12 sm:w-52 sm:h-14 rounded-xl overflow-hidden">
                 <Image
                   src="/images/logo-full.jpg"
                   alt="Aamakya Technologies - Build with us"
@@ -43,38 +43,38 @@ export default function DigitalCardPage() {
         </div>
 
         {/* Card Body */}
-        <div className="px-6 sm:px-9 py-6 text-center">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#243D27]/85">
+        <div className="px-5 sm:px-7 py-4 sm:py-5 text-center">
+          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#243D27]/85">
             Technology That Moves Businesses Forward
           </p>
 
-          <div className="my-4 h-[1px] bg-[#9BA889]/45" />
+          <div className="my-2.5 h-[1px] bg-[#9BA889]/45" />
 
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#243D27] leading-snug">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#243D27] leading-snug">
             Building Digital Experiences
             <br />
             That Drive Growth.
           </h1>
 
-          <div className="mt-4 inline-block px-5 py-1.5 rounded-full bg-[#9BA889]/40 text-xs sm:text-sm font-medium text-[#243D27]">
+          <div className="mt-2.5 inline-block px-4 py-1 rounded-full bg-[#9BA889]/40 text-xs font-medium text-[#243D27]">
             Founded by Muskan Kapri &amp; Aman Yadav
           </div>
 
           {/* 2-Column Services List */}
-          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-left max-w-md mx-auto text-sm text-[#243D27] font-medium">
+          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-left max-w-md mx-auto text-xs sm:text-sm text-[#243D27] font-medium">
             {cardServices.map((service) => (
-              <li key={service} className="flex items-center gap-2.5">
+              <li key={service} className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#51603D] shrink-0" />
                 <span>{service}</span>
               </li>
             ))}
           </ul>
 
-          <div className="my-6 h-[1px] bg-[#9BA889]/45" />
+          <div className="my-4 h-[1px] bg-[#9BA889]/45" />
 
           {/* Bottom Contact Info + QR Block */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
-            <div className="space-y-2.5 text-sm text-[#243D27]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
+            <div className="space-y-1.5 text-xs sm:text-sm text-[#243D27]">
               <a
                 href="tel:9920894980"
                 className="flex items-center gap-2.5 hover:text-[#51603D] transition-colors"
@@ -118,14 +118,14 @@ export default function DigitalCardPage() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#9BA889]/45 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#243D27]/80">
+          <div className="mt-4 pt-3 border-t border-[#9BA889]/45 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#243D27]/80">
             Digital Experience Lab &bull; www.aamakya.com
           </div>
         </div>
       </div>
 
       {/* Interactive Save & Share Actions */}
-      <div className="w-full max-w-[520px]">
+      <div className="w-full max-w-[490px]">
         <DigitalCardActions />
       </div>
     </section>
