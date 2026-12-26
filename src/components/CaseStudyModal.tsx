@@ -114,19 +114,17 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
               <X className="w-4 h-4" />
             </button>
 
-            {/* Preview Mat */}
+            {/* Full-bleed Preview Image */}
             {project.image && (
-              <div className={`${project.matClass} p-4 sm:p-5 border-b border-[#E2DCD0] dark:border-[#244739]`}>
-                <div className="relative w-full overflow-hidden rounded-2xl shadow-[0_12px_28px_rgba(0,0,0,0.14)]">
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    width={project.imageWidth ?? 1600}
-                    height={project.imageHeight ?? 900}
-                    sizes="(max-width: 768px) 100vw, 640px"
-                    className="w-full h-auto block"
-                  />
-                </div>
+              <div className="relative w-full overflow-hidden border-b border-[#E2DCD0] dark:border-[#244739]">
+                <Image
+                  src={project.image}
+                  alt={project.name}
+                  width={project.imageWidth ?? 1600}
+                  height={project.imageHeight ?? 900}
+                  sizes="(max-width: 768px) 100vw, 640px"
+                  className="w-full h-auto block"
+                />
               </div>
             )}
 

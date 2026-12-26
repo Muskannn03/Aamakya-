@@ -100,20 +100,18 @@ export default function PortfolioSection() {
               className="group flex flex-col justify-between rounded-2xl bg-[#FAF8F4] dark:bg-[#11261E] border border-[#E2DCD0] dark:border-[#244739] hover:border-[#D9AD45]/65 dark:hover:border-[#E2BD70]/65 overflow-hidden shadow-[0_12px_32px_rgba(36,61,39,0.08)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(36,61,39,0.16)] transition-all duration-300"
             >
               <div>
-                {/* Framed Screenshot Mat */}
-                <div className={`${project.matClass} p-3.5 sm:p-4 border-b border-[#E5DFD3] dark:border-[#244739]`}>
-                  <div className="relative w-full overflow-hidden rounded-xl shadow-[0_8px_22px_rgba(0,0,0,0.12)]">
-                    {project.image && (
-                      <Image
-                        src={project.image}
-                        alt={project.name}
-                        width={project.imageWidth ?? 1600}
-                        height={project.imageHeight ?? 900}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    )}
-                  </div>
+                {/* Full-bleed Screenshot Preview */}
+                <div className="relative w-full overflow-hidden border-b border-[#E5DFD3] dark:border-[#244739]">
+                  {project.image && (
+                    <Image
+                      src={project.image}
+                      alt={project.name}
+                      width={project.imageWidth ?? 1600}
+                      height={project.imageHeight ?? 900}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
                 </div>
 
                 {/* Card Body */}
