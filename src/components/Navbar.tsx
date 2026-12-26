@@ -156,6 +156,7 @@ export default function Navbar() {
     closeMobile = false
   ) => {
     if (closeMobile) setMobileOpen(false);
+    if (sectionId === "card") return;
     if (pathname !== "/") return;
     e.preventDefault();
     setHidden(false);
