@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, Globe, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Phone, Mail, Globe, QrCode } from "lucide-react";
+import InstagramIcon from "@/components/InstagramIcon";
 import DigitalCardActions from "@/components/DigitalCardActions";
 
 export const metadata: Metadata = {
@@ -10,124 +11,122 @@ export const metadata: Metadata = {
     "Connect with Aamakya Technologies — IT Services, Web Development & Digital Solutions.",
 };
 
+const cardServices = [
+  "Web Design & Development",
+  "App Development",
+  "Custom Software & ERP",
+  "Booking Portals",
+  "E-Commerce Stores",
+  "UI/UX & SEO",
+];
+
 export default function DigitalCardPage() {
   return (
-    <section className="min-h-screen pt-24 pb-16 px-4 sm:px-6 bg-gradient-to-b from-[#F3EBDD] via-[#F7F4EB] to-[#E8E0C9] flex items-center justify-center">
-      <div className="w-full max-w-md rounded-[28px_52px_28px_52px] bg-[#FAF7F0] border border-[#9BA889]/50 shadow-[0_24px_60px_rgba(36,61,39,0.16)] overflow-hidden">
-        {/* Top Brand Banner */}
-        <div className="bg-[#243D27] px-7 py-8 text-center relative overflow-hidden">
-          <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#9BA889]/15 blur-2xl" />
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="relative w-44 h-14 rounded-xl overflow-hidden border border-[#F3EBDD]/20 shadow-md mb-4">
-              <Image
-                src="/images/logo-full.jpg"
-                alt="Aamakya Technologies - Build with us"
-                fill
-                className="object-cover"
-                priority
-              />
+    <section className="min-h-screen pt-24 pb-16 px-4 sm:px-6 bg-[#E8E0C9]/55 flex flex-col items-center justify-center gap-6">
+      {/* Digital Card matching official Aamakya card design */}
+      <div className="w-full max-w-[520px] rounded-2xl bg-[#F3EBDD] border-2 border-[#243D27] shadow-[0_24px_60px_rgba(36,61,39,0.18)] overflow-hidden">
+        {/* Top Curved Forest Green Header */}
+        <div className="relative bg-[#8D9B6D] pt-2 overflow-hidden">
+          <div className="bg-[#51603D] rounded-t-[120px] pt-2">
+            <div className="bg-[#243D27] rounded-t-[110px] px-6 py-8 flex items-center justify-center">
+              <div className="relative w-56 h-16 sm:w-64 sm:h-20 rounded-xl overflow-hidden">
+                <Image
+                  src="/images/logo-full.jpg"
+                  alt="Aamakya Technologies - Build with us"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
             </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#D9AD45]">
-              IT Services &amp; Digital Solutions
-            </p>
-            <p className="mt-2 text-xs text-[#F3EBDD]/80">
-              Founded by{" "}
-              <span className="font-semibold text-[#F3EBDD]">
-                Muskan Kapri &amp; Aman Yadav
-              </span>
-            </p>
           </div>
         </div>
 
         {/* Card Body */}
-        <div className="p-6 sm:p-7 space-y-5">
-          {/* Quick Contact Links */}
-          <div className="space-y-3">
-            <a
-              href="tel:9920894980"
-              className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F3EBDD]/60 hover:bg-[#F3EBDD] border border-[#9BA889]/35 transition-colors group"
-            >
-              <div className="w-10 h-10 rounded-lg bg-[#243D27] text-[#F3EBDD] flex items-center justify-center shrink-0">
-                <Phone className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#536747]">
-                  Call Us
-                </p>
-                <p className="text-sm font-bold text-[#243D27]">
-                  +91 99208 94980
-                </p>
-              </div>
-            </a>
+        <div className="px-6 sm:px-9 py-6 text-center">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#243D27]/85">
+            Technology That Moves Businesses Forward
+          </p>
 
-            <a
-              href="https://wa.me/919321144967"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F3EBDD]/60 hover:bg-[#F3EBDD] border border-[#9BA889]/35 transition-colors group"
-            >
-              <div className="w-10 h-10 rounded-lg bg-[#243D27] text-[#F3EBDD] flex items-center justify-center shrink-0">
-                <MessageCircle className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#536747]">
-                  WhatsApp
-                </p>
-                <p className="text-sm font-bold text-[#243D27]">
-                  +91 93211 44967
-                </p>
-              </div>
-            </a>
+          <div className="my-4 h-[1px] bg-[#9BA889]/45" />
 
-            <a
-              href="mailto:aamakyatechnologies@gmail.com"
-              className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F3EBDD]/60 hover:bg-[#F3EBDD] border border-[#9BA889]/35 transition-colors group"
-            >
-              <div className="w-10 h-10 rounded-lg bg-[#243D27] text-[#F3EBDD] flex items-center justify-center shrink-0">
-                <Mail className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#536747]">
-                  Email
-                </p>
-                <p className="text-sm font-bold text-[#243D27] truncate">
-                  aamakyatechnologies@gmail.com
-                </p>
-              </div>
-            </a>
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#243D27] leading-snug">
+            Building Digital Experiences
+            <br />
+            That Drive Growth.
+          </h1>
 
-            <Link
-              href="/"
-              className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F3EBDD]/60 hover:bg-[#F3EBDD] border border-[#9BA889]/35 transition-colors group"
-            >
-              <div className="w-10 h-10 rounded-lg bg-[#243D27] text-[#F3EBDD] flex items-center justify-center shrink-0">
-                <Globe className="w-4 h-4" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#536747]">
-                  Website
-                </p>
-                <p className="text-sm font-bold text-[#243D27]">
-                  www.aamakya.com
-                </p>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-[#536747] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+          <div className="mt-4 inline-block px-5 py-1.5 rounded-full bg-[#9BA889]/40 text-xs sm:text-sm font-medium text-[#243D27]">
+            Founded by Muskan Kapri &amp; Aman Yadav
           </div>
 
-          {/* Save Contact & Share */}
-          <DigitalCardActions />
+          {/* 2-Column Services List */}
+          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-left max-w-md mx-auto text-sm text-[#243D27] font-medium">
+            {cardServices.map((service) => (
+              <li key={service} className="flex items-center gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#51603D] shrink-0" />
+                <span>{service}</span>
+              </li>
+            ))}
+          </ul>
 
-          <div className="pt-2 text-center">
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#536747] hover:text-[#243D27] transition-colors"
-            >
-              Start a Project Enquiry
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+          <div className="my-6 h-[1px] bg-[#9BA889]/45" />
+
+          {/* Bottom Contact Info + QR Block */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
+            <div className="space-y-2.5 text-sm text-[#243D27]">
+              <a
+                href="tel:9920894980"
+                className="flex items-center gap-2.5 hover:text-[#51603D] transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#51603D] shrink-0" />
+                <span>+91 99208 94980</span>
+              </a>
+              <a
+                href="mailto:aamakyatechnologies@gmail.com"
+                className="flex items-center gap-2.5 hover:text-[#51603D] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#51603D] shrink-0" />
+                <span className="break-all">aamakyatechnologies@gmail.com</span>
+              </a>
+              <Link
+                href="/"
+                className="flex items-center gap-2.5 hover:text-[#51603D] transition-colors"
+              >
+                <Globe className="w-4 h-4 text-[#51603D] shrink-0" />
+                <span>www.aamakya.com</span>
+              </Link>
+              <a
+                href="https://www.instagram.com/aamakya"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-[#51603D] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#51603D] shrink-0" />
+                <span>@aamakya</span>
+              </a>
+            </div>
+
+            {/* Scan to Connect QR */}
+            <div className="flex flex-col items-center self-center sm:self-end shrink-0">
+              <div className="w-20 h-20 rounded-xl bg-white border-2 border-[#243D27] flex items-center justify-center shadow-sm">
+                <QrCode className="w-14 h-14 text-[#243D27]" />
+              </div>
+              <span className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-[#243D27]/80">
+                Scan to Connect
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-[#9BA889]/45 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#243D27]/80">
+            Digital Experience Lab &bull; www.aamakya.com
           </div>
         </div>
+      </div>
+
+      {/* Interactive Save & Share Actions */}
+      <div className="w-full max-w-[520px]">
+        <DigitalCardActions />
       </div>
     </section>
   );

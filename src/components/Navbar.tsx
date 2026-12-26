@@ -21,6 +21,7 @@ const navLinks = [
   { label: "Services", href: "/#services", id: "services" },
   { label: "Why Us", href: "/#why-us", id: "why-us" },
   { label: "Process", href: "/#process", id: "process" },
+  { label: "Digital Card", href: "/card", id: "card" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
