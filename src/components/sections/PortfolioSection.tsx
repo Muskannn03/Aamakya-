@@ -1,11 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  BriefcaseMedical,
+  Building2,
+  Factory,
+} from "lucide-react";
 import { openEnquiryModal } from "@/components/EnquiryModal";
-import { projects } from "@/data/projects";
+import CaseStudyModal from "@/components/CaseStudyModal";
+import { projects, type ProjectItem } from "@/data/projects";
 import { LeafMotif, GeoSquaresMotif } from "@/components/BrandMotifs";
 
 function getSafeExternalUrl(raw: string): string {
@@ -20,8 +26,19 @@ function getSafeExternalUrl(raw: string): string {
   return "#";
 }
 
+function ProjectCategoryIcon({ type }: { type: ProjectItem["categoryIcon"] }) {
+  if (type === "factory") {
+    return <Factory className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+  }
+  if (type === "medical") {
+    return <BriefcaseMedical className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+  }
+  return <Building2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+}
+
 export default function PortfolioSection() {
   const shouldReduceMotion = useReducedMotion();
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
     <section
@@ -64,14 +81,14 @@ export default function PortfolioSection() {
           </button>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {projects.map((project, index) => (
             <motion.article
               key={project.id}
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, y: 24, scale: 0.97 }
+                  : { opacity: 0, y: 24, scale: 0.98 }
               }
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.01 }}
@@ -79,53 +96,90 @@ export default function PortfolioSection() {
                 duration: 0.45,
                 delay: shouldReduceMotion ? 0 : index * 0.08,
               }}
-              whileHover={shouldReduceMotion ? undefined : { y: -8 }}
-              whileTap={shouldReduceMotion ? undefined : { y: -6 }}
-              className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F0] dark:bg-[#11261E] border border-[#9BA889]/45 dark:border-[#244739] hover:border-[#D9AD45]/70 active:border-[#D9AD45]/70 dark:hover:border-[#E2BD70]/65 dark:active:border-[#E2BD70]/65 overflow-hidden shadow-[0_16px_36px_rgba(36,61,39,0.1)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.45)] hover:shadow-[0_26px_54px_rgba(36,61,39,0.2)] active:shadow-[0_26px_54px_rgba(36,61,39,0.2)] transition-all duration-400"
+              whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+              className="group flex flex-col justify-between rounded-2xl bg-[#FAF8F4] dark:bg-[#11261E] border border-[#E2DCD0] dark:border-[#244739] hover:border-[#D9AD45]/65 dark:hover:border-[#E2BD70]/65 overflow-hidden shadow-[0_12px_32px_rgba(36,61,39,0.08)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(36,61,39,0.16)] transition-all duration-300"
             >
               <div>
-                <div className="relative w-full overflow-hidden border-b border-forest/10">
-                  {project.image && (
-                    <Image
-                      src={project.image}
-                      alt={project.name}
-                      width={project.imageWidth ?? 1600}
-                      height={project.imageHeight ?? 900}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="w-full h-auto block scale-[1.02] transition-transform duration-500 group-hover:scale-105 group-active:scale-105"
-                    />
-                  )}
+                {/* Framed Screenshot Mat */}
+                <div className={`${project.matClass} p-3.5 sm:p-4 border-b border-[#E5DFD3] dark:border-[#244739]`}>
+                  <div className="relative w-full overflow-hidden rounded-xl shadow-[0_8px_22px_rgba(0,0,0,0.12)]">
+                    {project.image && (
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        width={project.imageWidth ?? 1600}
+                        height={project.imageHeight ?? 900}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    )}
+                  </div>
                 </div>
 
                 {/* Card Body */}
-                <div className="p-6 sm:p-7">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-moss dark:text-[#E2BD70]">
-                    {project.category}
-                  </p>
-                  <h3 className="font-heading text-xl font-bold text-[#243D27] dark:text-[#F4F2EA] mt-1.5">
+                <div className="p-5 sm:p-6 pb-4">
+                  {/* Category Icon + Label */}
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#58675B] dark:text-[#E2BD70]">
+                    <ProjectCategoryIcon type={project.categoryIcon} />
+                    <span>{project.category}</span>
+                  </div>
+
+                  {/* Compact Service Tag Pills */}
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#ECE8DF] dark:bg-[#173328] text-[#354438] dark:text-[#DCEAE4] border border-[#DBD5C8] dark:border-[#2C5A48]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <h3 className="font-heading text-xl font-bold text-[#1B2B20] dark:text-[#F4F2EA] mt-3.5 leading-snug">
                     {project.name}
                   </h3>
-                  <p className="mt-2.5 text-sm text-forest/80 dark:text-[#9AB2A7] leading-relaxed">
+                  <p className="mt-2 text-[13.5px] text-[#4E5E52] dark:text-[#9AB2A7] leading-relaxed">
                     {project.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
-                <a
-                  href={getSafeExternalUrl(project.href)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full py-3 px-5 rounded-2xl bg-[#243D27] text-[#F3EBDD] dark:bg-[#1B3A2E] dark:text-[#E2BD70] dark:border dark:border-[#2C5A48] text-sm font-semibold hover:bg-[#536747] active:bg-[#536747] dark:hover:bg-[#E2BD70] dark:hover:text-[#0A1A14] dark:active:bg-[#E2BD70] dark:active:text-[#0A1A14] transition-colors shadow-sm"
-                >
-                  <span>Visit Live Site</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5" />
-                </a>
+              {/* Highlight Strip + Action Row */}
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 space-y-4">
+                <div className="inline-flex max-w-full items-center px-3 py-1.5 rounded-lg bg-[#ECE8DF]/85 dark:bg-[#173328] border border-[#DFD8C9] dark:border-[#2C5A48] text-[11.5px] font-medium text-[#2A3B2E] dark:text-[#E2BD70] leading-snug">
+                  <span>{project.highlight}</span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={getSafeExternalUrl(project.href)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1F3A26] text-[#F4F2EA] hover:bg-[#31543A] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] text-xs sm:text-[13px] font-semibold transition-colors shadow-sm"
+                  >
+                    <span>Visit Live Site</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="text-xs sm:text-[13px] font-semibold text-[#233628] dark:text-[#DCEAE4] hover:text-[#536747] dark:hover:text-[#E2BD70] transition-colors cursor-pointer"
+                  >
+                    View Case Study
+                  </button>
+                </div>
               </div>
             </motion.article>
           ))}
         </div>
       </div>
+
+      <CaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }
