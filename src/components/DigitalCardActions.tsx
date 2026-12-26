@@ -1,10 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Download, Share2, Check } from "lucide-react";
 
 export default function DigitalCardActions() {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const handleDownloadVCard = () => {
     const vcard = [
@@ -29,13 +38,14 @@ export default function DigitalCardActions() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    // Delay revocation so Safari/Firefox finish reading the blob before cleanup.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleShare = async () => {
     const shareUrl =
       typeof window !== "undefined" ? window.location.href : "https://www.aamakya.com/card";
-    if (navigator.share) {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
         await navigator.share({
           title: "Aamakya Technologies — Digital Card",
@@ -43,14 +53,18 @@ export default function DigitalCardActions() {
           url: shareUrl,
         });
         return;
-      } catch {
-        // Fallback to clipboard
+      } catch (err) {
+        // Ignore user cancelling the native share dialog instead of overwriting clipboard.
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
       }
     }
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard errors
     }
@@ -61,7 +75,7 @@ export default function DigitalCardActions() {
       <button
         type="button"
         onClick={handleDownloadVCard}
-        className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#243D27] text-[#F3EBDD] text-sm font-semibold hover:bg-[#536747] transition-colors shadow-sm cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#243D27] text-[#F3EBDD] dark:bg-[#E2BD70] dark:text-[#0A1A14] text-sm font-semibold hover:bg-[#536747] dark:hover:bg-[#ECCD89] transition-colors shadow-sm cursor-pointer"
       >
         <Download className="w-4 h-4" />
         Save Contact
@@ -69,9 +83,13 @@ export default function DigitalCardActions() {
       <button
         type="button"
         onClick={handleShare}
-        className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F3EBDD] text-[#243D27] border border-[#9BA889]/50 text-sm font-semibold hover:bg-[#E8E0C9] transition-colors cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F3EBDD] text-[#243D27] border border-[#9BA889]/50 dark:bg-[#173328] dark:text-[#F4F2EA] dark:border-[#2C5A48] text-sm font-semibold hover:bg-[#E8E0C9] dark:hover:bg-[#1E4032] transition-colors cursor-pointer"
       >
-        {copied ? <Check className="w-4 h-4 text-[#536747]" /> : <Share2 className="w-4 h-4" />}
+        {copied ? (
+          <Check className="w-4 h-4 text-[#536747] dark:text-[#E2BD70]" />
+        ) : (
+          <Share2 className="w-4 h-4" />
+        )}
         {copied ? "Link Copied" : "Share Card"}
       </button>
     </div>

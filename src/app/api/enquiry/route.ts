@@ -79,10 +79,12 @@ function isAllowedOrigin(req: NextRequest): boolean {
   const host = (req.headers.get("x-forwarded-host") || req.headers.get("host"))
     ?.split(",")[0]
     ?.trim();
-  const proto =
+  const rawProto = (
     req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
     req.nextUrl.protocol.replace(":", "") ||
-    "https";
+    "https"
+  ).toLowerCase();
+  const proto = rawProto === "http" ? "http" : "https";
 
   if (host) {
     try {
@@ -188,11 +190,16 @@ async function storeEnquiry(record: Record<string, unknown>) {
     }
 
     existing.push(record);
-    await fs.writeFile(tempPath, JSON.stringify(existing, null, 2), {
-      encoding: "utf-8",
-      mode: 0o600,
-    });
-    await fs.rename(tempPath, filePath);
+    try {
+      await fs.writeFile(tempPath, JSON.stringify(existing, null, 2), {
+        encoding: "utf-8",
+        mode: 0o600,
+      });
+      await fs.rename(tempPath, filePath);
+    } catch (writeErr) {
+      await fs.unlink(tempPath).catch(() => {});
+      throw writeErr;
+    }
   };
 
   const pending = writeQueue.then(runWrite, runWrite);
@@ -279,8 +286,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const contentType = req.headers.get("content-type") || "";
-    if (!contentType.toLowerCase().includes("application/json")) {
+    const rawContentType = req.headers.get("content-type") || "";
+    const mediaType = rawContentType.split(";")[0]?.trim().toLowerCase();
+    if (mediaType !== "application/json") {
       return jsonResponse(
         { error: "Content-Type must be application/json." },
         415

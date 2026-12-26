@@ -152,12 +152,12 @@ export default function Navbar() {
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
     sectionId: string,
     closeMobile = false
   ) => {
     if (closeMobile) setMobileOpen(false);
-    if (sectionId === "card") return;
-    if (pathname !== "/") return;
+    if (!href.startsWith("/#") || pathname !== "/") return;
     e.preventDefault();
     setHidden(false);
     setActiveSection(sectionId);
@@ -219,17 +219,19 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const isServicesPage = pathname === "/services" && link.id === "services";
             const isWorkPage = pathname.startsWith("/work") && link.id === "work";
+            const isCardPage = pathname === "/card" && link.id === "card";
             const isActive =
               (pathname === "/" && activeSection === link.id) ||
               isServicesPage ||
-              isWorkPage;
+              isWorkPage ||
+              isCardPage;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.id)}
+                onClick={(e) => handleNavClick(e, link.href, link.id)}
                 aria-current={
-                  isServicesPage || isWorkPage
+                  isServicesPage || isWorkPage || isCardPage
                     ? "page"
                     : isActive
                     ? "location"
@@ -308,17 +310,19 @@ export default function Navbar() {
               {navLinks.map((link) => {
                 const isServicesPage = pathname === "/services" && link.id === "services";
                 const isWorkPage = pathname.startsWith("/work") && link.id === "work";
+                const isCardPage = pathname === "/card" && link.id === "card";
                 const isActive =
                   (pathname === "/" && activeSection === link.id) ||
                   isServicesPage ||
-                  isWorkPage;
+                  isWorkPage ||
+                  isCardPage;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.id, true)}
+                    onClick={(e) => handleNavClick(e, link.href, link.id, true)}
                     aria-current={
-                      isServicesPage || isWorkPage
+                      isServicesPage || isWorkPage || isCardPage
                         ? "page"
                         : isActive
                         ? "location"
