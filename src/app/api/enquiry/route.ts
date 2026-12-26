@@ -15,7 +15,6 @@ import {
   isDisposableEmail,
   isDuplicateSubmission,
   isLikelySpamContent,
-  isSuspiciousFillTime,
   verifyAndConsumeFormToken,
 } from "@/lib/spam-guard";
 
@@ -351,11 +350,11 @@ export async function POST(req: NextRequest) {
       return jsonResponse({ error: firstError }, 400);
     }
 
-    // Double honeypot & timing spam traps: silent 201 prevents bot fingerprinting.
+    // Double honeypot & interaction traps: silent 201 prevents bot fingerprinting.
+    // Fill-time enforcement uses the server-issued HMAC token clock (immune to client clock skew).
     if (
       (parsed.data.website && parsed.data.website.trim().length > 0) ||
       (parsed.data.companyUrl && parsed.data.companyUrl.trim().length > 0) ||
-      isSuspiciousFillTime(parsed.data.formStartedAt) ||
       parsed.data.interactionCount < 2
     ) {
       return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
@@ -472,7 +471,10 @@ export async function POST(req: NextRequest) {
       error instanceof Error ? error.message : "Unknown error"
     );
     return jsonResponse(
-      { error: "Unable to process your enquiry right now. Please try again." },
+      {
+        error: "Unable to process your enquiry right now. Please try again.",
+        refreshToken: true,
+      },
       500
     );
   }

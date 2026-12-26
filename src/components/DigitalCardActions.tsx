@@ -172,12 +172,30 @@ export default function DigitalCardActions() {
   const [serviceQuery, setServiceQuery] = useState("");
   const [serviceFilter, setServiceFilter] = useState<ServiceFilter>("all");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shareBlobRef = useRef<Blob | null>(null);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
+
+  // Pre-fetch the shareable card PNG once so Share Card opens the OS sheet immediately (preserving user gesture on iOS Safari).
+  useEffect(() => {
+    if (!isClient || shareBlobRef.current) return;
+    let cancelled = false;
+    fetch("/card/opengraph-image", { cache: "force-cache" })
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!cancelled && blob) shareBlobRef.current = blob;
+      })
+      .catch(() => {
+        // Ignore prefetch failures; handleShare falls back cleanly.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isClient]);
 
   // Generate real scannable vCard QR once on client mount
   useEffect(() => {
@@ -227,24 +245,21 @@ export default function DigitalCardActions() {
       "Muskan Kapri & Aman Yadav — Founders, Aamakya Technologies. View our Digital Business Card, Services, Work & Book a Consultation:";
 
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      // Attach the full generated card preview PNG when the device share sheet supports files.
-      if (typeof navigator.canShare === "function") {
+      // Attach the pre-fetched full card preview PNG when the device share sheet supports files.
+      if (typeof navigator.canShare === "function" && shareBlobRef.current) {
         try {
-          const res = await fetch("/card/opengraph-image", { cache: "force-cache" });
-          if (res.ok) {
-            const blob = await res.blob();
-            const cardFile = new File([blob], "Aamakya-Digital-Card.png", {
-              type: blob.type || "image/png",
-            });
-            const filePayload: ShareData = {
-              title: shareTitle,
-              text: `${shareText}\n${shareUrl}`,
-              files: [cardFile],
-            };
-            if (navigator.canShare(filePayload)) {
-              await navigator.share(filePayload);
-              return;
-            }
+          const blob = shareBlobRef.current;
+          const cardFile = new File([blob], "Aamakya-Digital-Card.png", {
+            type: blob.type || "image/png",
+          });
+          const filePayload: ShareData = {
+            title: shareTitle,
+            text: `${shareText}\n${shareUrl}`,
+            files: [cardFile],
+          };
+          if (navigator.canShare(filePayload)) {
+            await navigator.share(filePayload);
+            return;
           }
         } catch (err) {
           if (err instanceof DOMException && err.name === "AbortError") {

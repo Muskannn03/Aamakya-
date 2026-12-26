@@ -321,12 +321,19 @@ export default function ProjectEnquiryForm({
 
     try {
       const shield = await spamShield.getPayload();
+      if (!shield.ready) {
+        setStatus("error");
+        setFeedback("Securing your enquiry — please tap Submit Enquiry again.");
+        return;
+      }
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          ...shield,
+          formToken: shield.formToken,
+          formStartedAt: shield.formStartedAt,
+          interactionCount: shield.interactionCount,
         }),
         signal: controller.signal,
       });
@@ -343,7 +350,7 @@ export default function ProjectEnquiryForm({
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Something went wrong. Please try again.");
-        if (data.refreshToken) {
+        if (data.refreshToken || res.status >= 500) {
           void spamShield.loadToken();
         }
         return;

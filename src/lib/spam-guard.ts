@@ -137,14 +137,6 @@ export function verifyAndConsumeFormToken(
   return { ok: true };
 }
 
-export function isSuspiciousFillTime(formStartedAt?: number): boolean {
-  if (typeof formStartedAt !== "number" || !Number.isFinite(formStartedAt)) {
-    return false;
-  }
-  const elapsed = Date.now() - formStartedAt;
-  return elapsed < MIN_HUMAN_FILL_MS || elapsed < -60_000;
-}
-
 const DISPOSABLE_DOMAINS = new Set([
   "mailinator.com",
   "guerrillamail.com",

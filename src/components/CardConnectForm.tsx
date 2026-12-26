@@ -214,6 +214,11 @@ export default function CardConnectForm() {
       setFeedback("Please tell us briefly about your project.");
       return;
     }
+    if (showCustomDate && customDate && todayIso && customDate < todayIso) {
+      setStatus("error");
+      setFeedback("Please choose today or a future date for your discovery call.");
+      return;
+    }
     if (cooldownSeconds > 0) {
       return;
     }
@@ -230,6 +235,11 @@ export default function CardConnectForm() {
     setStatus("submitting");
     try {
       const shield = await spamShield.getPayload();
+      if (!shield.ready) {
+        setStatus("error");
+        setFeedback("Securing your request — please tap Send Message & Schedule again.");
+        return;
+      }
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -243,7 +253,9 @@ export default function CardConnectForm() {
           description: composedDescription,
           website,
           companyUrl,
-          ...shield,
+          formToken: shield.formToken,
+          formStartedAt: shield.formStartedAt,
+          interactionCount: shield.interactionCount,
         }),
       });
       const data = (await res.json()) as {
@@ -254,7 +266,7 @@ export default function CardConnectForm() {
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Unable to send your message right now.");
-        if (data.refreshToken) {
+        if (data.refreshToken || res.status >= 500) {
           void spamShield.loadToken();
         }
         return;

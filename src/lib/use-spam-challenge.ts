@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 /**
  * Invisible anti-spam hook:
- * - Fetches a stateless HMAC-signed single-use formToken bound to User-Agent + issuedAt.
+ * - Immediately fetches a stateless HMAC-signed single-use formToken bound to User-Agent + server issuedAt.
  * - Counts genuine user interactions (pointer/key events) inside the form.
  * - Zero visible friction or math puzzles for real visitors.
  */
@@ -32,7 +32,7 @@ export function useSpamShield() {
         return data.token;
       }
     } catch {
-      // Ignore abort/network errors; submit path will retry once if empty.
+      // Ignore abort/network errors; submit path will notify cleanly if empty.
     }
     return "";
   }, []);
@@ -40,11 +40,8 @@ export function useSpamShield() {
   useEffect(() => {
     formStartedAtRef.current = Date.now();
     interactionsRef.current = 0;
-    const timer = window.setTimeout(() => {
-      void loadToken();
-    }, 0);
+    void loadToken();
     return () => {
-      window.clearTimeout(timer);
       abortRef.current?.abort();
     };
   }, [loadToken]);
@@ -61,12 +58,18 @@ export function useSpamShield() {
   }, [loadToken]);
 
   const getPayload = useCallback(async () => {
-    let token = tokenRef.current;
-    if (!token) {
-      token = await loadToken();
+    if (!tokenRef.current) {
+      await loadToken();
+      return {
+        ready: false as const,
+        formToken: "",
+        formStartedAt: formStartedAtRef.current,
+        interactionCount: interactionsRef.current,
+      };
     }
     return {
-      formToken: token,
+      ready: true as const,
+      formToken: tokenRef.current,
       formStartedAt: formStartedAtRef.current,
       interactionCount: interactionsRef.current,
     };
