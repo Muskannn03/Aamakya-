@@ -17,6 +17,8 @@ import {
   isValidEmail,
   isValidPhoneNumber,
 } from "@/lib/enquiry";
+import { useSpamChallenge } from "@/lib/use-spam-challenge";
+import SpamCheckField from "@/components/SpamCheckField";
 
 type FieldErrorKey =
   | "fullName"
@@ -81,6 +83,8 @@ export default function ProjectEnquiryForm({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [serviceOpen, setServiceOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
+  const spam = useSpamChallenge();
   const firstInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
@@ -97,6 +101,14 @@ export default function ProjectEnquiryForm({
     }, 60);
     return () => window.clearTimeout(id);
   }, [autoFocusFirst]);
+
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return;
+    const id = window.setTimeout(() => {
+      setCooldownSeconds((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [cooldownSeconds]);
 
   useEffect(() => {
     if (!serviceOpen) return;
@@ -296,6 +308,21 @@ export default function ProjectEnquiryForm({
     }
 
     setFieldErrors({});
+    spam.setError("");
+    if (!spam.token) {
+      spam.setError("Verification check is still loading. Please try again.");
+      return;
+    }
+    if (!/^\d{1,3}$/.test(spam.answer.trim())) {
+      spam.setError("Please solve the quick spam check before submitting.");
+      setStatus("error");
+      setFeedback("Please complete the spam check verification.");
+      return;
+    }
+    if (cooldownSeconds > 0) {
+      return;
+    }
+
     setStatus("loading");
     setFeedback("");
 
@@ -306,20 +333,31 @@ export default function ProjectEnquiryForm({
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          formStartedAt: spam.formStartedAtRef.current,
+          captchaToken: spam.token,
+          captchaAnswer: spam.answer.trim(),
+        }),
         signal: controller.signal,
       });
 
       const contentType = res.headers.get("content-type") || "";
-      const data: { error?: string; message?: string } = contentType.includes(
-        "application/json"
-      )
+      const data: {
+        error?: string;
+        message?: string;
+        refreshChallenge?: boolean;
+      } = contentType.includes("application/json")
         ? await res.json().catch(() => ({}))
         : {};
 
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Something went wrong. Please try again.");
+        if (data.refreshChallenge) {
+          spam.setError(data.error || "Please try the new question.");
+          void spam.loadChallenge();
+        }
         return;
       }
 
@@ -329,6 +367,8 @@ export default function ProjectEnquiryForm({
           "Thank you! Your enquiry has been received. Our team will get back to you shortly."
       );
       setForm(initialForm);
+      spam.resetTimerAndChallenge();
+      setCooldownSeconds(15);
     } catch (error) {
       setStatus("error");
       if (error instanceof DOMException && error.name === "AbortError") {
@@ -379,9 +419,12 @@ export default function ProjectEnquiryForm({
       </div>
 
       <div className="space-y-5">
-        {/* Honeypot field for spam protection */}
-        <div className="hidden" aria-hidden="true">
-          <label htmlFor={fieldId("website")}>Website</label>
+        {/* Off-screen honeypot field for spam protection */}
+        <div
+          aria-hidden="true"
+          className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+        >
+          <label htmlFor={fieldId("website")}>Leave this field blank</label>
           <input
             id={fieldId("website")}
             name="website"
@@ -670,6 +713,21 @@ export default function ProjectEnquiryForm({
           )}
         </div>
 
+        <SpamCheckField
+          id={fieldId("captcha")}
+          question={spam.question}
+          value={spam.answer}
+          loading={spam.loading}
+          error={spam.error}
+          variant="dark"
+          onChange={(val) => {
+            spam.setAnswer(val);
+            spam.setError("");
+            clearError();
+          }}
+          onRefresh={() => void spam.loadChallenge()}
+        />
+
         {status === "success" && (
           <div
             role="status"
@@ -694,7 +752,7 @@ export default function ProjectEnquiryForm({
 
         <button
           type="submit"
-          disabled={status === "loading"}
+          disabled={status === "loading" || cooldownSeconds > 0}
           className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#239B6D] via-[#2CB981] to-[#239B6D] hover:from-[#27AA77] hover:via-[#32C68B] hover:to-[#27AA77] text-white font-semibold text-[15px] border border-[#6BE2B0]/40 shadow-[0_10px_28px_rgba(32,168,112,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] hover:shadow-[0_14px_34px_rgba(32,168,112,0.42)] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
         >
           {status === "loading" ? (
@@ -702,6 +760,8 @@ export default function ProjectEnquiryForm({
               <Loader2 className="w-5 h-5 animate-spin" />
               Submitting Enquiry...
             </>
+          ) : cooldownSeconds > 0 ? (
+            <>Sent! Please wait {cooldownSeconds}s</>
           ) : (
             <>
               Submit Enquiry

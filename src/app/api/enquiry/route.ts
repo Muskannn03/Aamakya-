@@ -11,6 +11,12 @@ import {
 } from "@/lib/enquiry";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { getSiteOrigin } from "@/lib/site-url";
+import {
+  isDuplicateSubmission,
+  isLikelySpamContent,
+  isSuspiciousFillTime,
+  verifySpamChallenge,
+} from "@/lib/spam-guard";
 
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB hard cap
 const RESEND_TIMEOUT_MS = 12_000;
@@ -20,6 +26,11 @@ const SUCCESS_MESSAGE =
 const checkEnquiryRateLimit = createRateLimiter({
   windowMs: 10 * 60 * 1000, // 10 minutes
   maxRequests: 5,
+});
+
+const checkEmailRateLimit = createRateLimiter({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  maxRequests: 3,
 });
 
 // Serialize local file writes within the process to avoid lost updates/corruption.
@@ -320,8 +331,45 @@ export async function POST(req: NextRequest) {
       return jsonResponse({ error: firstError }, 400);
     }
 
-    // Honeypot spam check: return identical 201 response to prevent bot fingerprinting.
-    if (parsed.data.website && parsed.data.website.trim().length > 0) {
+    // Honeypot & timing spam traps: return identical 201 response to prevent bot fingerprinting.
+    if (
+      (parsed.data.website && parsed.data.website.trim().length > 0) ||
+      isSuspiciousFillTime(parsed.data.formStartedAt)
+    ) {
+      return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
+    }
+
+    // Signed human verification challenge check.
+    const challengeResult = verifySpamChallenge(
+      parsed.data.captchaToken,
+      parsed.data.captchaAnswer
+    );
+    if (!challengeResult.ok) {
+      const msg =
+        challengeResult.reason === "expired"
+          ? "Spam verification check expired. Please solve the new question."
+          : "Incorrect spam check answer. Please try again.";
+      return jsonResponse({ error: msg, refreshChallenge: true }, 400);
+    }
+
+    // Per-email rate limiting stops rotating-IP spam bursts from the same sender.
+    const emailRate = checkEmailRateLimit(parsed.data.email.trim().toLowerCase());
+    if (!emailRate.allowed) {
+      return jsonResponse(
+        {
+          error:
+            "Too many enquiries from this email address. Please wait a few minutes and try again.",
+        },
+        429,
+        { "Retry-After": String(emailRate.retryAfterSeconds) }
+      );
+    }
+
+    // Content heuristics & duplicate replay suppression (silent 201 prevents probing).
+    if (
+      isLikelySpamContent(parsed.data.fullName, parsed.data.description) ||
+      isDuplicateSubmission(parsed.data.email, parsed.data.description)
+    ) {
       return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
     }
 

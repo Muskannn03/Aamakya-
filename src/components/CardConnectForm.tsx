@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   Calendar,
@@ -17,6 +17,8 @@ import {
   isValidEmail,
   isValidPhoneNumber,
 } from "@/lib/enquiry";
+import { useSpamChallenge } from "@/lib/use-spam-challenge";
+import SpamCheckField from "@/components/SpamCheckField";
 
 const TIME_SLOTS: Array<{ label: string; hour24: number; minute: number }> = [
   { label: "11:00 AM", hour24: 11, minute: 0 },
@@ -150,6 +152,16 @@ export default function CardConnectForm() {
   const [website, setWebsite] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
+  const spam = useSpamChallenge();
+
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return;
+    const id = window.setTimeout(() => {
+      setCooldownSeconds((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [cooldownSeconds]);
 
   const isTodaySelected = !showCustomDate && Boolean(todayIso) && selectedDateKey === todayIso;
 
@@ -202,6 +214,19 @@ export default function CardConnectForm() {
       setFeedback("Please tell us briefly about your project.");
       return;
     }
+    if (!spam.token) {
+      spam.setError("Verification check is still loading. Please try again.");
+      return;
+    }
+    if (!/^\d{1,3}$/.test(spam.answer.trim())) {
+      spam.setError("Please solve the quick spam check.");
+      setStatus("error");
+      setFeedback("Please complete the spam check verification.");
+      return;
+    }
+    if (cooldownSeconds > 0) {
+      return;
+    }
 
     const slotParts: string[] = [];
     if (activeDateLabel) slotParts.push(`Date: ${activeDateLabel}`);
@@ -212,6 +237,7 @@ export default function CardConnectForm() {
         : "";
     const composedDescription = `${description.trim()}${slotNote}`.slice(0, 3000);
 
+    spam.setError("");
     setStatus("submitting");
     try {
       const res = await fetch("/api/enquiry", {
@@ -226,12 +252,23 @@ export default function CardConnectForm() {
           customService: customService.trim(),
           description: composedDescription,
           website,
+          formStartedAt: spam.formStartedAtRef.current,
+          captchaToken: spam.token,
+          captchaAnswer: spam.answer.trim(),
         }),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+      const data = (await res.json()) as {
+        message?: string;
+        error?: string;
+        refreshChallenge?: boolean;
+      };
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Unable to send your message right now.");
+        if (data.refreshChallenge) {
+          spam.setError(data.error || "Please try the new question.");
+          void spam.loadChallenge();
+        }
         return;
       }
 
@@ -254,6 +291,8 @@ export default function CardConnectForm() {
       setSelectedTime("");
       setCustomTime("");
       setShowCustomTime(false);
+      spam.resetTimerAndChallenge();
+      setCooldownSeconds(15);
     } catch {
       setStatus("error");
       setFeedback("Network error. Please try WhatsApp or call us directly.");
@@ -285,18 +324,23 @@ export default function CardConnectForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-      {/* Honeypot field */}
-      <input
-        type="text"
-        name="website"
-        value={website}
-        onChange={(e) => setWebsite(e.target.value)}
-        tabIndex={-1}
-        autoComplete="off"
-        className="hidden"
+    <form onSubmit={handleSubmit} className="relative space-y-4" noValidate>
+      {/* Off-screen honeypot field for spam protection */}
+      <div
         aria-hidden="true"
-      />
+        className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+      >
+        <label htmlFor="card-website">Leave this field blank</label>
+        <input
+          id="card-website"
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       {/* Book a Quick Call */}
       <div className="space-y-2">
@@ -535,6 +579,24 @@ export default function CardConnectForm() {
             className="w-full px-3 py-2 rounded-lg bg-[#F5F1E8] dark:bg-[#0F231B] border border-[#DDD5C5] dark:border-[#2C5A48] text-[11.5px] text-[#142219] dark:text-[#F4F2EA] placeholder:text-[#738277] dark:placeholder:text-[#7BA895]/80 focus:outline-none focus:ring-2 focus:ring-[#243D27]/35 dark:focus:ring-[#E2BD70]/45 resize-none"
           />
 
+          <SpamCheckField
+            id="card-captcha"
+            question={spam.question}
+            value={spam.answer}
+            loading={spam.loading}
+            error={spam.error}
+            variant="card"
+            onChange={(val) => {
+              spam.setAnswer(val);
+              spam.setError("");
+              if (status === "error") {
+                setStatus("idle");
+                setFeedback("");
+              }
+            }}
+            onRefresh={() => void spam.loadChallenge()}
+          />
+
           {status === "error" && feedback && (
             <p className="text-[11px] font-medium text-[#A33128] dark:text-[#F8A59E]">
               {feedback}
@@ -543,14 +605,16 @@ export default function CardConnectForm() {
 
           <button
             type="submit"
-            disabled={status === "submitting"}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#1F3A26] hover:bg-[#2C4E35] disabled:opacity-70 text-[#F4F2EA] dark:bg-[#E2BD70] dark:hover:bg-[#ECCD89] dark:text-[#0A1A14] text-xs sm:text-[13px] font-semibold shadow-sm transition-colors cursor-pointer"
+            disabled={status === "submitting" || cooldownSeconds > 0}
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#1F3A26] hover:bg-[#2C4E35] disabled:opacity-70 disabled:cursor-not-allowed text-[#F4F2EA] dark:bg-[#E2BD70] dark:hover:bg-[#ECCD89] dark:text-[#0A1A14] text-xs sm:text-[13px] font-semibold shadow-sm transition-colors cursor-pointer"
           >
             {status === "submitting" ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 Sending to Gmail...
               </>
+            ) : cooldownSeconds > 0 ? (
+              <>Sent! Please wait {cooldownSeconds}s</>
             ) : (
               <>
                 <span>Send Message &amp; Schedule</span>
