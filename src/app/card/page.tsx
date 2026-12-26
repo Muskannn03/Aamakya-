@@ -80,9 +80,14 @@ export default function DigitalCardPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs font-medium italic text-[#51603D] dark:text-[#9AB2A7]">
-            &amp; many more...
-          </p>
+          <div className="mt-2">
+            <Link
+              href="/services"
+              className="inline-block text-xs font-medium italic text-[#51603D] dark:text-[#9AB2A7] hover:text-[#243D27] dark:hover:text-[#F3EBDD] underline underline-offset-4 decoration-[#9BA889]/60 transition-colors"
+            >
+              &amp; many more...
+            </Link>
+          </div>
 
           <div className="my-4 h-[1px] bg-[#9BA889]/45 dark:bg-[#2C5A48]" />
 
