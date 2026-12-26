@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, Globe, QrCode } from "lucide-react";
+import { Phone, Mail, Globe } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import DigitalCardActions from "@/components/DigitalCardActions";
 
@@ -75,8 +75,8 @@ export default function DigitalCardPage() {
 
           <div className="my-4 h-[1px] bg-[#9BA889]/45" />
 
-          {/* Bottom Contact Info + QR Block */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
+          {/* Bottom Contact Info */}
+          <div className="flex flex-col items-start text-left">
             <div className="space-y-1.5 text-xs sm:text-sm text-[#243D27]">
               <a
                 href="tel:9920894980"
@@ -108,16 +108,6 @@ export default function DigitalCardPage() {
                 <InstagramIcon className="w-4 h-4 text-[#51603D] shrink-0" />
                 <span>@aamakya</span>
               </a>
-            </div>
-
-            {/* Scan to Connect QR */}
-            <div className="flex flex-col items-center self-center sm:self-end shrink-0">
-              <div className="w-20 h-20 rounded-xl bg-white border-2 border-[#243D27] flex items-center justify-center shadow-sm">
-                <QrCode className="w-14 h-14 text-[#243D27]" />
-              </div>
-              <span className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-[#243D27]/80">
-                Scan to Connect
-              </span>
             </div>
           </div>
 
