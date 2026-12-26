@@ -327,26 +327,21 @@ export default function DigitalCardActions() {
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
               >
-                {/* Upper Dark Curve Accent behind Founders Card */}
-                <div className="bg-[#243D27] dark:bg-[#0D2119] px-4 pt-1 pb-7 rounded-b-[32px]">
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E4DDD0] dark:border-[#264D3E] shadow-[0_10px_24px_rgba(0,0,0,0.14)]">
-                    <div className="flex items-center -space-x-2.5 shrink-0" aria-hidden="true">
-                      <div className="w-11 h-11 rounded-full bg-[#243D27] dark:bg-[#1E4435] text-[#F3EBDD] border-2 border-[#FCFBF7] dark:border-[#152E24] flex items-center justify-center font-heading text-xs font-bold shadow-sm">
-                        MK
-                      </div>
-                      <div className="w-11 h-11 rounded-full bg-[#5B704E] dark:bg-[#E2BD70] text-[#F3EBDD] dark:text-[#0A1A14] border-2 border-[#FCFBF7] dark:border-[#152E24] flex items-center justify-center font-heading text-xs font-bold shadow-sm">
-                        AY
-                      </div>
-                    </div>
-                    <div className="min-w-0">
-                      <h2 className="font-heading text-[15px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-tight truncate">
-                        Muskan Kapri &amp; Aman Yadav
-                      </h2>
-                      <p className="text-[11.5px] text-[#56665A] dark:text-[#9AB2A7] mt-0.5">
-                        Founders, Aamakya Technologies
-                      </p>
-                    </div>
+                {/* Full Dark Green Curved Founders Header (no photo/avatars) */}
+                <div className="bg-[#243D27] dark:bg-[#0D2119] px-5 pt-4 pb-6 rounded-b-[32px] text-center">
+                  <div className="inline-flex items-center gap-2 mb-1.5">
+                    <span className="w-5 h-[1px] bg-[#E2BD70]/70" />
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E2BD70]">
+                      Founders
+                    </span>
+                    <span className="w-5 h-[1px] bg-[#E2BD70]/70" />
                   </div>
+                  <h2 className="font-heading text-lg sm:text-[1.2rem] font-bold text-[#F3EBDD] leading-snug tracking-tight">
+                    Muskan Kapri &amp; Aman Yadav
+                  </h2>
+                  <p className="text-[11.5px] text-[#E8E0C9]/80 dark:text-[#9AB2A7] mt-0.5">
+                    Aamakya Technologies &bull; IT &amp; Digital Solutions
+                  </p>
                 </div>
 
                 <div className="px-4 sm:px-5 pb-5 space-y-4">
