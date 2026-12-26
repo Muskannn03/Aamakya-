@@ -333,12 +333,23 @@ export default async function CaseStudyPage({
                 href={`/work/${nextProject.id}`}
                 label={nextProject.name}
                 eyebrow="Next Case Study"
-                className="group md:col-span-5 rounded-2xl p-5 bg-[#ECE8DF] hover:bg-[#E2DDD1] dark:bg-[#142E24] dark:hover:bg-[#1A3B2E] border border-[#DCD5C5] dark:border-[#2C5A48] hover:border-[#D9AD45]/60 dark:hover:border-[#E2BD70]/60 transition-all duration-200 flex flex-col justify-between"
+                className="group md:col-span-5 rounded-2xl p-4 bg-[#ECE8DF] hover:bg-[#E2DDD1] dark:bg-[#142E24] dark:hover:bg-[#1A3B2E] border border-[#DCD5C5] dark:border-[#2C5A48] hover:border-[#D9AD45]/60 dark:hover:border-[#E2BD70]/60 transition-all duration-200 flex flex-col justify-between gap-3"
               >
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5B685E] dark:text-[#9AB2A7]">
                   Next Case Study
                 </span>
-                <div className="mt-3 flex items-center justify-between gap-2">
+                {nextProject.image && (
+                  <div className="relative w-full aspect-[16/9] overflow-hidden rounded-xl border border-[#D8D0C0] dark:border-[#2C5A48] bg-[#FAF8F4] dark:bg-[#0D1E17] shadow-sm">
+                    <Image
+                      src={nextProject.image}
+                      alt={`${nextProject.name} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 240px"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                )}
+                <div className="flex items-center justify-between gap-2">
                   <span className="font-heading text-[15px] font-bold text-[#142219] dark:text-[#F4F2EA] group-hover:text-[#1F3A26] dark:group-hover:text-[#E2BD70] transition-colors leading-snug">
                     {nextProject.name}
                   </span>
