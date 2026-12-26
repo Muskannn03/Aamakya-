@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { openEnquiryModal } from "@/components/EnquiryModal";
+import { triggerRouteTransition } from "@/components/RouteTransition";
 import type { ProjectItem } from "@/data/projects";
 
 const emptySubscribe = () => () => {};
@@ -183,6 +184,27 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                   href={getSafeExternalUrl(project.href)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => {
+                    if (
+                      e.metaKey ||
+                      e.ctrlKey ||
+                      e.shiftKey ||
+                      e.altKey ||
+                      e.button !== 0 ||
+                      shouldReduceMotion
+                    ) {
+                      return;
+                    }
+                    const safeUrl = getSafeExternalUrl(project.href);
+                    if (safeUrl === "#") return;
+                    e.preventDefault();
+                    onClose();
+                    triggerRouteTransition(safeUrl, project.name, {
+                      eyebrow: "Opening Live Site",
+                      external: true,
+                      durationMs: 1000,
+                    });
+                  }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1F3A26] text-[#F4F2EA] hover:bg-[#31543A] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] text-sm font-semibold transition-colors shadow-sm"
                 >
                   Visit Live Site

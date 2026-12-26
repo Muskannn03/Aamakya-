@@ -14,13 +14,26 @@ export const ROUTE_TRANSITION_EVENT = "aamakya-route-transition";
 interface TransitionDetail {
   href: string;
   label: string;
+  eyebrow?: string;
+  external?: boolean;
+  durationMs?: number;
 }
 
-export function triggerRouteTransition(href: string, label: string) {
+export function triggerRouteTransition(
+  href: string,
+  label: string,
+  options?: { eyebrow?: string; external?: boolean; durationMs?: number }
+) {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
     new CustomEvent<TransitionDetail>(ROUTE_TRANSITION_EVENT, {
-      detail: { href, label },
+      detail: {
+        href,
+        label,
+        eyebrow: options?.eyebrow,
+        external: options?.external,
+        durationMs: options?.durationMs,
+      },
     })
   );
 }
@@ -76,6 +89,8 @@ export default function RouteTransitionOverlay() {
   );
   const [phase, setPhase] = useState<"idle" | "entering" | "exiting">("idle");
   const [label, setLabel] = useState("Our Services");
+  const [eyebrow, setEyebrow] = useState("Aamakya Technologies");
+  const [timings, setTimings] = useState({ enter: 0.38, exit: 0.4 });
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -83,48 +98,89 @@ export default function RouteTransitionOverlay() {
     timersRef.current = [];
   }, []);
 
-  const triggerExit = useCallback(() => {
-    clearTimers();
-    setPhase("exiting");
-    const doneId = window.setTimeout(() => {
-      setPhase("idle");
-    }, 420);
-    timersRef.current.push(doneId);
-  }, [clearTimers]);
+  const triggerExit = useCallback(
+    (exitMs: number) => {
+      clearTimers();
+      setPhase("exiting");
+      const doneId = window.setTimeout(() => {
+        setPhase("idle");
+      }, exitMs + 20);
+      timersRef.current.push(doneId);
+    },
+    [clearTimers]
+  );
 
   useEffect(() => {
+    const resetOverlay = () => {
+      clearTimers();
+      setPhase("idle");
+    };
+
     const handleStart = (e: Event) => {
       const detail = (e as CustomEvent<TransitionDetail>).detail;
       if (!detail?.href) return;
 
+      const isExternal = Boolean(detail.external);
+      const totalMs = detail.durationMs ?? (isExternal ? 1000 : 1500);
+      const enterMs = isExternal ? 280 : 380;
+      const exitMs = isExternal ? 300 : 400;
+      const holdMs = Math.max(200, totalMs - enterMs - exitMs);
+
       clearTimers();
       setLabel(detail.label || "Aamakya Technologies");
+      setEyebrow(
+        detail.eyebrow || (isExternal ? "Opening Live Site" : "Aamakya Technologies")
+      );
+      setTimings({ enter: enterMs / 1000, exit: exitMs / 1000 });
       setPhase("entering");
 
-      // Navigate once the curtain covers the viewport cleanly
+      if (isExternal) {
+        const goId = window.setTimeout(() => {
+          try {
+            const parsed = new URL(detail.href);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+              window.location.assign(parsed.href);
+            } else {
+              triggerExit(exitMs);
+            }
+          } catch {
+            triggerExit(exitMs);
+          }
+        }, enterMs + holdMs);
+
+        // Failsafe if navigation is cancelled or blocked
+        const failsafeId = window.setTimeout(() => {
+          triggerExit(exitMs);
+        }, totalMs + 1500);
+
+        timersRef.current.push(goId, failsafeId);
+        return;
+      }
+
+      // Internal route navigation: navigate once curtain covers viewport
       const navId = window.setTimeout(() => {
         if (!detail.href.includes("#")) {
           window.scrollTo({ top: 0, behavior: "instant" });
         }
         router.push(detail.href, { scroll: false });
-      }, 380);
+      }, enterMs);
 
-      // Hold the branded curtain smoothly for ~1.5s total before revealing
       const holdExitId = window.setTimeout(() => {
-        triggerExit();
-      }, 1100);
+        triggerExit(exitMs);
+      }, enterMs + holdMs);
 
-      // Hard failsafe so the curtain can never remain stuck
       const failsafeId = window.setTimeout(() => {
         setPhase("idle");
-      }, 4000);
+      }, totalMs + 2500);
 
       timersRef.current.push(navId, holdExitId, failsafeId);
     };
 
     window.addEventListener(ROUTE_TRANSITION_EVENT, handleStart);
+    window.addEventListener("pageshow", resetOverlay);
     return () => {
       window.removeEventListener(ROUTE_TRANSITION_EVENT, handleStart);
+      window.removeEventListener("pageshow", resetOverlay);
       clearTimers();
     };
   }, [router, clearTimers, triggerExit]);
@@ -140,7 +196,7 @@ export default function RouteTransitionOverlay() {
           animate={{ y: phase === "entering" ? "0%" : "-100%" }}
           exit={{ y: "-100%" }}
           transition={{
-            duration: phase === "entering" ? 0.38 : 0.4,
+            duration: phase === "entering" ? timings.enter : timings.exit,
             ease: [0.76, 0, 0.24, 1],
           }}
           aria-hidden="true"
@@ -159,7 +215,7 @@ export default function RouteTransitionOverlay() {
               scale: phase === "entering" ? 1 : 0.96,
               y: phase === "entering" ? 0 : -10,
             }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center gap-4 px-6 text-center"
           >
             <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-[#E2BD70]/45 shadow-[0_0_40px_rgba(226,189,112,0.22)]">
@@ -174,7 +230,7 @@ export default function RouteTransitionOverlay() {
             </div>
             <div className="space-y-1">
               <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.26em] text-[#E2BD70]">
-                Aamakya Technologies
+                {eyebrow}
               </p>
               <p className="font-heading text-2xl sm:text-3xl font-bold text-[#F4F2EA] tracking-tight">
                 {label}
