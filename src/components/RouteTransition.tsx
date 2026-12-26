@@ -41,6 +41,7 @@ export function triggerRouteTransition(
 interface TransitionLinkProps {
   href: string;
   label?: string;
+  eyebrow?: string;
   className?: string;
   children: React.ReactNode;
 }
@@ -48,6 +49,7 @@ interface TransitionLinkProps {
 export function TransitionLink({
   href,
   label = "Aamakya Technologies",
+  eyebrow,
   className = "",
   children,
 }: TransitionLinkProps) {
@@ -67,7 +69,7 @@ export function TransitionLink({
     }
     e.preventDefault();
     try {
-      triggerRouteTransition(href, label);
+      triggerRouteTransition(href, label, eyebrow ? { eyebrow } : undefined);
     } catch {
       router.push(href);
     }

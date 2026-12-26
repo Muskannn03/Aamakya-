@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
+
+  const caseStudyEntries: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${baseUrl}/work/${project.id}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
 
   return [
     {
@@ -17,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...caseStudyEntries,
     {
       url: `${baseUrl}/privacy-policy`,
       lastModified: new Date(),

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -20,8 +20,10 @@ import {
   Users,
 } from "lucide-react";
 import { openEnquiryModal } from "@/components/EnquiryModal";
-import CaseStudyModal from "@/components/CaseStudyModal";
-import { triggerRouteTransition } from "@/components/RouteTransition";
+import {
+  TransitionLink,
+  triggerRouteTransition,
+} from "@/components/RouteTransition";
 import {
   projects,
   type ProjectItem,
@@ -77,7 +79,6 @@ function MetricIcon({ type }: { type: ProjectMetricIcon }) {
 
 export default function PortfolioSection() {
   const shouldReduceMotion = useReducedMotion();
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
     <section
@@ -227,25 +228,21 @@ export default function PortfolioSection() {
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
+                  <TransitionLink
+                    href={`/work/${project.id}`}
+                    label={project.name}
+                    eyebrow="Case Study"
                     className="group/cs inline-flex items-center gap-1 text-xs sm:text-[13px] font-semibold text-[#233628] dark:text-[#DCEAE4] hover:text-[#536747] dark:hover:text-[#E2BD70] transition-colors cursor-pointer"
                   >
                     <span>View Case Study</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cs:translate-x-0.5" />
-                  </button>
+                  </TransitionLink>
                 </div>
               </div>
             </motion.article>
           ))}
         </div>
       </div>
-
-      <CaseStudyModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 }
