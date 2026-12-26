@@ -611,9 +611,9 @@ export default function DigitalCardActions() {
                     href="/services"
                     label="Our Services"
                     eyebrow="Full Catalog"
-                    className="px-3 py-2.5 rounded-xl bg-[#FCFBF7] dark:bg-[#173328] border border-[#DDD5C5] dark:border-[#2C5A48] text-[11px] font-semibold text-[#1F3A26] dark:text-[#E2BD70] whitespace-nowrap hover:bg-[#EFEAE0] dark:hover:bg-[#1E4032] transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-[#FCFBF7] dark:bg-[#173328] border border-[#DDD5C5] dark:border-[#2C5A48] text-[11px] font-semibold text-[#1F3A26] dark:text-[#E2BD70] whitespace-nowrap hover:bg-[#EFEAE0] dark:hover:bg-[#1E4032] transition-colors"
                   >
-                    All 15
+                    All
                   </TransitionLink>
                 </div>
               </motion.div>
