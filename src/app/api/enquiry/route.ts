@@ -12,10 +12,11 @@ import {
 import { createRateLimiter } from "@/lib/rate-limit";
 import { getSiteOrigin } from "@/lib/site-url";
 import {
+  isDisposableEmail,
   isDuplicateSubmission,
   isLikelySpamContent,
   isSuspiciousFillTime,
-  verifySpamChallenge,
+  verifyAndConsumeFormToken,
 } from "@/lib/spam-guard";
 
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB hard cap
@@ -31,6 +32,16 @@ const checkEnquiryRateLimit = createRateLimiter({
 const checkEmailRateLimit = createRateLimiter({
   windowMs: 15 * 60 * 1000, // 15 minutes
   maxRequests: 3,
+});
+
+const checkPhoneRateLimit = createRateLimiter({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  maxRequests: 3,
+});
+
+const checkGlobalBurstLimit = createRateLimiter({
+  windowMs: 60 * 1000, // 1 minute
+  maxRequests: 60,
 });
 
 // Serialize local file writes within the process to avoid lost updates/corruption.
@@ -306,6 +317,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const globalRate = checkGlobalBurstLimit("global");
+    if (!globalRate.allowed) {
+      return jsonResponse(
+        { error: "High traffic right now. Please try again in a minute." },
+        429,
+        { "Retry-After": String(globalRate.retryAfterSeconds) }
+      );
+    }
+
     const clientIp = getClientIp(req);
     const rate = checkEnquiryRateLimit(clientIp);
     if (!rate.allowed) {
@@ -331,28 +351,27 @@ export async function POST(req: NextRequest) {
       return jsonResponse({ error: firstError }, 400);
     }
 
-    // Honeypot & timing spam traps: return identical 201 response to prevent bot fingerprinting.
+    // Double honeypot & timing spam traps: silent 201 prevents bot fingerprinting.
     if (
       (parsed.data.website && parsed.data.website.trim().length > 0) ||
-      isSuspiciousFillTime(parsed.data.formStartedAt)
+      (parsed.data.companyUrl && parsed.data.companyUrl.trim().length > 0) ||
+      isSuspiciousFillTime(parsed.data.formStartedAt) ||
+      parsed.data.interactionCount < 2
     ) {
       return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
     }
 
-    // Signed human verification challenge check.
-    const challengeResult = verifySpamChallenge(
-      parsed.data.captchaToken,
-      parsed.data.captchaAnswer
-    );
-    if (!challengeResult.ok) {
-      const msg =
-        challengeResult.reason === "expired"
-          ? "Spam verification check expired. Please solve the new question."
-          : "Incorrect spam check answer. Please try again.";
-      return jsonResponse({ error: msg, refreshChallenge: true }, 400);
+    // Block disposable / burner email domains before consuming token.
+    if (isDisposableEmail(parsed.data.email)) {
+      return jsonResponse(
+        {
+          error: "Please use a valid personal or business email address.",
+        },
+        400
+      );
     }
 
-    // Per-email rate limiting stops rotating-IP spam bursts from the same sender.
+    // Per-email & per-phone rate limiting stop rotating-IP spam bursts.
     const emailRate = checkEmailRateLimit(parsed.data.email.trim().toLowerCase());
     if (!emailRate.allowed) {
       return jsonResponse(
@@ -363,6 +382,36 @@ export async function POST(req: NextRequest) {
         429,
         { "Retry-After": String(emailRate.retryAfterSeconds) }
       );
+    }
+
+    const phoneDigits = parsed.data.phone.replace(/\D/g, "");
+    const phoneRate = checkPhoneRateLimit(phoneDigits);
+    if (!phoneRate.allowed) {
+      return jsonResponse(
+        {
+          error:
+            "Too many enquiries from this phone number. Please wait a few minutes and try again.",
+        },
+        429,
+        { "Retry-After": String(phoneRate.retryAfterSeconds) }
+      );
+    }
+
+    // Invisible single-use, User-Agent-bound HMAC token verification.
+    const userAgent = req.headers.get("user-agent") || "";
+    const tokenResult = verifyAndConsumeFormToken(parsed.data.formToken, userAgent);
+    if (!tokenResult.ok) {
+      if (tokenResult.reason === "expired") {
+        return jsonResponse(
+          {
+            error: "Your session expired. Please try submitting again.",
+            refreshToken: true,
+          },
+          400
+        );
+      }
+      // Replayed / forged / UA-mismatched / too-fast token → silently absorb bot.
+      return jsonResponse({ message: SUCCESS_MESSAGE }, 201);
     }
 
     // Content heuristics & duplicate replay suppression (silent 201 prevents probing).

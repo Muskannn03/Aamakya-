@@ -17,8 +17,7 @@ import {
   isValidEmail,
   isValidPhoneNumber,
 } from "@/lib/enquiry";
-import { useSpamChallenge } from "@/lib/use-spam-challenge";
-import SpamCheckField from "@/components/SpamCheckField";
+import { useSpamShield } from "@/lib/use-spam-challenge";
 
 const TIME_SLOTS: Array<{ label: string; hour24: number; minute: number }> = [
   { label: "11:00 AM", hour24: 11, minute: 0 },
@@ -149,11 +148,12 @@ export default function CardConnectForm() {
   const [service, setService] = useState<string>("");
   const [customService, setCustomService] = useState("");
   const [description, setDescription] = useState("");
-  const [website, setWebsite] = useState(""); // honeypot
+  const [website, setWebsite] = useState(""); // honeypot 1
+  const [companyUrl, setCompanyUrl] = useState(""); // honeypot 2
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
   const [cooldownSeconds, setCooldownSeconds] = useState(0);
-  const spam = useSpamChallenge();
+  const spamShield = useSpamShield();
 
   useEffect(() => {
     if (cooldownSeconds <= 0) return;
@@ -214,16 +214,6 @@ export default function CardConnectForm() {
       setFeedback("Please tell us briefly about your project.");
       return;
     }
-    if (!spam.token) {
-      spam.setError("Verification check is still loading. Please try again.");
-      return;
-    }
-    if (!/^\d{1,3}$/.test(spam.answer.trim())) {
-      spam.setError("Please solve the quick spam check.");
-      setStatus("error");
-      setFeedback("Please complete the spam check verification.");
-      return;
-    }
     if (cooldownSeconds > 0) {
       return;
     }
@@ -237,9 +227,9 @@ export default function CardConnectForm() {
         : "";
     const composedDescription = `${description.trim()}${slotNote}`.slice(0, 3000);
 
-    spam.setError("");
     setStatus("submitting");
     try {
+      const shield = await spamShield.getPayload();
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -252,22 +242,20 @@ export default function CardConnectForm() {
           customService: customService.trim(),
           description: composedDescription,
           website,
-          formStartedAt: spam.formStartedAtRef.current,
-          captchaToken: spam.token,
-          captchaAnswer: spam.answer.trim(),
+          companyUrl,
+          ...shield,
         }),
       });
       const data = (await res.json()) as {
         message?: string;
         error?: string;
-        refreshChallenge?: boolean;
+        refreshToken?: boolean;
       };
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Unable to send your message right now.");
-        if (data.refreshChallenge) {
-          spam.setError(data.error || "Please try the new question.");
-          void spam.loadChallenge();
+        if (data.refreshToken) {
+          void spamShield.loadToken();
         }
         return;
       }
@@ -285,13 +273,15 @@ export default function CardConnectForm() {
       setService("");
       setCustomService("");
       setDescription("");
+      setWebsite("");
+      setCompanyUrl("");
       setSelectedDateKey("");
       setCustomDate("");
       setShowCustomDate(false);
       setSelectedTime("");
       setCustomTime("");
       setShowCustomTime(false);
-      spam.resetTimerAndChallenge();
+      spamShield.resetShield();
       setCooldownSeconds(15);
     } catch {
       setStatus("error");
@@ -324,8 +314,14 @@ export default function CardConnectForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="relative space-y-4" noValidate>
-      {/* Off-screen honeypot field for spam protection */}
+    <form
+      onSubmit={handleSubmit}
+      onPointerDownCapture={spamShield.registerInteraction}
+      onKeyDownCapture={spamShield.registerInteraction}
+      className="relative space-y-4"
+      noValidate
+    >
+      {/* Double off-screen honeypot fields for invisible spam protection */}
       <div
         aria-hidden="true"
         className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
@@ -337,6 +333,16 @@ export default function CardConnectForm() {
           name="website"
           value={website}
           onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+        <label htmlFor="card-company-url">Company URL</label>
+        <input
+          id="card-company-url"
+          type="text"
+          name="companyUrl"
+          value={companyUrl}
+          onChange={(e) => setCompanyUrl(e.target.value)}
           tabIndex={-1}
           autoComplete="off"
         />
@@ -577,24 +583,6 @@ export default function CardConnectForm() {
             placeholder="Tell us briefly about your project..."
             maxLength={3000}
             className="w-full px-3 py-2 rounded-lg bg-[#F5F1E8] dark:bg-[#0F231B] border border-[#DDD5C5] dark:border-[#2C5A48] text-[11.5px] text-[#142219] dark:text-[#F4F2EA] placeholder:text-[#738277] dark:placeholder:text-[#7BA895]/80 focus:outline-none focus:ring-2 focus:ring-[#243D27]/35 dark:focus:ring-[#E2BD70]/45 resize-none"
-          />
-
-          <SpamCheckField
-            id="card-captcha"
-            question={spam.question}
-            value={spam.answer}
-            loading={spam.loading}
-            error={spam.error}
-            variant="card"
-            onChange={(val) => {
-              spam.setAnswer(val);
-              spam.setError("");
-              if (status === "error") {
-                setStatus("idle");
-                setFeedback("");
-              }
-            }}
-            onRefresh={() => void spam.loadChallenge()}
           />
 
           {status === "error" && feedback && (

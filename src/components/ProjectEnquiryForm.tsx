@@ -17,8 +17,7 @@ import {
   isValidEmail,
   isValidPhoneNumber,
 } from "@/lib/enquiry";
-import { useSpamChallenge } from "@/lib/use-spam-challenge";
-import SpamCheckField from "@/components/SpamCheckField";
+import { useSpamShield } from "@/lib/use-spam-challenge";
 
 type FieldErrorKey =
   | "fullName"
@@ -38,7 +37,8 @@ interface FormState {
   service: string;
   customService: string;
   description: string;
-  website: string; // honeypot
+  website: string; // honeypot 1
+  companyUrl: string; // honeypot 2
 }
 
 const initialForm: FormState = {
@@ -50,6 +50,7 @@ const initialForm: FormState = {
   customService: "",
   description: "",
   website: "",
+  companyUrl: "",
 };
 
 interface ProjectEnquiryFormProps {
@@ -84,7 +85,7 @@ export default function ProjectEnquiryForm({
   const [serviceOpen, setServiceOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const [cooldownSeconds, setCooldownSeconds] = useState(0);
-  const spam = useSpamChallenge();
+  const spamShield = useSpamShield();
   const firstInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
@@ -308,17 +309,6 @@ export default function ProjectEnquiryForm({
     }
 
     setFieldErrors({});
-    spam.setError("");
-    if (!spam.token) {
-      spam.setError("Verification check is still loading. Please try again.");
-      return;
-    }
-    if (!/^\d{1,3}$/.test(spam.answer.trim())) {
-      spam.setError("Please solve the quick spam check before submitting.");
-      setStatus("error");
-      setFeedback("Please complete the spam check verification.");
-      return;
-    }
     if (cooldownSeconds > 0) {
       return;
     }
@@ -330,14 +320,13 @@ export default function ProjectEnquiryForm({
     const timeoutId = setTimeout(() => controller.abort(), 15_000);
 
     try {
+      const shield = await spamShield.getPayload();
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          formStartedAt: spam.formStartedAtRef.current,
-          captchaToken: spam.token,
-          captchaAnswer: spam.answer.trim(),
+          ...shield,
         }),
         signal: controller.signal,
       });
@@ -346,7 +335,7 @@ export default function ProjectEnquiryForm({
       const data: {
         error?: string;
         message?: string;
-        refreshChallenge?: boolean;
+        refreshToken?: boolean;
       } = contentType.includes("application/json")
         ? await res.json().catch(() => ({}))
         : {};
@@ -354,9 +343,8 @@ export default function ProjectEnquiryForm({
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Something went wrong. Please try again.");
-        if (data.refreshChallenge) {
-          spam.setError(data.error || "Please try the new question.");
-          void spam.loadChallenge();
+        if (data.refreshToken) {
+          void spamShield.loadToken();
         }
         return;
       }
@@ -367,7 +355,7 @@ export default function ProjectEnquiryForm({
           "Thank you! Your enquiry has been received. Our team will get back to you shortly."
       );
       setForm(initialForm);
-      spam.resetTimerAndChallenge();
+      spamShield.resetShield();
       setCooldownSeconds(15);
     } catch (error) {
       setStatus("error");
@@ -385,6 +373,8 @@ export default function ProjectEnquiryForm({
     <form
       noValidate
       onSubmit={handleSubmit}
+      onPointerDownCapture={spamShield.registerInteraction}
+      onKeyDownCapture={spamShield.registerInteraction}
       className={`relative rounded-[28px] bg-[radial-gradient(circle_at_top_left,_#265845_0%,_#1C4133_45%,_#143026_100%)] border border-[#5EA989]/25 shadow-[0_24px_60px_rgba(16,44,34,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] p-6 sm:p-8 overflow-visible ${className}`}
     >
       {/* Form Header */}
@@ -419,7 +409,7 @@ export default function ProjectEnquiryForm({
       </div>
 
       <div className="space-y-5">
-        {/* Off-screen honeypot field for spam protection */}
+        {/* Double off-screen honeypot fields for invisible spam protection */}
         <div
           aria-hidden="true"
           className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
@@ -432,6 +422,16 @@ export default function ProjectEnquiryForm({
             tabIndex={-1}
             autoComplete="off"
             value={form.website}
+            onChange={handleChange}
+          />
+          <label htmlFor={fieldId("companyUrl")}>Company URL</label>
+          <input
+            id={fieldId("companyUrl")}
+            name="companyUrl"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={form.companyUrl}
             onChange={handleChange}
           />
         </div>
@@ -712,21 +712,6 @@ export default function ProjectEnquiryForm({
             <p className="mt-1.5 text-[11.5px] text-red-200">{fieldErrors.description}</p>
           )}
         </div>
-
-        <SpamCheckField
-          id={fieldId("captcha")}
-          question={spam.question}
-          value={spam.answer}
-          loading={spam.loading}
-          error={spam.error}
-          variant="dark"
-          onChange={(val) => {
-            spam.setAnswer(val);
-            spam.setError("");
-            clearError();
-          }}
-          onRefresh={() => void spam.loadChallenge()}
-        />
 
         {status === "success" && (
           <div

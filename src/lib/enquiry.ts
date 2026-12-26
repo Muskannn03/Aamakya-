@@ -137,16 +137,14 @@ export const enquirySchema = z
         "Project description contains invalid characters"
       ),
     website: z.string().max(200).optional().default(""),
+    companyUrl: z.string().max(200).optional().default(""),
     formStartedAt: z.number().finite().optional(),
-    captchaToken: z
+    interactionCount: z.number().int().min(0).max(500).optional().default(0),
+    formToken: z
       .string()
       .trim()
-      .min(10, "Please refresh and complete the spam verification check.")
-      .max(300, "Invalid spam verification token."),
-    captchaAnswer: z
-      .string()
-      .trim()
-      .regex(/^\d{1,3}$/, "Please enter the numeric answer for the spam check."),
+      .min(20, "Unable to verify session. Please refresh the page and try again.")
+      .max(300, "Invalid security token."),
   })
   .strict()
   .superRefine((data, ctx) => {
