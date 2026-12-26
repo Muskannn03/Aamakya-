@@ -35,8 +35,8 @@ export const projects: ProjectItem[] = [
     href: "https://www.adarshengineeringfabricators.com/",
     accentLabel: "Completed Project",
     image: "/images/project-adarsh.jpg",
-    imageWidth: 1892,
-    imageHeight: 916,
+    imageWidth: 1878,
+    imageHeight: 911,
     caseStudy: {
       overview:
         "We engineered a high-trust industrial web presence highlighting fabrication capabilities, past project scale, and streamlined quote requests tailored for commercial B2B enquiries.",
