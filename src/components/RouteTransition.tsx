@@ -139,7 +139,18 @@ export default function RouteTransitionOverlay() {
           try {
             const parsed = new URL(detail.href);
             if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-              window.location.assign(parsed.href);
+              const newTab = window.open(parsed.href, "_blank");
+              if (newTab) {
+                try {
+                  newTab.opener = null;
+                } catch {
+                  // Ignore cross-origin opener assignment errors
+                }
+                triggerExit(exitMs);
+              } else {
+                // Fallback if a strict popup blocker prevented a new tab
+                window.location.assign(parsed.href);
+              }
             } else {
               triggerExit(exitMs);
             }
