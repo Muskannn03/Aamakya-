@@ -1,9 +1,27 @@
+export type ProjectMetricIcon =
+  | "calendar"
+  | "briefcase"
+  | "users"
+  | "bed"
+  | "file-text"
+  | "calendar-check"
+  | "layout"
+  | "message-square"
+  | "sparkles";
+
+export interface ProjectMetric {
+  icon: ProjectMetricIcon;
+  label: string;
+}
+
 export interface ProjectItem {
   id: string;
+  number: string;
   name: string;
   category: string;
   categoryIcon: "factory" | "medical" | "building";
   tags: string[];
+  metrics: ProjectMetric[];
   highlight: string;
   matClass: string;
   description: string;
@@ -23,11 +41,17 @@ export interface ProjectItem {
 export const projects: ProjectItem[] = [
   {
     id: "adarsh-engineering-fabricators",
+    number: "01",
     name: "Adarsh Engineering Fabricators",
     category: "Industrial Fabrication Services",
     categoryIcon: "factory",
-    tags: ["Web Design", "Lead Gen", "Manufacturing"],
-    highlight: "10+ Years Experience  •  300+ Projects Done",
+    tags: ["Web Design", "Lead Gen", "Manufacturing", "B2B Portal"],
+    metrics: [
+      { icon: "calendar", label: "10+ Years Experience" },
+      { icon: "briefcase", label: "300+ Projects Done" },
+      { icon: "users", label: "100+ Happy Clients" },
+    ],
+    highlight: "10+ Years Experience  •  300+ Projects Done  •  100+ Happy Clients",
     matClass: "bg-[#EAE4DC] dark:bg-[#192F26]",
     description:
       "Official business website for an industrial fabrication company, featuring structured service showcases, capability overviews, and enquiry-driven lead generation.",
@@ -51,11 +75,17 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "dr-arpit-sohane",
+    number: "02",
     name: "Dr. Arpit Sohane",
     category: "Healthcare & Neonatology",
     categoryIcon: "medical",
-    tags: ["Medical Portfolio", "Appointment Booking", "UI/UX"],
-    highlight: "60+ NICU Beds  •  7+ Research Papers",
+    tags: ["Medical Portfolio", "Appointment Booking", "UI/UX", "Patient Portal"],
+    metrics: [
+      { icon: "bed", label: "60+ NICU Beds" },
+      { icon: "file-text", label: "7+ Research Papers" },
+      { icon: "calendar-check", label: "Instant Booking" },
+    ],
+    highlight: "60+ NICU Beds  •  7+ Research Papers  •  Instant Booking",
     matClass: "bg-[#DAEDF5] dark:bg-[#143034]",
     description:
       "Professional medical portfolio and appointment-ready web presence for a DM Neonatology & Pediatric Specialist, designed for clarity, trust, and patient accessibility.",
@@ -79,11 +109,17 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "ms-enterprises",
+    number: "03",
     name: "M.S. Enterprises",
     category: "Business & Commercial Solutions",
     categoryIcon: "building",
-    tags: ["Commercial Blinds", "Corporate Web", "Catalog System"],
-    highlight: "Responsive Catalog  •  Direct Inquiry Integration",
+    tags: ["Commercial Blinds", "Corporate Web", "Catalog System", "SEO Optimized"],
+    metrics: [
+      { icon: "layout", label: "Responsive Catalog" },
+      { icon: "message-square", label: "Direct Inquiry" },
+      { icon: "sparkles", label: "SEO Optimized" },
+    ],
+    highlight: "Responsive Catalog  •  Direct Inquiry  •  SEO Optimized",
     matClass: "bg-[#EAE7DF] dark:bg-[#192E25]",
     description:
       "Official corporate website for M.S. Enterprises, built with clean service presentation, fast loading performance, and direct client enquiry integration.",

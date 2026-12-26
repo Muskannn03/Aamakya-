@@ -4,15 +4,29 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowRight,
   ArrowUpRight,
+  BedDouble,
+  Briefcase,
   BriefcaseMedical,
   Building2,
+  Calendar,
+  CalendarCheck,
   Factory,
+  FileText,
+  LayoutGrid,
+  MessageSquare,
+  Sparkles,
+  Users,
 } from "lucide-react";
 import { openEnquiryModal } from "@/components/EnquiryModal";
 import CaseStudyModal from "@/components/CaseStudyModal";
 import { triggerRouteTransition } from "@/components/RouteTransition";
-import { projects, type ProjectItem } from "@/data/projects";
+import {
+  projects,
+  type ProjectItem,
+  type ProjectMetricIcon,
+} from "@/data/projects";
 import { LeafMotif, GeoSquaresMotif } from "@/components/BrandMotifs";
 
 function getSafeExternalUrl(raw: string): string {
@@ -35,6 +49,30 @@ function ProjectCategoryIcon({ type }: { type: ProjectItem["categoryIcon"] }) {
     return <BriefcaseMedical className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
   }
   return <Building2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+}
+
+function MetricIcon({ type }: { type: ProjectMetricIcon }) {
+  const cls = "w-3 h-3 shrink-0 opacity-75";
+  switch (type) {
+    case "calendar":
+      return <Calendar className={cls} aria-hidden="true" />;
+    case "briefcase":
+      return <Briefcase className={cls} aria-hidden="true" />;
+    case "users":
+      return <Users className={cls} aria-hidden="true" />;
+    case "bed":
+      return <BedDouble className={cls} aria-hidden="true" />;
+    case "file-text":
+      return <FileText className={cls} aria-hidden="true" />;
+    case "calendar-check":
+      return <CalendarCheck className={cls} aria-hidden="true" />;
+    case "layout":
+      return <LayoutGrid className={cls} aria-hidden="true" />;
+    case "message-square":
+      return <MessageSquare className={cls} aria-hidden="true" />;
+    case "sparkles":
+      return <Sparkles className={cls} aria-hidden="true" />;
+  }
 }
 
 export default function PortfolioSection() {
@@ -82,7 +120,7 @@ export default function PortfolioSection() {
           </button>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {projects.map((project, index) => (
             <motion.article
               key={project.id}
@@ -97,12 +135,35 @@ export default function PortfolioSection() {
                 duration: 0.45,
                 delay: shouldReduceMotion ? 0 : index * 0.08,
               }}
-              whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-              className="group flex flex-col justify-between rounded-2xl bg-[#FAF8F4] dark:bg-[#11261E] border border-[#E2DCD0] dark:border-[#244739] hover:border-[#D9AD45]/65 dark:hover:border-[#E2BD70]/65 overflow-hidden shadow-[0_12px_32px_rgba(36,61,39,0.08)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(36,61,39,0.16)] transition-all duration-300"
+              whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+              className="group flex flex-col justify-between rounded-2xl bg-[#FAF8F4] dark:bg-[#11261E] border border-[#E2DCD0] dark:border-[#244739] hover:border-[#D9AD45]/65 dark:hover:border-[#E2BD70]/65 p-5 sm:p-6 shadow-[0_12px_32px_rgba(36,61,39,0.07)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(36,61,39,0.14)] transition-all duration-300"
             >
               <div>
-                {/* Full-bleed Screenshot Preview */}
-                <div className="relative w-full overflow-hidden border-b border-[#E5DFD3] dark:border-[#244739]">
+                {/* Top Header: Numbered Eyebrow, Title & 4 Tags */}
+                <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-[#58675B] dark:text-[#E2BD70]">
+                  <ProjectCategoryIcon type={project.categoryIcon} />
+                  <span>
+                    {project.number} / {project.category}
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-[1.28rem] sm:text-[1.35rem] font-bold text-[#142018] dark:text-[#F4F2EA] mt-2 leading-snug">
+                  {project.name}
+                </h3>
+
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 rounded-full text-[10.5px] font-medium bg-[#ECE8DF] dark:bg-[#173328] text-[#354438] dark:text-[#DCEAE4] border border-[#DBD5C8] dark:border-[#2C5A48]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Clean Rounded Full-Width Screenshot */}
+                <div className="relative w-full mt-4 overflow-hidden rounded-xl border border-[#E5DFD3] dark:border-[#244739] shadow-[0_6px_18px_rgba(20,32,24,0.08)]">
                   {project.image && (
                     <Image
                       src={project.image}
@@ -115,39 +176,24 @@ export default function PortfolioSection() {
                   )}
                 </div>
 
-                {/* Card Body */}
-                <div className="p-5 sm:p-6 pb-4">
-                  {/* Category Icon + Label */}
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#58675B] dark:text-[#E2BD70]">
-                    <ProjectCategoryIcon type={project.categoryIcon} />
-                    <span>{project.category}</span>
-                  </div>
-
-                  {/* Compact Service Tag Pills */}
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#ECE8DF] dark:bg-[#173328] text-[#354438] dark:text-[#DCEAE4] border border-[#DBD5C8] dark:border-[#2C5A48]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <h3 className="font-heading text-xl font-bold text-[#1B2B20] dark:text-[#F4F2EA] mt-3.5 leading-snug">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] text-[#4E5E52] dark:text-[#9AB2A7] leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
+                {/* Description */}
+                <p className="mt-4 text-[13.5px] text-[#455449] dark:text-[#9AB2A7] leading-relaxed">
+                  {project.description}
+                </p>
               </div>
 
-              {/* Highlight Strip + Action Row */}
-              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 space-y-4">
-                <div className="inline-flex max-w-full items-center px-3 py-1.5 rounded-lg bg-[#ECE8DF]/85 dark:bg-[#173328] border border-[#DFD8C9] dark:border-[#2C5A48] text-[11.5px] font-medium text-[#2A3B2E] dark:text-[#E2BD70] leading-snug">
-                  <span>{project.highlight}</span>
+              {/* Bottom 3-Metric Strip + Action Row */}
+              <div className="mt-4 pt-1 space-y-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 rounded-lg bg-[#F0ECE3] dark:bg-[#173328] border border-[#E1DBCE] dark:border-[#2C5A48] text-[10.5px] font-medium text-[#2A3B2E] dark:text-[#DCEAE4]">
+                  {project.metrics.map((metric) => (
+                    <span
+                      key={metric.label}
+                      className="inline-flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <MetricIcon type={metric.icon} />
+                      {metric.label}
+                    </span>
+                  ))}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4">
@@ -175,7 +221,7 @@ export default function PortfolioSection() {
                         durationMs: 1300,
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1F3A26] text-[#F4F2EA] hover:bg-[#31543A] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] text-xs sm:text-[13px] font-semibold transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1A3022] text-[#F4F2EA] hover:bg-[#2C4E38] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] text-xs sm:text-[13px] font-semibold transition-colors shadow-sm"
                   >
                     <span>Visit Live Site</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -184,9 +230,10 @@ export default function PortfolioSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="text-xs sm:text-[13px] font-semibold text-[#233628] dark:text-[#DCEAE4] hover:text-[#536747] dark:hover:text-[#E2BD70] transition-colors cursor-pointer"
+                    className="group/cs inline-flex items-center gap-1 text-xs sm:text-[13px] font-semibold text-[#233628] dark:text-[#DCEAE4] hover:text-[#536747] dark:hover:text-[#E2BD70] transition-colors cursor-pointer"
                   >
-                    View Case Study
+                    <span>View Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cs:translate-x-0.5" />
                   </button>
                 </div>
               </div>
