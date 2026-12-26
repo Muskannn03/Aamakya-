@@ -42,6 +42,7 @@ import { openEnquiryModal } from "@/components/EnquiryModal";
 import { TransitionLink } from "@/components/RouteTransition";
 import {
   ALL_SERVICES,
+  FEATURED_SERVICES,
   type ServiceIconKey,
 } from "@/data/services";
 import { projects } from "@/data/projects";
@@ -149,47 +150,6 @@ function matchesFilter(id: string, filter: ServiceFilter): boolean {
   ].includes(id);
 }
 
-const SERVICE_GROUPS: Array<{ title: string; ids: string[] }> = [
-  {
-    title: "Website Design & Development",
-    ids: ["website-design-development"],
-  },
-  {
-    title: "App Development",
-    ids: ["app-development"],
-  },
-  {
-    title: "E-Commerce & Digital Stores",
-    ids: [
-      "cms-admin-panel-store",
-      "digital-catalog-whatsapp-ordering-store",
-      "e-commerce-website-development",
-      "e-commerce-website-redesign",
-    ],
-  },
-  {
-    title: "Custom Software & ERP Systems",
-    ids: ["erp-systems", "software-development"],
-  },
-  {
-    title: "Booking & Management Portals",
-    ids: [
-      "attendance-member-check-in-systems",
-      "booking-queue-appointment-portals",
-      "hotel-management-systems",
-    ],
-  },
-  {
-    title: "UI/UX, SEO & Maintenance",
-    ids: [
-      "it-consulting-solutions",
-      "seo-digital-optimization",
-      "ui-ux-design",
-      "website-maintenance",
-    ],
-  },
-];
-
 const TABS: Array<{ id: CardTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: "card", label: "Card", icon: CreditCard },
   { id: "services", label: "Services", icon: Layers },
@@ -286,22 +246,18 @@ export default function DigitalCardActions() {
     }
   };
 
-  const groupedServices = useMemo(() => {
+  const visibleServices = useMemo(() => {
     const q = serviceQuery.trim().toLowerCase();
-    return SERVICE_GROUPS.map((group) => {
-      const items = ALL_SERVICES.filter((item) => {
-        if (!group.ids.includes(item.id)) return false;
-        if (!matchesFilter(item.id, serviceFilter)) return false;
-        if (!q) return true;
-        return (
-          group.title.toLowerCase().includes(q) ||
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.tags.some((t) => t.toLowerCase().includes(q))
-        );
-      });
-      return { title: group.title, items };
-    }).filter((group) => group.items.length > 0);
+    const source = q || serviceFilter !== "all" ? ALL_SERVICES : FEATURED_SERVICES;
+    return source.filter((item) => {
+      if (!matchesFilter(item.id, serviceFilter)) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
   }, [serviceQuery, serviceFilter]);
 
   return (
@@ -579,57 +535,41 @@ export default function DigitalCardActions() {
                   />
                 </div>
 
-                {/* All 15 Services Grouped Under the 6 Core Categories */}
-                <div className="space-y-3.5 max-h-[360px] overflow-y-auto pr-1 emerald-scrollbar">
-                  {groupedServices.length > 0 ? (
-                    groupedServices.map((group) => (
-                      <div key={group.title} className="space-y-2">
-                        <div className="flex items-center justify-between gap-2 px-0.5">
-                          <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.13em] text-[#3B5237] dark:text-[#E2BD70]">
-                            {group.title}
-                          </p>
-                          <span className="px-1.5 py-0.5 rounded-full bg-[#ECE7DB] dark:bg-[#173328] text-[9px] font-semibold text-[#4C5C50] dark:text-[#9AB2A7]">
-                            {group.items.length}
+                {/* 2-Column Service Cards */}
+                <div className="grid grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-0.5 emerald-scrollbar">
+                  {visibleServices.length > 0 ? (
+                    visibleServices.map((svc) => (
+                      <button
+                        key={svc.id}
+                        type="button"
+                        onClick={() => openEnquiryModal(svc.enquiryService ?? svc.title)}
+                        className="text-left rounded-2xl p-3 bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/40 dark:hover:border-[#E2BD70]/50 shadow-sm transition-all flex flex-col justify-between gap-2 cursor-pointer"
+                      >
+                        <div>
+                          <span className="w-7 h-7 rounded-lg bg-[#E9F0EC] dark:bg-[#1C3D30] text-[#1F3A26] dark:text-[#E2BD70] flex items-center justify-center mb-2">
+                            <ServiceMiniIcon type={svc.icon} />
                           </span>
+                          <p className="font-heading text-[11.5px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-snug">
+                            {svc.title}
+                          </p>
+                          <p className="mt-1 text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] leading-snug line-clamp-2">
+                            {svc.description}
+                          </p>
                         </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          {group.items.map((svc) => (
-                            <button
-                              key={svc.id}
-                              type="button"
-                              onClick={() => openEnquiryModal(svc.enquiryService ?? svc.title)}
-                              className={`text-left rounded-2xl p-2.5 bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] hover:border-[#243D27]/40 dark:hover:border-[#E2BD70]/50 shadow-sm transition-all flex flex-col justify-between gap-1.5 cursor-pointer ${
-                                group.items.length === 1 ? "col-span-2" : ""
-                              }`}
+                        <div className="flex flex-wrap gap-1">
+                          {svc.tags.slice(0, 2).map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-1.5 py-0.5 rounded-md text-[8.5px] font-medium bg-[#EFEAE0] dark:bg-[#10261D] text-[#354438] dark:text-[#DCEAE4]"
                             >
-                              <div>
-                                <span className="w-7 h-7 rounded-lg bg-[#E9F0EC] dark:bg-[#1C3D30] text-[#1F3A26] dark:text-[#E2BD70] flex items-center justify-center mb-1.5">
-                                  <ServiceMiniIcon type={svc.icon} />
-                                </span>
-                                <p className="font-heading text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA] leading-snug">
-                                  {svc.title}
-                                </p>
-                                <p className="mt-1 text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] leading-snug line-clamp-2">
-                                  {svc.description}
-                                </p>
-                              </div>
-                              <div className="flex flex-wrap gap-1">
-                                {svc.tags.slice(0, 2).map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="px-1.5 py-0.5 rounded-md text-[8.5px] font-medium bg-[#EFEAE0] dark:bg-[#10261D] text-[#354438] dark:text-[#DCEAE4]"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            </button>
+                              {tag}
+                            </span>
                           ))}
                         </div>
-                      </div>
+                      </button>
                     ))
                   ) : (
-                    <p className="text-center py-8 text-xs text-[#5B685E] dark:text-[#9AB2A7]">
+                    <p className="col-span-2 text-center py-8 text-xs text-[#5B685E] dark:text-[#9AB2A7]">
                       No matching services found.
                     </p>
                   )}
