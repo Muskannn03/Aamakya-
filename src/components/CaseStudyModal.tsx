@@ -202,7 +202,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                     triggerRouteTransition(safeUrl, project.name, {
                       eyebrow: "Opening Live Site",
                       external: true,
-                      durationMs: 1300,
+                      durationMs: 1500,
                     });
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1F3A26] text-[#F4F2EA] hover:bg-[#31543A] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] text-sm font-semibold transition-colors shadow-sm"

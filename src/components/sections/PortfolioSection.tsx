@@ -218,7 +218,7 @@ export default function PortfolioSection() {
                       triggerRouteTransition(safeUrl, project.name, {
                         eyebrow: "Opening Live Site",
                         external: true,
-                        durationMs: 1300,
+                        durationMs: 1500,
                       });
                     }}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1A3022] text-[#F4F2EA] hover:bg-[#2C4E38] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:hover:bg-[#ECCD89] text-xs sm:text-[13px] font-semibold transition-colors shadow-sm"
