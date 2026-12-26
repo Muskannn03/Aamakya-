@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useMemo, useState, useSyncExternalStore } from "react";
-
-const emptySubscribe = () => () => {};
 import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  Clock,
   Loader2,
   Mail,
   Phone,
@@ -19,7 +18,11 @@ import {
   isValidPhoneNumber,
 } from "@/lib/enquiry";
 
-const TIME_SLOTS = ["11:00 AM", "2:30 PM", "4:00 PM"] as const;
+const TIME_SLOTS: Array<{ label: string; hour24: number; minute: number }> = [
+  { label: "11:00 AM", hour24: 11, minute: 0 },
+  { label: "2:30 PM", hour24: 14, minute: 30 },
+  { label: "4:00 PM", hour24: 16, minute: 0 },
+];
 
 interface DateOption {
   key: string;
@@ -27,8 +30,37 @@ interface DateOption {
   fullDate: string;
 }
 
-function buildDateOptions(): DateOption[] {
-  const now = new Date();
+function formatLocalIsoDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatIsoDateForDisplay(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return new Intl.DateTimeFormat("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+function formatTime24To12(time24: string): string {
+  const match = /^(\d{2}):(\d{2})$/.exec(time24);
+  if (!match) return time24;
+  const h = Number(match[1]);
+  const m = match[2];
+  const suffix = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${m} ${suffix}`;
+}
+
+function buildDateOptions(now: Date): DateOption[] {
+  const fmtWeekday = new Intl.DateTimeFormat("en-IN", { weekday: "short" });
   const fmtShort = new Intl.DateTimeFormat("en-IN", {
     weekday: "short",
     day: "numeric",
@@ -42,38 +74,72 @@ function buildDateOptions(): DateOption[] {
   });
 
   return [0, 1, 2].map((offset) => {
-    const d = new Date(now);
-    d.setDate(now.getDate() + offset);
-    const short = fmtShort.format(d);
-    const weekday = new Intl.DateTimeFormat("en-IN", { weekday: "short" }).format(d);
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+    const weekday = fmtWeekday.format(d);
     const label =
       offset === 0
         ? `Today (${weekday})`
         : offset === 1
         ? `Tomorrow (${weekday})`
-        : short;
+        : fmtShort.format(d);
     return {
-      key: d.toISOString().slice(0, 10),
+      key: formatLocalIsoDate(d),
       label,
       fullDate: fmtFull.format(d),
     };
   });
 }
 
+// Subscribe to a live local-minute clock so dates & past-time indicators roll forward automatically.
+function subscribeMinuteClock(onChange: () => void): () => void {
+  const interval = window.setInterval(onChange, 60_000);
+  const handleVisibility = () => {
+    if (!document.hidden) onChange();
+  };
+  document.addEventListener("visibilitychange", handleVisibility);
+  return () => {
+    window.clearInterval(interval);
+    document.removeEventListener("visibilitychange", handleVisibility);
+  };
+}
+
+function getMinuteBucketSnapshot(): string {
+  const now = new Date();
+  return `${formatLocalIsoDate(now)}T${now.getHours()}:${now.getMinutes()}`;
+}
+
+function getServerMinuteSnapshot(): string {
+  return "";
+}
+
 export default function CardConnectForm() {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
+  const clockBucket = useSyncExternalStore(
+    subscribeMinuteClock,
+    getMinuteBucketSnapshot,
+    getServerMinuteSnapshot
   );
-  const dateOptions = useMemo(
-    () => (isClient ? buildDateOptions() : []),
-    [isClient]
-  );
+
+  const nowInfo = useMemo(() => {
+    if (!clockBucket) return null;
+    const now = new Date();
+    return {
+      todayIso: formatLocalIsoDate(now),
+      minutesNow: now.getHours() * 60 + now.getMinutes(),
+      dateOptions: buildDateOptions(now),
+    };
+  }, [clockBucket]);
+
+  const dateOptions = useMemo(() => nowInfo?.dateOptions ?? [], [nowInfo]);
+  const todayIso = nowInfo?.todayIso ?? "";
+  const minutesNow = nowInfo?.minutesNow ?? -1;
+
   const [selectedDateKey, setSelectedDateKey] = useState<string>("");
   const [customDate, setCustomDate] = useState<string>("");
   const [showCustomDate, setShowCustomDate] = useState(false);
+
   const [selectedTime, setSelectedTime] = useState<string>("");
+  const [customTime, setCustomTime] = useState<string>("");
+  const [showCustomTime, setShowCustomTime] = useState(false);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -85,10 +151,22 @@ export default function CardConnectForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
+  const isTodaySelected = !showCustomDate && Boolean(todayIso) && selectedDateKey === todayIso;
+
   const activeDateLabel = useMemo(() => {
-    if (showCustomDate && customDate) return customDate;
+    if (showCustomDate && customDate) return formatIsoDateForDisplay(customDate);
     return dateOptions.find((d) => d.key === selectedDateKey)?.fullDate ?? "";
   }, [showCustomDate, customDate, dateOptions, selectedDateKey]);
+
+  const activeTimeLabel = useMemo(() => {
+    if (showCustomTime && customTime) return formatTime24To12(customTime);
+    return selectedTime;
+  }, [showCustomTime, customTime, selectedTime]);
+
+  const isSlotPast = (hour24: number, minute: number) => {
+    if (!isTodaySelected || minutesNow < 0) return false;
+    return hour24 * 60 + minute <= minutesNow;
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -127,7 +205,7 @@ export default function CardConnectForm() {
 
     const slotParts: string[] = [];
     if (activeDateLabel) slotParts.push(`Date: ${activeDateLabel}`);
-    if (selectedTime) slotParts.push(`Time: ${selectedTime}`);
+    if (activeTimeLabel) slotParts.push(`Time: ${activeTimeLabel}`);
     const slotNote =
       slotParts.length > 0
         ? `\n\n[Preferred 15-Min Discovery Call — ${slotParts.join(", ")} (Zoom/Google Meet)]`
@@ -174,6 +252,8 @@ export default function CardConnectForm() {
       setCustomDate("");
       setShowCustomDate(false);
       setSelectedTime("");
+      setCustomTime("");
+      setShowCustomTime(false);
     } catch {
       setStatus("error");
       setFeedback("Network error. Please try WhatsApp or call us directly.");
@@ -224,13 +304,18 @@ export default function CardConnectForm() {
           Book a Quick Call
         </p>
         <div className="rounded-2xl bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E] p-3.5 space-y-2.5 shadow-[0_4px_14px_rgba(36,61,39,0.04)]">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
-            <Calendar className="w-3.5 h-3.5 text-[#1F3A26] dark:text-[#E2BD70]" aria-hidden="true" />
-            <span>Book a 15-Min Discovery Call</span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#142219] dark:text-[#F4F2EA]">
+              <Calendar className="w-3.5 h-3.5 text-[#1F3A26] dark:text-[#E2BD70]" aria-hidden="true" />
+              <span>Book a 15-Min Discovery Call</span>
+            </div>
+            <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#2D6A4F] dark:text-[#E2BD70]">
+              Live Dates
+            </span>
           </div>
 
-          {/* Date Pills */}
-          <div className="flex flex-wrap gap-1.5" suppressHydrationWarning>
+          {/* Daily Auto-Updating Date Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
             {dateOptions.map((opt) => {
               const active = !showCustomDate && selectedDateKey === opt.key;
               return (
@@ -239,7 +324,15 @@ export default function CardConnectForm() {
                   type="button"
                   onClick={() => {
                     setShowCustomDate(false);
-                    setSelectedDateKey(active ? "" : opt.key);
+                    const nextKey = active ? "" : opt.key;
+                    setSelectedDateKey(nextKey);
+                    // Clear selected preset time if it's already in the past for Today
+                    if (nextKey === todayIso && selectedTime) {
+                      const match = TIME_SLOTS.find((s) => s.label === selectedTime);
+                      if (match && match.hour24 * 60 + match.minute <= minutesNow) {
+                        setSelectedTime("");
+                      }
+                    }
                   }}
                   className={`px-3 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
                     active
@@ -248,27 +341,6 @@ export default function CardConnectForm() {
                   }`}
                 >
                   {opt.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Time Pills + Custom Date Toggle */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {TIME_SLOTS.map((slot) => {
-              const active = selectedTime === slot;
-              return (
-                <button
-                  key={slot}
-                  type="button"
-                  onClick={() => setSelectedTime(active ? "" : slot)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[#1F3A26] text-[#F4F2EA] border-[#1F3A26] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70]"
-                      : "bg-[#F3EFE6] text-[#283B2E] border-[#E0D9CA] hover:border-[#243D27]/40 dark:bg-[#10261D] dark:text-[#DCEAE4] dark:border-[#2C5A48]"
-                  }`}
-                >
-                  {slot}
                 </button>
               );
             })}
@@ -284,18 +356,91 @@ export default function CardConnectForm() {
                   : "bg-[#EDE8DC] text-[#1F3A26] border-[#D8D0C0] hover:bg-[#E2DDD1] dark:bg-[#193A2C] dark:text-[#E2BD70] dark:border-[#2C5A48]"
               }`}
             >
-              {showCustomDate ? "Hide Date Picker" : "Pick Date →"}
+              {showCustomDate ? "Hide Date" : "Pick Date →"}
             </button>
           </div>
 
           {showCustomDate && (
-            <input
-              type="date"
-              value={customDate}
-              onChange={(e) => setCustomDate(e.target.value)}
-              aria-label="Choose a preferred consultation date"
-              className="w-full sm:w-auto px-3 py-1.5 rounded-lg bg-[#F5F1E8] dark:bg-[#0F231B] border border-[#DDD5C5] dark:border-[#2C5A48] text-xs text-[#142219] dark:text-[#F4F2EA] focus:outline-none focus:ring-2 focus:ring-[#243D27]/35 dark:focus:ring-[#E2BD70]/45"
-            />
+            <div className="flex items-center gap-2">
+              <input
+                type="date"
+                min={todayIso || undefined}
+                value={customDate}
+                onChange={(e) => setCustomDate(e.target.value)}
+                aria-label="Choose a preferred consultation date"
+                className="w-full sm:w-auto px-3 py-1.5 rounded-lg bg-[#F5F1E8] dark:bg-[#0F231B] border border-[#DDD5C5] dark:border-[#2C5A48] text-xs text-[#142219] dark:text-[#F4F2EA] focus:outline-none focus:ring-2 focus:ring-[#243D27]/35 dark:focus:ring-[#E2BD70]/45"
+              />
+            </div>
+          )}
+
+          {/* Time Pills + Custom Time Picker */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {TIME_SLOTS.map((slot) => {
+              const past = isSlotPast(slot.hour24, slot.minute);
+              const active = !showCustomTime && selectedTime === slot.label;
+              return (
+                <button
+                  key={slot.label}
+                  type="button"
+                  disabled={past}
+                  onClick={() => {
+                    setShowCustomTime(false);
+                    setSelectedTime(active ? "" : slot.label);
+                  }}
+                  title={past ? "This time slot has passed today" : slot.label}
+                  className={`px-3 py-1 rounded-full text-[11px] font-medium border transition-colors ${
+                    past
+                      ? "bg-[#EFEBE2]/60 text-[#97A299] border-[#E4DDD0] line-through cursor-not-allowed dark:bg-[#0F231B]/60 dark:text-[#5B7468] dark:border-[#203E32]"
+                      : active
+                      ? "bg-[#1F3A26] text-[#F4F2EA] border-[#1F3A26] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70] cursor-pointer"
+                      : "bg-[#F3EFE6] text-[#283B2E] border-[#E0D9CA] hover:border-[#243D27]/40 dark:bg-[#10261D] dark:text-[#DCEAE4] dark:border-[#2C5A48] cursor-pointer"
+                  }`}
+                >
+                  {slot.label}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => {
+                setShowCustomTime((prev) => !prev);
+                setSelectedTime("");
+              }}
+              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
+                showCustomTime
+                  ? "bg-[#1F3A26] text-[#F4F2EA] border-[#1F3A26] dark:bg-[#E2BD70] dark:text-[#0A1A14] dark:border-[#E2BD70]"
+                  : "bg-[#EDE8DC] text-[#1F3A26] border-[#D8D0C0] hover:bg-[#E2DDD1] dark:bg-[#193A2C] dark:text-[#E2BD70] dark:border-[#2C5A48]"
+              }`}
+            >
+              <Clock className="w-3 h-3" aria-hidden="true" />
+              <span>{showCustomTime ? "Hide Time" : "Custom Time"}</span>
+            </button>
+          </div>
+
+          {showCustomTime && (
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="time"
+                value={customTime}
+                onChange={(e) => setCustomTime(e.target.value)}
+                aria-label="Choose a custom consultation time"
+                className="px-3 py-1.5 rounded-lg bg-[#F5F1E8] dark:bg-[#0F231B] border border-[#DDD5C5] dark:border-[#2C5A48] text-xs text-[#142219] dark:text-[#F4F2EA] focus:outline-none focus:ring-2 focus:ring-[#243D27]/35 dark:focus:ring-[#E2BD70]/45"
+              />
+              {customTime && (
+                <span className="text-[11px] font-medium text-[#2D6A4F] dark:text-[#E2BD70]">
+                  {formatTime24To12(customTime)} (your local time)
+                </span>
+              )}
+            </div>
+          )}
+
+          {(activeDateLabel || activeTimeLabel) && (
+            <div className="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EAF3ED] dark:bg-[#173328] border border-[#C6DEC9] dark:border-[#2C5A48] text-[10.5px] font-semibold text-[#1B4332] dark:text-[#E2BD70]">
+              <span>Selected:</span>
+              <span>
+                {[activeDateLabel, activeTimeLabel].filter(Boolean).join(" • ")}
+              </span>
+            </div>
           )}
 
           <p className="flex items-center gap-1.5 text-[10.5px] font-medium text-[#3F5947] dark:text-[#9AB2A7]">
