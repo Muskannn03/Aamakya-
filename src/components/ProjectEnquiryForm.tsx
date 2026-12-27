@@ -745,7 +745,7 @@ export default function ProjectEnquiryForm({
         <button
           type="submit"
           disabled={status === "loading" || cooldownSeconds > 0}
-          className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#239B6D] via-[#2CB981] to-[#239B6D] hover:from-[#27AA77] hover:via-[#32C68B] hover:to-[#27AA77] text-white font-semibold text-[15px] border border-[#6BE2B0]/40 shadow-[0_10px_28px_rgba(32,168,112,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] hover:shadow-[0_14px_34px_rgba(32,168,112,0.42)] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#F3EBDD] hover:bg-[#E8E0C9] text-[#243D27] font-bold text-[15px] border border-[#D9AD45]/50 shadow-[0_10px_28px_rgba(0,0,0,0.22)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.3)] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
         >
           {status === "loading" ? (
             <>
