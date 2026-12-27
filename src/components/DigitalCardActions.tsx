@@ -721,34 +721,6 @@ export default function DigitalCardActions() {
                   ))}
                 </div>
 
-                {/* Honest Highlight Strip */}
-                <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                  <div className="rounded-xl py-2.5 px-2 bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E]">
-                    <p className="font-heading text-lg font-bold text-[#142219] dark:text-[#E2BD70] leading-none">
-                      3
-                    </p>
-                    <p className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-1 leading-tight">
-                      Live Platforms
-                    </p>
-                  </div>
-                  <div className="rounded-xl py-2.5 px-2 bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E]">
-                    <p className="font-heading text-lg font-bold text-[#142219] dark:text-[#E2BD70] leading-none">
-                      15
-                    </p>
-                    <p className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-1 leading-tight">
-                      Core Services
-                    </p>
-                  </div>
-                  <div className="rounded-xl py-2.5 px-2 bg-[#FCFBF7] dark:bg-[#152E24] border border-[#E2DBD0] dark:border-[#264D3E]">
-                    <p className="font-heading text-base font-bold text-[#142219] dark:text-[#E2BD70] leading-none pt-0.5">
-                      B2B
-                    </p>
-                    <p className="text-[9.5px] text-[#5B685E] dark:text-[#9AB2A7] mt-1 leading-tight">
-                      Custom Built
-                    </p>
-                  </div>
-                </div>
-
                 <div className="rounded-2xl p-3.5 bg-[#EFEAE0] dark:bg-[#152E24] border border-[#DDD5C5] dark:border-[#264D3E]">
                   <p className="text-[11px] font-medium text-[#24382A] dark:text-[#DCEAE4] leading-relaxed">
                     Every project is built mobile-first, SEO-structured, and tailored
