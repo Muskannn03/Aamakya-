@@ -15,10 +15,13 @@ import {
   Code2,
   CreditCard,
   Download,
+  Globe,
   Hotel,
   Layers,
   LayoutDashboard,
+  Mail,
   MapPin,
+  MessageCircle,
   Monitor,
   PenTool,
   Phone,
@@ -432,14 +435,14 @@ export default function DigitalCardActions() {
                     </button>
                   </div>
 
-                  {/* 3x2 Contact Grid with Real App Logos & Live Scannable QR Tile */}
+                  {/* 3x2 Contact Grid with Minimal Monochrome Icons & Live Scannable QR Tile */}
                   <div className="grid grid-cols-3 gap-2.5">
                     <a
                       href="tel:+919920894980"
                       className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <span className="w-10 h-10 rounded-full bg-[#1A73E8] text-white shadow-[0_4px_12px_rgba(26,115,232,0.28)] flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
-                        <Phone className="w-4.5 h-4.5" fill="currentColor" strokeWidth={1.4} />
+                      <span className="w-10 h-10 rounded-full bg-[#243D27] text-[#F3EBDD] dark:bg-[#1A372B] dark:text-[#E2BD70] border border-[#243D27]/15 dark:border-[#E2BD70]/30 shadow-sm flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
+                        <Phone className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                       <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
                         Call
@@ -453,8 +456,8 @@ export default function DigitalCardActions() {
                       href="mailto:aamakyatechnologies@gmail.com"
                       className="group flex flex-col items-center justify-center text-center px-1.5 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <span className="w-10 h-10 rounded-full bg-white border border-black/10 shadow-[0_4px_12px_rgba(0,0,0,0.08)] flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
-                        <GmailIcon className="w-5 h-5" />
+                      <span className="w-10 h-10 rounded-full bg-[#243D27] text-[#F3EBDD] dark:bg-[#1A372B] dark:text-[#E2BD70] border border-[#243D27]/15 dark:border-[#E2BD70]/30 shadow-sm flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
+                        <Mail className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                       <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
                         Email
@@ -468,14 +471,8 @@ export default function DigitalCardActions() {
                       href="/"
                       className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <span className="relative w-10 h-10 rounded-full overflow-hidden border border-[#243D27]/20 dark:border-[#E2BD70]/40 shadow-[0_4px_12px_rgba(36,61,39,0.2)] mb-1.5 transition-transform duration-200 group-hover:scale-105">
-                        <Image
-                          src="/images/logo-mark.jpg"
-                          alt="Aamakya"
-                          fill
-                          sizes="40px"
-                          className="object-cover"
-                        />
+                      <span className="w-10 h-10 rounded-full bg-[#243D27] text-[#F3EBDD] dark:bg-[#1A372B] dark:text-[#E2BD70] border border-[#243D27]/15 dark:border-[#E2BD70]/30 shadow-sm flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
+                        <Globe className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                       <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
                         Website
@@ -491,8 +488,8 @@ export default function DigitalCardActions() {
                       rel="noopener noreferrer"
                       className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <span className="w-10 h-10 rounded-full bg-[#25D366] text-white shadow-[0_4px_12px_rgba(37,211,102,0.32)] flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
-                        <WhatsAppIcon className="w-5 h-5" />
+                      <span className="w-10 h-10 rounded-full bg-[#243D27] text-[#F3EBDD] dark:bg-[#1A372B] dark:text-[#E2BD70] border border-[#243D27]/15 dark:border-[#E2BD70]/30 shadow-sm flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
+                        <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                       <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
                         WhatsApp
@@ -508,8 +505,8 @@ export default function DigitalCardActions() {
                       rel="noopener noreferrer"
                       className="group flex flex-col items-center justify-center text-center px-2 py-3 rounded-2xl bg-[#FCFBF7] hover:bg-white dark:bg-[#152E24] dark:hover:bg-[#1A392C] border border-[#E2DBD0] dark:border-[#264D3E] shadow-sm transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <span className="w-10 h-10 rounded-full bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)] text-white shadow-[0_4px_12px_rgba(214,36,159,0.28)] flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
-                        <InstagramIcon className="w-5 h-5" />
+                      <span className="w-10 h-10 rounded-full bg-[#243D27] text-[#F3EBDD] dark:bg-[#1A372B] dark:text-[#E2BD70] border border-[#243D27]/15 dark:border-[#E2BD70]/30 shadow-sm flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
+                        <InstagramIcon className="w-4 h-4" />
                       </span>
                       <span className="text-[11px] font-bold text-[#142219] dark:text-[#F4F2EA]">
                         Instagram
