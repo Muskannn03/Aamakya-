@@ -10,7 +10,7 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-[#F7F4EB] dark:bg-[#0A1A14] transition-colors duration-300">
+    <section className="relative min-h-screen w-full flex items-center pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16 overflow-hidden bg-[#F7F4EB] dark:bg-[#0A1A14] transition-colors duration-300">
       {/* Light Mode: Custom Hero Background Image (exact original) */}
       <Image
         src="/images/hero-bg.jpg"
